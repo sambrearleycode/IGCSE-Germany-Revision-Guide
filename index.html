@@ -583,13 +583,16 @@ body {
   border:1.5px solid var(--border); background:var(--surface); font-family:inherit;
   font-size:12.5px; font-weight:800; padding:6px 12px; border-radius:999px; cursor:pointer; transition:all .12s;
 }
-.ww2-layout { display:grid; grid-template-columns:1.35fr 1fr; gap:16px; align-items:start; }
-@media (max-width:960px) { .ww2-layout { grid-template-columns:1fr; } }
+.content.wide-view { max-width:100%; padding:20px 24px 80px; }
+.ww2-layout { display:grid; grid-template-columns:1fr; gap:16px; align-items:start; }
+.ww2-below-grid { display:grid; grid-template-columns:1.45fr 1fr; gap:18px; align-items:start; }
+@media (max-width:960px) { .ww2-below-grid { grid-template-columns:1fr; } }
+.ww2-svg-wrap { max-width:1280px; margin:0 auto; }
 .ww2-svg-wrap svg { width:100%; height:auto; display:block; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); }
 .ww2-pin { cursor:pointer; }
 .ww2-pin circle { transition:r .14s, filter .14s; filter:drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
 .ww2-pin:hover circle { filter:drop-shadow(0 3px 7px rgba(0,0,0,.7)) brightness(1.12); }
-.ww2-node-list { display:grid; gap:7px; margin-top:12px; max-height:270px; overflow-y:auto; padding-right:4px; }
+.ww2-node-list { display:grid; gap:7px; margin-top:8px; max-height:360px; overflow-y:auto; padding-right:4px; }
 .ww2-n-row {
   text-align:left; width:100%; border:1.5px solid var(--border); background:var(--surface-2);
   color:var(--text); font-family:inherit; font-size:12.5px; padding:8px 11px; border-radius:9px;
@@ -1587,13 +1590,16 @@ function printResExport() {
   border:1.5px solid var(--border); background:var(--surface); font-family:inherit;
   font-size:12.5px; font-weight:800; padding:6px 12px; border-radius:999px; cursor:pointer; transition:all .12s;
 }
-.ww2-layout { display:grid; grid-template-columns:1.35fr 1fr; gap:16px; align-items:start; }
-@media (max-width:960px) { .ww2-layout { grid-template-columns:1fr; } }
+.content.wide-view { max-width:100%; padding:20px 24px 80px; }
+.ww2-layout { display:grid; grid-template-columns:1fr; gap:16px; align-items:start; }
+.ww2-below-grid { display:grid; grid-template-columns:1.45fr 1fr; gap:18px; align-items:start; }
+@media (max-width:960px) { .ww2-below-grid { grid-template-columns:1fr; } }
+.ww2-svg-wrap { max-width:1280px; margin:0 auto; }
 .ww2-svg-wrap svg { width:100%; height:auto; display:block; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); }
 .ww2-pin { cursor:pointer; }
 .ww2-pin circle { transition:r .14s, filter .14s; filter:drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
 .ww2-pin:hover circle { filter:drop-shadow(0 3px 7px rgba(0,0,0,.7)) brightness(1.12); }
-.ww2-node-list { display:grid; gap:7px; margin-top:12px; max-height:270px; overflow-y:auto; padding-right:4px; }
+.ww2-node-list { display:grid; gap:7px; margin-top:8px; max-height:360px; overflow-y:auto; padding-right:4px; }
 .ww2-n-row {
   text-align:left; width:100%; border:1.5px solid var(--border); background:var(--surface-2);
   color:var(--text); font-family:inherit; font-size:12.5px; padding:8px 11px; border-radius:9px;
@@ -2044,6 +2050,7 @@ function selectWw2Node(id) { ww2State.nodeId = id; renderWw2Map(); }
 
 function renderWw2Map() {
   document.getElementById('crumb').textContent = 'Interactive WWII & Holocaust Map of Europe (1939–1945)';
+  document.getElementById('app').classList.add('wide-view');
   const W = APP_DATA.ww2Map;
   if (!W) { document.getElementById('app').innerHTML = '<div class="prose-card">WWII Map loading...</div>'; return; }
   const stage = W.stages.find(s => s.id === ww2State.stage) || W.stages[0];
@@ -2076,23 +2083,29 @@ function renderWw2Map() {
 
   const detailCard = selNode ? `
     <div class="prose-card" id="ttsTarget" style="border-top:5px solid ${(themeById[selNode.theme]||{}).color||'#1d4ed8'};">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-        <span class="ww2-badge" style="background:${(themeById[selNode.theme]||{}).color};">${(themeById[selNode.theme]||{}).icon} ${(themeById[selNode.theme]||{}).name}</span>
-        <span class="badge">${selNode.date}</span>
-      </div>
-      <h2 style="margin:4px 0 4px;font-size:1.25em;">${selNode.title}</h2>
-      <div style="font-size:.88em;color:var(--text-muted);margin-bottom:10px;"><strong>📍 Location:</strong> ${selNode.location}</div>
-      <p style="margin:0 0 12px;">${selNode.detail}</p>
-      <div style="background:var(--surface-2);border-left:4px solid var(--accent);border-radius:9px;padding:10px 13px;font-size:.9em;">
-        <strong>🎓 IGCSE Exam Link:</strong> ${selNode.examLink}
-      </div>
-      <h4 style="margin:14px 0 6px;font-size:.92em;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;">All Active Events in ${stage.label} (${visibleNodes.length})</h4>
-      <div class="ww2-node-list">
-        ${visibleNodes.map((n, i) => `
-          <button class="ww2-n-row ${selNode && selNode.id===n.id?'active':''}" onclick="selectWw2Node('${n.id}')">
-            <span><strong>${i+1}.</strong> ${n.title}</span>
-            <span class="ww2-badge" style="background:${(themeById[n.theme]||{}).color};flex-shrink:0;">${n.date}</span>
-          </button>`).join('')}
+      <div class="ww2-below-grid">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <span class="ww2-badge" style="background:${(themeById[selNode.theme]||{}).color};">${(themeById[selNode.theme]||{}).icon} ${(themeById[selNode.theme]||{}).name}</span>
+            <span class="badge">${selNode.date}</span>
+          </div>
+          <h2 style="margin:4px 0 4px;font-size:1.3em;">${selNode.title}</h2>
+          <div style="font-size:.88em;color:var(--text-muted);margin-bottom:10px;"><strong>📍 Location:</strong> ${selNode.location}</div>
+          <p style="margin:0 0 12px;">${selNode.detail}</p>
+          <div style="background:var(--surface-2);border-left:4px solid var(--accent);border-radius:9px;padding:10px 13px;font-size:.9em;">
+            <strong>🎓 IGCSE Exam Link:</strong> ${selNode.examLink}
+          </div>
+        </div>
+        <div>
+          <h4 style="margin:0 0 6px;font-size:.92em;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;">All Active Events in ${stage.label} (${visibleNodes.length})</h4>
+          <div class="ww2-node-list">
+            ${visibleNodes.map((n, i) => `
+              <button class="ww2-n-row ${selNode && selNode.id===n.id?'active':''}" onclick="selectWw2Node('${n.id}')">
+                <span><strong>${i+1}.</strong> ${n.title}</span>
+                <span class="ww2-badge" style="background:${(themeById[n.theme]||{}).color};flex-shrink:0;">${n.date}</span>
+              </button>`).join('')}
+          </div>
+        </div>
       </div>
     </div>` : `
     <div class="prose-card">
@@ -2570,13 +2583,16 @@ function openProgressReport() {
   border:1.5px solid var(--border); background:var(--surface); font-family:inherit;
   font-size:12.5px; font-weight:800; padding:6px 12px; border-radius:999px; cursor:pointer; transition:all .12s;
 }
-.ww2-layout { display:grid; grid-template-columns:1.35fr 1fr; gap:16px; align-items:start; }
-@media (max-width:960px) { .ww2-layout { grid-template-columns:1fr; } }
+.content.wide-view { max-width:100%; padding:20px 24px 80px; }
+.ww2-layout { display:grid; grid-template-columns:1fr; gap:16px; align-items:start; }
+.ww2-below-grid { display:grid; grid-template-columns:1.45fr 1fr; gap:18px; align-items:start; }
+@media (max-width:960px) { .ww2-below-grid { grid-template-columns:1fr; } }
+.ww2-svg-wrap { max-width:1280px; margin:0 auto; }
 .ww2-svg-wrap svg { width:100%; height:auto; display:block; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); }
 .ww2-pin { cursor:pointer; }
 .ww2-pin circle { transition:r .14s, filter .14s; filter:drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
 .ww2-pin:hover circle { filter:drop-shadow(0 3px 7px rgba(0,0,0,.7)) brightness(1.12); }
-.ww2-node-list { display:grid; gap:7px; margin-top:12px; max-height:270px; overflow-y:auto; padding-right:4px; }
+.ww2-node-list { display:grid; gap:7px; margin-top:8px; max-height:360px; overflow-y:auto; padding-right:4px; }
 .ww2-n-row {
   text-align:left; width:100%; border:1.5px solid var(--border); background:var(--surface-2);
   color:var(--text); font-family:inherit; font-size:12.5px; padding:8px 11px; border-radius:9px;
