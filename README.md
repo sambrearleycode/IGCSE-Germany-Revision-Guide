@@ -38,5 +38,5 @@ Interactive, accessibility-first revision web app companion for **Fine Arts Coll
 ---
 
 ## Credits & Copyright
-- **Revision Content & Web App:** © Fine Arts College History Department. All rights reserved. Provided free for educational use by students; please do not redistribute or republish commercially without permission.
+- **Revision Content & Web App:** © Sam Brearley. All rights reserved. Provided free for educational use by students; please do not redistribute or republish commercially without permission.
 - **Archive Photographs:** Sourced from the German Federal Archives (*Bundesarchiv*) and Wikimedia Commons under CC BY-SA / Public Domain licences; individual attributions appear beneath each image in the app.
