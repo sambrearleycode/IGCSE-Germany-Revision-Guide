@@ -438,6 +438,81 @@ body {
   .main { margin: 0 !important; }
   .prose-card { border: none; box-shadow: none; padding: 0; }
 }
+/* Glossary & Vocab Flashcards + A* Writing Lab */
+.gl-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.gl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.gl-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 14px 16px; box-shadow: var(--shadow); }
+.gl-term { font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.gl-def { font-size: 14.5px; line-height: 1.55; margin-bottom: 8px; color: var(--text); }
+.gl-usage { font-size: 13.5px; line-height: 1.5; background: var(--accent-soft); border-radius: 8px; padding: 8px 10px; color: var(--text); }
+.gl-theme-head { font-size: 17px; font-weight: 800; margin: 20px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.wl-starter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; margin-top: 12px; }
+.wl-starter-card { background: var(--bg); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 10px; padding: 14px 16px; }
+.wl-starter-card h3 { margin: 0 0 10px; font-size: 15px; color: var(--accent); }
+.wl-starter-card ul { margin: 0; padding-left: 1.2em; }
+.wl-starter-card li { margin-bottom: 8px; font-size: 14px; line-height: 1.5; }
+.wl-q-banner { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; font-weight: 700; font-size: 15.5px; }
+.wl-model-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; line-height: 1.7; }
+.wl-commentary-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 4px solid #059669; border-radius: 10px; padding: 13px 16px; margin-bottom: 20px; font-size: 14.5px; line-height: 1.6; color: #064e3b; }
+[data-theme="dark"] .wl-commentary-box { background: #064e3b33; border-color: #059669; color: #d1fae5; }
+.wl-source-box { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; font-family: Georgia, serif; font-size: 15px; line-height: 1.68; white-space: pre-line; color: #1f2937; }
+[data-theme="dark"] .wl-source-box { background: #451a0333; border-color: #d97706; color: #fef3c7; }
+.wl-steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.wl-step-card { background: var(--bg); border: 1px solid var(--border); border-top: 3px solid #d97706; border-radius: 10px; padding: 14px 16px; font-size: 14px; line-height: 1.55; }
+.wl-step-card h4 { margin: 0 0 6px; font-size: 14.5px; color: var(--text); }
+/* Additional Resources & Reading Log */
+.res-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; border-bottom: 2px solid var(--border); padding-bottom: 10px; }
+.res-tab { border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 7px 11px; border-radius: 9px; cursor: pointer; transition: all .14s; }
+.res-tab:hover { border-color: var(--accent); }
+.res-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.res-filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+.res-prog-wrap { background: var(--surface-2); border-radius: 999px; height: 9px; overflow: hidden; margin: 8px 0 12px; }
+.res-prog-fill { background: #10b981; height: 100%; transition: width .25s ease; }
+.res-caution { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 9px; padding: 9px 13px; font-size: 13px; color: #78350f; margin-bottom: 14px; }
+[data-theme="dark"] .res-caution { background: #451a0333; border-color: #d97706; color: #fef3c7; }
+.res-list { display: grid; gap: 14px; }
+.res-card { background: var(--surface); border: 1.5px solid var(--border); border-left: 5px solid var(--accent); border-radius: 12px; padding: 15px 18px; box-shadow: var(--shadow); transition: border-color .15s; }
+.res-card.done { border-left-color: #10b981; }
+.res-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.res-check-lbl { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); user-select: none; }
+.res-card.done .res-check-lbl { background: #d1fae5; color: #047857; border-color: #6ee7b7; }
+.res-meta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.res-lib-badge { background: #dbeafe; color: #1d4ed8; font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+.res-free-badge { background: #d1fae5; color: #047857; font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+.res-sub-pill { border: 1px solid var(--border); background: var(--surface-2); color: var(--accent); font-size: 11.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; cursor: pointer; font-family: inherit; }
+.res-sub-pill:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.res-acc-note { background: var(--surface-2); border-left: 3px solid #f59e0b; border-radius: 7px; padding: 8px 11px; font-size: 13px; margin: 8px 0; }
+.res-notes-box { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+.res-textarea { width: 100%; min-height: 82px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 9px; background: var(--bg); color: var(--text); font-family: inherit; font-size: 14px; line-height: 1.55; resize: vertical; }
+.res-mic-btn.listening { background: #ef4444; color: #fff; border-color: #ef4444; animation: resPulse 1.2s infinite; }
+@keyframes resPulse { 0%,100% { opacity: 1; } 50% { opacity: .65; } }
+.res-modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.65); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 18px; }
+.res-modal { background: var(--surface); color: var(--text); max-width: 780px; width: 100%; max-height: 86vh; overflow-y: auto; border-radius: 14px; padding: 22px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+/* Gamification: Active Timer, 16-Tier Historical Ranks & Trophy Cabinet */
+.gm-banner { background: var(--surface); border: 1.5px solid var(--border); border-left: 5px solid #d97706; border-radius: 14px; padding: 16px 20px; margin-bottom: 18px; box-shadow: var(--shadow); }
+.gm-banner-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+.gm-rank-pill { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #fef3c7, #fde68a); color: #78350f; border: 1px solid #f59e0b; border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 800; }
+[data-theme="dark"] .gm-rank-pill { background: #78350f; color: #fef3c7; border-color: #f59e0b; }
+.gm-bar-track { background: var(--surface-2); border-radius: 999px; height: 11px; overflow: hidden; margin: 6px 0 6px; border: 1px solid var(--border); }
+.gm-bar-fill { background: linear-gradient(90deg, #f59e0b, #10b981); height: 100%; transition: width .35s ease; }
+.gm-kpis { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--text-muted); }
+.gm-kpi-chip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-weight: 700; color: var(--text); }
+.gm-trophy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 14px 0 22px; }
+.gm-trophy { background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 14px; opacity: .76; transition: all .15s; }
+.gm-trophy.unlocked { background: var(--surface); border-color: #f59e0b; box-shadow: 0 3px 12px rgba(245,158,11,.15); opacity: 1; }
+.gm-trophy-head { display: flex; align-items: center; gap: 9px; margin-bottom: 5px; }
+.gm-trophy-icon { font-size: 24px; filter: grayscale(1); }
+.gm-trophy.unlocked .gm-trophy-icon { filter: none; }
+.gm-time-row { display: grid; grid-template-columns: 220px 1fr 68px; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+@media (max-width:640px) { .gm-time-row { grid-template-columns: 1fr 56px; } .gm-time-bar-wrap { grid-column: 1 / -1; } }
+.gm-time-bar-wrap { background: var(--surface-2); height: 10px; border-radius: 999px; overflow: hidden; }
+.gm-time-bar { background: var(--accent); height: 100%; border-radius: 999px; }
+.gm-ladder { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin-top: 12px; }
+.gm-tier { background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 13px; font-size: 13px; opacity: .72; }
+.gm-tier.reached { background: var(--surface); border-color: #10b981; opacity: 1; }
+.gm-tier.current { background: var(--accent-soft); border: 2px solid #d97706; opacity: 1; box-shadow: var(--shadow); }
+#gmToast { position: fixed; bottom: 22px; right: 22px; z-index: 300; background: #1e293b; color: #fff; border-left: 5px solid #f59e0b; border-radius: 12px; padding: 13px 18px; box-shadow: 0 12px 32px rgba(0,0,0,.35); max-width: 340px; font-size: 13.5px; line-height: 1.45; transform: translateY(120px); opacity: 0; pointer-events: none; transition: all .3s ease; }
+#gmToast.show { transform: translateY(0); opacity: 1; }
 
 /* IGCSE 0977 Tabbed Exam Skills (Paper 1, Paper 2 Sample Paper, Paper 4 & Question Bank) */
 .ig-exam-tabs { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:18px; }
@@ -603,7 +678,7 @@ body {
   </div>
 </div>
 
-<script src="igcse_data.js"></script>
+<script src="igcse_data.js?v=202611"></script>
 <script>
 const APP_DATA = window.APP_DATA;
 
@@ -612,6 +687,12 @@ let state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
 state.rag = state.rag || {};
 state.quizScores = state.quizScores || {};
 state.fcMastered = state.fcMastered || {};
+state.timeLog = state.timeLog || {};
+state.studyDays = state.studyDays || [];
+state.quizCorrectTotal = state.quizCorrectTotal || 0;
+state.seenTrophies = state.seenTrophies || [];
+state.lastRankIdx = state.lastRankIdx || 0;
+state.visitedAtlas = !!state.visitedAtlas;
 state.prefs = Object.assign({ font:'inter', theme:'light', fs:16, lh:1.65, ls:0, ruler:false, ttsRate:1.0 }, state.prefs || {});
 state.lastView = state.lastView || { type:'dashboard' };
 
@@ -655,9 +736,12 @@ function renderNav() {
   const nav = document.getElementById('navBody');
   const hubs = [
     { type:'dashboard', icon:'📊', label:'Revision Dashboard' },
+    { type:'progress', icon:'🏆', label:'Progress, Timer & Trophies' },
     { type:'timeline', icon:'🗓️', label:'Master Timeline (1918–1989)' },
     { type:'ww2map', icon:'🗺️', label:'WWII & Holocaust Map (1939–45)' },
     { type:'historiography', icon:'📚', label:'Grade 9 Model Answers' },
+    ...(Array.isArray(APP_DATA.glossaryItems) && APP_DATA.glossaryItems.length ? [{ type:'glossary', icon:'📖', label:'Glossary & Vocab Cards' }] : []),
+    ...(Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length ? [{ type:'resources', icon:'🎬', label:'Additional Resources & Log' }] : []),
     { type:'exams', icon:'🎯', label:'Exam Skills & Past Questions' }
   ];
   let html = hubs.map(h => `<button class="nav-hub ${currentView.type===h.type?'active':''}" onclick="openView('${h.type}')"><span>${h.icon}</span><span>${h.label}</span></button>`).join('');
@@ -703,10 +787,13 @@ function renderDashboard(ragOnly = 'ALL') {
       <p>Interactive 2026–2027 Revision Companion · Germany Depth Study B + Core Int. Relations (incl. June 2027 Paper 2 Eastern Europe), quizzes, flashcards &amp; dyslexia-friendly controls.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button class="pill-btn" style="background:#fff;color:#4f46e5;border:none;font-weight:700;" onclick="openSubtopic('${subs[0]?subs[0].id:'1A'}')">Start Revising →</button>
+        ${Array.isArray(APP_DATA.glossaryItems) && APP_DATA.glossaryItems.length ? `<button class="pill-btn" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);" onclick="openView('glossary')">📖 Glossary &amp; Vocab Cards</button>` : ''}
+        ${Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length ? `<button class="pill-btn" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);" onclick="openView('resources')">🎬 Additional Resources</button>` : ''}
         <button class="pill-btn" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);" onclick="openView('ww2map')">🗺️ WWII &amp; Holocaust Map</button>
         <button class="pill-btn" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);" onclick="openView('exams')">🎯 Exam Skills &amp; Past Papers</button>
       </div>
     </div>
+    ${renderDashRankBanner()}
     <div class="stats-grid">
       <div class="stat-card">${ringSVG(overall, '#4f46e5')}<div class="stat-meta"><h3>Overall Mastery</h3><div class="big">${overall}%</div></div></div>
       <div class="stat-card">${ringSVG(Math.round(greenCnt/total*100), '#10b981')}<div class="stat-meta"><h3>Rated Green (RAG)</h3><div class="big">${greenCnt} / ${subs.length}</div></div></div>
@@ -740,11 +827,12 @@ function renderDashboard(ragOnly = 'ALL') {
 }
 
 function setRag(id, val) {
-  state.rag[id] = val; save(); renderNav(); renderSubtopic(id);
+  state.rag[id] = val; save(); checkGamificationMilestones(); renderNav(); renderSubtopic(id);
 }
 
 function openSubtopic(id, tab = 'notes') {
   stopTTS();
+  document.getElementById('app').classList.remove('wide-view');
   currentView = { type: 'subtopic', id };
   currentTab = tab;
   state.lastView = currentView; save();
@@ -888,7 +976,7 @@ function answerQuiz(subId, qi, chosen) {
     if (i === q.ans) b.classList.add('correct');
     else if (i === chosen) b.classList.add('wrong');
   });
-  if (chosen === q.ans) quizState.correct++;
+  if (chosen === q.ans) { quizState.correct++; state.quizCorrectTotal = (state.quizCorrectTotal || 0) + 1; save(); checkGamificationMilestones(); }
   else quizState.missed.push(q);
   document.getElementById('qexp-' + qi).classList.add('show');
   const doneCount = Object.keys(quizState.answered).length;
@@ -970,6 +1058,7 @@ function markFc(subId, realIdx, gotIt) {
   if (gotIt) set.add(realIdx); else set.delete(realIdx);
   state.fcMastered[subId] = Array.from(set);
   save();
+  checkGamificationMilestones();
   if (fcUnmasteredOnly && gotIt) {
     fcOrder = fcOrder.filter(i => i !== realIdx);
     if (fcIndex >= fcOrder.length) fcIndex = 0;
@@ -988,13 +1077,20 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') document.get
 
 function openView(type) {
   stopTTS();
+  document.getElementById('app').classList.remove('wide-view');
   currentView = { type };
   document.getElementById('sidebar').classList.remove('open');
   renderNav();
+  if (type === 'ww2atlas' || type === 'europemap' || type === 'ww2map') {
+    if (!state.visitedAtlas) { state.visitedAtlas = true; save(); checkGamificationMilestones(); }
+  }
   if (type === 'dashboard') renderDashboard();
+  else if (type === 'progress') renderProgress();
   else if (type === 'timeline') renderTimeline();
   else if (type === 'ww2map') renderWw2Map();
   else if (type === 'historiography') renderHistoriography();
+  else if (type === 'glossary') renderGlossary();
+  else if (type === 'resources') renderResources();
   else if (type === 'exams') renderExams();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1054,18 +1150,566 @@ function shufflePqDeck() {
 function togglePqMastered(id) {
   state.pqMastered = state.pqMastered || {};
   state.pqMastered[id] = !state.pqMastered[id];
-  saveState(); renderExams(pqState.filterYr);
+  save(); renderExams(pqState.filterYr);
+}
+
+/* Glossary & Subject Vocabulary Flashcards */
+let glState = { mode: 'browse', theme: 'ALL', search: '', idx: 0, flipped: false, order: null };
+function getGlThemes() {
+  const seen = new Map();
+  (APP_DATA.glossaryItems || []).forEach(it => { if (!seen.has(it.themeId)) seen.set(it.themeId, it.themeName); });
+  return Array.from(seen.entries()).map(([id, name]) => ({ id, name }));
+}
+function getGlDeck() {
+  const all = APP_DATA.glossaryItems || [];
+  let list = all.filter(it => glState.theme === 'ALL' || it.themeId === glState.theme);
+  if (glState.order && glState.order.length === list.length) {
+    const byId = {}; list.forEach(c => byId[c.id] = c);
+    const mapped = glState.order.map(id => byId[id]).filter(Boolean);
+    if (mapped.length === list.length) return mapped;
+  }
+  return list;
+}
+function setGlMode(m) { glState.mode = m; glState.flipped = false; renderGlossary(); }
+function setGlTheme(t) { glState.theme = t; glState.idx = 0; glState.flipped = false; glState.order = null; renderGlossary(); }
+function setGlSearch(v) { glState.search = v; renderGlossaryBrowseList(); }
+function flipGlCard() { glState.flipped = !glState.flipped; renderGlossary(); }
+function stepGlCard(d) {
+  const deck = getGlDeck(); if (!deck.length) return;
+  glState.idx = (glState.idx + d + deck.length) % deck.length;
+  glState.flipped = false; renderGlossary();
+}
+function jumpGlCard(i) { glState.idx = i; glState.flipped = false; renderGlossary(); }
+function shuffleGlDeck() {
+  const deck = getGlDeck().map(c => c.id);
+  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  glState.order = deck; glState.idx = 0; glState.flipped = false; renderGlossary();
+}
+function toggleGlMastered(id) {
+  state.vocabMastered = state.vocabMastered || {};
+  state.vocabMastered[id] = !state.vocabMastered[id];
+  save(); renderGlossary();
+}
+function renderGlossaryBrowseList() {
+  const host = document.getElementById('glBrowseList');
+  if (!host) return;
+  const all = APP_DATA.glossaryItems || [];
+  const q = (glState.search || '').trim().toLowerCase();
+  const filtered = all.filter(it => {
+    if (glState.theme !== 'ALL' && it.themeId !== glState.theme) return false;
+    if (q && !(it.term + ' ' + it.definition + ' ' + (it.examUsage || '') + ' ' + it.themeName).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  if (!filtered.length) {
+    host.innerHTML = `<p style="color:var(--text-muted);text-align:center;padding:24px 0;">No glossary terms match your filter.</p>`;
+    return;
+  }
+  const byTheme = new Map();
+  filtered.forEach(it => {
+    if (!byTheme.has(it.themeName)) byTheme.set(it.themeName, []);
+    byTheme.get(it.themeName).push(it);
+  });
+  let out = '';
+  byTheme.forEach((items, tName) => {
+    out += `<div class="gl-theme-head"><span>${tName}</span><span class="badge">${items.length} terms</span></div>`;
+    out += `<div class="gl-grid">${items.map(it => `
+      <div class="gl-card">
+        <div class="gl-term"><span>${it.term}</span>${state.vocabMastered && state.vocabMastered[it.id] ? '<span class="badge" style="background:#d1fae5;color:#047857;">✓</span>' : ''}</div>
+        <div class="gl-def">${it.definition}</div>
+        ${it.examUsage ? `<div class="gl-usage"><strong>🎯 Exam Usage:</strong> ${it.examUsage}</div>` : ''}
+      </div>`).join('')}</div>`;
+  });
+  host.innerHTML = out;
+}
+function renderGlossary() {
+  document.getElementById('crumb').textContent = 'Glossary & Vocabulary Flashcards';
+  const all = APP_DATA.glossaryItems || [];
+  const themes = getGlThemes();
+  state.vocabMastered = state.vocabMastered || {};
+  const totalMast = all.filter(c => state.vocabMastered[c.id]).length;
+  const modeBar = `
+    <div class="exam-mode-bar">
+      <button class="exam-mode-btn ${glState.mode==='browse'?'active':''}" onclick="setGlMode('browse')">📚 Browse Glossary by Theme (${all.length} Terms)</button>
+      <button class="exam-mode-btn ${glState.mode==='flashcards'?'active':''}" onclick="setGlMode('flashcards')">🃏 Vocabulary Flashcards (${totalMast}/${all.length} Mastered)</button>
+    </div>`;
+  const themePills = `
+    <div class="gl-pills">
+      <button class="pill-btn ${glState.theme==='ALL'?'primary':''}" onclick="setGlTheme('ALL')">All Themes (${all.length})</button>
+      ${themes.map(t => `<button class="pill-btn ${glState.theme===t.id?'primary':''}" onclick="setGlTheme('${t.id}')">${t.name}</button>`).join('')}
+    </div>`;
+
+  if (glState.mode === 'flashcards') {
+    const deck = getGlDeck();
+    if (glState.idx >= deck.length) glState.idx = 0;
+    const card = deck[glState.idx];
+    const mastCnt = deck.filter(c => state.vocabMastered[c.id]).length;
+    const isMast = card && !!state.vocabMastered[card.id];
+    const cardBody = !card ? '<p>No cards for this theme.</p>' : (!glState.flipped ? `
+      <div class="pq-card-stage" onclick="flipGlCard()">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <span class="badge">${card.themeName}</span>
+          <span style="font-size:12px;font-weight:800;color:var(--text-muted);">FRONT · Card ${glState.idx+1} of ${deck.length}</span>
+        </div>
+        <h2 style="margin:18px 0 14px;font-size:1.65em;text-align:center;line-height:1.3;">${card.term}</h2>
+        <div class="pq-prompt-box" style="text-align:center;">
+          <strong>🧠 Test Yourself:</strong> Define this term precisely in your own words, then think of one way you could deploy it accurately in an A* essay.
+        </div>
+        <div style="margin-top:16px;text-align:center;font-size:12.5px;font-weight:700;color:var(--accent);">👆 Tap anywhere on this card to reveal definition &amp; exam usage</div>
+      </div>` : `
+      <div class="pq-card-stage back" onclick="flipGlCard()">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <span class="badge">${card.themeName}</span>
+          <span style="font-size:12px;font-weight:800;color:#059669;">BACK · Definition &amp; A* Exam Usage</span>
+        </div>
+        <h3 style="margin:4px 0 10px;font-size:1.3em;">${card.term}</h3>
+        <div class="pq-sec-title">📖 Precise Definition</div>
+        <p style="margin:0 0 12px;font-size:1.02em;line-height:1.6;">${card.definition}</p>
+        ${card.examUsage ? `<div class="pq-judge"><strong>🎯 A* Exam Usage:</strong> ${card.examUsage}</div>` : ''}
+        <div style="margin-top:12px;text-align:center;font-size:12px;color:var(--text-muted);">👆 Tap card to flip back to term</div>
+      </div>`);
+
+    document.getElementById('app').innerHTML = modeBar + `
+      <div class="prose-card" id="ttsTarget">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h1 style="margin:0 0 4px;font-size:1.45em;">🃏 Subject Vocabulary Flashcards</h1>
+            <div style="font-size:.9em;color:var(--text-muted);">Mastered in this deck: <strong>${mastCnt} / ${deck.length}</strong></div>
+          </div>
+          <button class="pill-btn" onclick="shuffleGlDeck()">🔀 Shuffle Deck</button>
+        </div>
+        ${themePills}
+        ${cardBody}
+        <div class="pq-nav-row">
+          <button class="pill-btn" onclick="stepGlCard(-1)">← Previous</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="pill-btn primary" onclick="flipGlCard()">🔄 Flip Card</button>
+            ${card ? `<button class="pill-btn" style="${isMast?'background:#d1fae5;color:#047857;border-color:#059669;':''}" onclick="toggleGlMastered('${card.id}')">${isMast?'✓ Mastered':'○ Mark Mastered'}</button>` : ''}
+          </div>
+          <button class="pill-btn" onclick="stepGlCard(1)">Next →</button>
+        </div>
+        <div class="pq-idx-grid">
+          ${deck.map((c, i) => `<button class="pq-idx-btn ${i===glState.idx?'cur':(state.vocabMastered[c.id]?'done':'')}" onclick="jumpGlCard(${i})" title="${c.term.replace(/"/g,'&quot;')}">${i+1}</button>`).join('')}
+        </div>
+      </div>`;
+    return;
+  }
+
+  document.getElementById('app').innerHTML = modeBar + `
+    <div class="prose-card" id="ttsTarget">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <div>
+          <h1 style="margin:0 0 4px;font-size:1.5em;">📖 Subject-Specific Glossary</h1>
+          <div style="font-size:.9em;color:var(--text-muted);">Essential A-Level terminology grouped by theme, with exam-ready usage examples.</div>
+        </div>
+        <input type="search" class="search-box" style="width:240px;padding:7px 12px;" placeholder="Filter vocabulary..." value="${(glState.search||'').replace(/"/g,'&quot;')}" oninput="setGlSearch(this.value)">
+      </div>
+      ${themePills}
+      <div id="glBrowseList"></div>
+    </div>`;
+  renderGlossaryBrowseList();
+}
+
+/* Additional Resources, Checklist, Notes + Dictation & Export Log */
+let resState = { cat: 'ALL', yr: 'ALL', status: 'ALL', search: '', openNotes: {} };
+let resRec = null, resRecId = null;
+
+const RES_CATS = [
+  { id: 'ALL', icon: '📚', label: 'All' },
+  { id: 'academic', icon: '📖', label: 'Academic Books' },
+  { id: 'popular', icon: '📗', label: 'Popular History' },
+  { id: 'documentary', icon: '🎬', label: 'Documentaries' },
+  { id: 'film_tv', icon: '🎞️', label: 'Films & TV' },
+  { id: 'podcast', icon: '🎙️', label: 'Podcasts' },
+  { id: 'fiction', icon: '📜', label: 'Fiction & Memoirs' },
+  { id: 'archive', icon: '🏛️', label: 'Archives & Museums' }
+];
+
+function stopResDictate() {
+  if (resRec) { try { resRec.stop(); } catch(e) {} resRec = null; }
+  if (resRecId) {
+    const b = document.getElementById('mic-' + resRecId);
+    if (b) { b.classList.remove('listening'); b.textContent = '🎙️ Dictate'; }
+    resRecId = null;
+  }
+}
+function toggleResDictate(id) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert('Voice dictation requires Chrome, Edge, or Safari. You can still type your notes directly in the box below.'); return; }
+  if (resRecId === id) { stopResDictate(); return; }
+  stopResDictate();
+  const rec = new SR();
+  rec.lang = 'en-GB';
+  rec.continuous = true;
+  rec.interimResults = false;
+  resRec = rec; resRecId = id;
+  const btn = document.getElementById('mic-' + id);
+  if (btn) { btn.classList.add('listening'); btn.textContent = '⏹ Stop Dictating'; }
+  rec.onresult = ev => {
+    let spoken = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      if (ev.results[i].isFinal) spoken += ev.results[i][0].transcript + ' ';
+    }
+    if (spoken.trim()) {
+      const ta = document.getElementById('note-' + id);
+      const cur = (state.resNotes && state.resNotes[id]) || '';
+      const updated = (cur ? cur.trimEnd() + ' ' : '') + spoken.trim();
+      state.resNotes = state.resNotes || {};
+      state.resNotes[id] = updated;
+      save();
+      if (ta) ta.value = updated;
+    }
+  };
+  rec.onerror = () => stopResDictate();
+  rec.onend = () => stopResDictate();
+  try { rec.start(); } catch(e) { stopResDictate(); }
+}
+function setResCat(c) { stopResDictate(); resState.cat = c; renderResources(); }
+function setResYr(y) { resState.yr = y; renderResources(); }
+function setResStatus(s) { resState.status = s; renderResources(); }
+function setResSearch(v) { resState.search = v; renderResourcesList(); }
+function toggleResChecked(id) {
+  state.resChecked = state.resChecked || {};
+  state.resChecked[id] = !state.resChecked[id];
+  save(); checkGamificationMilestones(); renderResources();
+}
+function toggleResNotesBox(id) {
+  if (resRecId === id) stopResDictate();
+  resState.openNotes[id] = !resState.openNotes[id];
+  renderResourcesList();
+}
+function saveResNote(id, val) {
+  state.resNotes = state.resNotes || {};
+  state.resNotes[id] = val;
+  save();
+}
+function escHtml(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function renderResourcesList() {
+  const host = document.getElementById('resListMount');
+  if (!host) return;
+  const all = APP_DATA.additionalResources || [];
+  state.resChecked = state.resChecked || {};
+  state.resNotes = state.resNotes || {};
+  const q = (resState.search || '').trim().toLowerCase();
+  const list = all.filter(r => {
+    if (resState.cat !== 'ALL' && r.category !== resState.cat) return false;
+    if (resState.yr !== 'ALL' && r.yr !== 'Both' && r.yr !== resState.yr) return false;
+    if (resState.status === 'DONE' && !state.resChecked[r.id]) return false;
+    if (resState.status === 'TODO' && state.resChecked[r.id]) return false;
+    if (resState.status === 'LIB' && !r.inLibrary) return false;
+    if (q && !(r.title + ' ' + r.creator + ' ' + r.description + ' ' + r.relevance + ' ' + (r.subtopics||[]).join(' ')).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  if (!list.length) {
+    host.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:26px 0;">No resources match this filter. Try switching category tabs or clearing the search box.</p>`;
+    return;
+  }
+  host.innerHTML = `<div class="res-list">${list.map(r => {
+    const done = !!state.resChecked[r.id];
+    const note = state.resNotes[r.id] || '';
+    const hasNote = note.trim().length > 0;
+    const isOpen = !!resState.openNotes[r.id];
+    return `
+      <div class="res-card ${done?'done':''}">
+        <div class="res-head">
+          <div style="flex:1;min-width:220px;">
+            <div class="res-meta-row">
+              <span class="badge">${escHtml(r.categoryLabel || r.category)}</span>
+              <span class="badge">${escHtml(r.yr)}</span>
+              ${r.inLibrary ? `<span class="res-lib-badge">🏫 In FAC History Library</span>` : ''}
+              ${r.isFree ? `<span class="res-free-badge">🆓 Free Access</span>` : ''}
+            </div>
+            <h3 style="margin:2px 0 3px;font-size:1.12em;">${escHtml(r.title)}</h3>
+            <div style="font-size:13px;color:var(--text-muted);font-weight:600;">${escHtml(r.creator)}</div>
+          </div>
+          <label class="res-check-lbl">
+            <input type="checkbox" ${done?'checked':''} onchange="toggleResChecked('${r.id}')" style="accent-color:#059669;width:15px;height:15px;">
+            <span>${done?'✓ Used / Completed':'Mark as Used'}</span>
+          </label>
+        </div>
+        <p style="margin:8px 0;font-size:14.5px;line-height:1.58;">${escHtml(r.description)}</p>
+        ${r.accuracyNote ? `<div class="res-acc-note"><strong>⚖️ Accuracy &amp; Viewing Note:</strong> ${escHtml(r.accuracyNote)}</div>` : ''}
+        <div style="font-size:13.5px;margin:7px 0;"><strong>📍 Where to find:</strong> ${escHtml(r.whereToFind)}</div>
+        <div style="font-size:13.5px;margin:7px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+          <strong>🎯 Course relevance:</strong> <span>${escHtml(r.relevance)}</span>
+          ${(r.subtopics||[]).map(st => `<button class="res-sub-pill" title="Open subtopic ${st}" onclick="openSubtopic('${st}')">${st}</button>`).join('')}
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button class="pill-btn" onclick="toggleResNotesBox('${r.id}')">${isOpen?'▾ Hide Notes':'▸ My Notes'}${hasNote?' · ✓ Saved':''}</button>
+        </div>
+        ${isOpen ? `
+          <div class="res-notes-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:7px;">
+              <span style="font-size:12.5px;font-weight:700;color:var(--text-muted);">Type or dictate key arguments, quotes, or essay links (auto-saved):</span>
+              <button class="pill-btn res-mic-btn ${resRecId===r.id?'listening':''}" id="mic-${r.id}" onclick="toggleResDictate('${r.id}')">${resRecId===r.id?'⏹ Stop Dictating':'🎙️ Dictate'}</button>
+            </div>
+            <textarea class="res-textarea" id="note-${r.id}" placeholder="e.g. Useful historian quote, key argument, or link to an essay question..." oninput="saveResNote('${r.id}', this.value)">${escHtml(note)}</textarea>
+          </div>` : ''}
+      </div>`;
+  }).join('')}</div>`;
+}
+function openResExportModal() {
+  const all = APP_DATA.additionalResources || [];
+  state.resChecked = state.resChecked || {};
+  state.resNotes = state.resNotes || {};
+  const entries = all.filter(r => state.resChecked[r.id] || (state.resNotes[r.id] && state.resNotes[r.id].trim()));
+  const courseTitle = document.title || 'A-Level History Revision Companion';
+  const today = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+  const doneCnt = all.filter(r => state.resChecked[r.id]).length;
+  const plainLines = [
+    `${courseTitle} — Wider Reading & Viewing Log`,
+    `Exported: ${today} | Completed: ${doneCnt} / ${all.length} resources`,
+    '============================================================',
+    ''
+  ];
+  entries.forEach((r, i) => {
+    plainLines.push(`${i+1}. ${r.title} — ${r.creator} [${r.categoryLabel || r.category}] ${state.resChecked[r.id] ? '(✓ Completed)' : '(Notes Added)'}`);
+    plainLines.push(`   Course Relevance: ${r.relevance}`);
+    if (state.resNotes[r.id] && state.resNotes[r.id].trim()) {
+      plainLines.push(`   My Notes: ${state.resNotes[r.id].trim()}`);
+    }
+    plainLines.push('');
+  });
+  window._resExportPlain = plainLines.join('\n');
+  const old = document.getElementById('resExportModal');
+  if (old) old.remove();
+  const modal = document.createElement('div');
+  modal.id = 'resExportModal';
+  modal.className = 'res-modal-bg';
+  modal.onclick = e => { if (e.target === modal) modal.remove(); };
+  modal.innerHTML = `
+    <div class="res-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;font-size:1.3em;">📄 My Reading &amp; Viewing Log</h2>
+          <div style="font-size:13px;color:var(--text-muted);">${today} · Completed: <strong>${doneCnt} / ${all.length}</strong></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="pill-btn primary" onclick="copyResExport()">📋 Copy for UCAS / Docs</button>
+          <button class="pill-btn" onclick="printResExport()">🖨️ Print / Save PDF</button>
+          <button class="pill-btn" onclick="document.getElementById('resExportModal').remove()">✕ Close</button>
+        </div>
+      </div>
+      ${!entries.length ? `<p style="color:var(--text-muted);padding:18px 0;">You haven't ticked any resources or added notes yet. Tick off resources as you read, watch, or listen to build your personal wider-reading log!</p>` : `
+        <div id="resExportPrintable">
+          ${entries.map((r, i) => `
+            <div style="border-bottom:1px solid var(--border);padding:10px 0;">
+              <div style="font-weight:800;">${i+1}. ${escHtml(r.title)} <span style="font-weight:500;color:var(--text-muted);">— ${escHtml(r.creator)}</span></div>
+              <div style="font-size:12.5px;color:var(--text-muted);margin:3px 0;">${escHtml(r.categoryLabel || r.category)} · ${escHtml(r.relevance)} · ${state.resChecked[r.id]?'✅ Completed':'📝 Notes in progress'}</div>
+              ${state.resNotes[r.id] && state.resNotes[r.id].trim() ? `<div style="margin-top:5px;background:var(--surface-2);padding:8px 10px;border-radius:7px;font-size:13.5px;white-space:pre-wrap;">${escHtml(state.resNotes[r.id].trim())}</div>` : ''}
+            </div>`).join('')}
+        </div>`}
+    </div>`;
+  document.body.appendChild(modal);
+}
+function copyResExport() {
+  if (!window._resExportPlain) return;
+  navigator.clipboard.writeText(window._resExportPlain).then(() => alert('Reading & Viewing Log copied to clipboard!')).catch(() => alert('Could not copy automatically — please use Print / Save PDF.'));
+}
+function printResExport() {
+  const el = document.getElementById('resExportPrintable');
+  const w = window.open('', '_blank', 'width=820,height=700');
+  if (!w) { window.print(); return; }
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Reading &amp; Viewing Log</title><style>body{font-family:system-ui,sans-serif;max-width:740px;margin:28px auto;color:#111;line-height:1.55;}h1{font-size:20px;margin-bottom:4px;}.meta{color:#555;font-size:13px;margin-bottom:18px;}
+/* IGCSE 0977 Tabbed Exam Skills (Paper 1, Paper 2 Sample Paper, Paper 4 & Question Bank) */
+.ig-exam-tabs { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:18px; }
+@media (max-width:700px) { .ig-exam-tabs { grid-template-columns:repeat(2, 1fr); } }
+.ig-exam-tab {
+  border:1.5px solid var(--border); background:var(--surface); color:var(--text-muted);
+  font-family:inherit; font-size:13px; font-weight:800; padding:11px 10px; border-radius:12px;
+  cursor:pointer; box-shadow:var(--shadow); transition:all .15s; text-align:center;
+}
+.ig-exam-tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+.ig-model-box {
+  background:var(--surface-2); border:1px solid var(--border); border-left:4px solid var(--accent);
+  border-radius:12px; padding:15px 18px; margin-top:12px;
+}
+.ig-examiner-note {
+  margin-top:10px; padding:10px 13px; border-radius:9px;
+  background:var(--surface); border-left:4px solid #059669; font-size:.9em;
+}
+.p2-src-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; margin:14px 0 20px; }
+@media (max-width:820px) { .p2-src-grid { grid-template-columns:1fr; } }
+.p2-src-card {
+  background:var(--surface); border:1.5px solid var(--border); border-radius:14px;
+  padding:16px 18px; box-shadow:var(--shadow); display:flex; flex-direction:column; justify-content:space-between;
+}
+.p2-src-quote {
+  background:var(--surface-2); border-left:4px solid var(--accent); border-radius:8px;
+  padding:12px 14px; font-style:italic; font-size:.94em; margin:8px 0 10px; line-height:1.55;
+}
+.p2-src-fig { margin:8px 0 10px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; overflow:hidden; cursor:zoom-in; }
+.p2-src-fig img { width:auto; max-width:100%; height:auto; max-height:320px; object-fit:contain; display:block; margin:0 auto; }
+.p2-src-fig figcaption { padding:7px 10px; font-size:11.5px; color:var(--text-muted); text-align:center; }
+.p2-analysis {
+  display:none; margin-top:10px; padding:12px 14px; border-radius:10px;
+  background:var(--surface-2); border:1px solid var(--border); font-size:.89em;
+}
+.p2-analysis.show { display:block; }
+.p2-q-card {
+  background:var(--surface); border:1.5px solid var(--border); border-left:5px solid var(--accent);
+  border-radius:14px; padding:18px 20px; margin-bottom:16px; box-shadow:var(--shadow);
+}
+.p2-model-wrap { display:none; margin-top:12px; padding:14px 16px; border-radius:11px; background:var(--surface-2); border:1px solid var(--border); }
+.p2-model-wrap.show { display:block; }
+
+/* IGCSE Interactive 4-Stage WWII & Holocaust Europe Map */
+.ww2-stage-bar { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin:14px 0 12px; }
+@media (max-width:720px) { .ww2-stage-bar { grid-template-columns:repeat(2, 1fr); } }
+.ww2-s-btn {
+  border:1.5px solid var(--border); background:var(--surface-2); color:var(--text);
+  border-radius:11px; padding:9px 8px; cursor:pointer; font-family:inherit;
+  display:flex; flex-direction:column; align-items:center; gap:2px; transition:all .15s;
+}
+.ww2-s-btn strong { font-size:13px; }
+.ww2-s-btn span { font-size:11px; opacity:.82; text-align:center; }
+.ww2-s-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); box-shadow:var(--shadow); }
+.ww2-toggles { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:10px 0 14px; }
+.ww2-t-chip {
+  border:1.5px solid var(--border); background:var(--surface); font-family:inherit;
+  font-size:12.5px; font-weight:800; padding:6px 12px; border-radius:999px; cursor:pointer; transition:all .12s;
+}
+.ww2-layout { display:grid; grid-template-columns:1.35fr 1fr; gap:16px; align-items:start; }
+@media (max-width:960px) { .ww2-layout { grid-template-columns:1fr; } }
+.ww2-svg-wrap svg { width:100%; height:auto; display:block; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); }
+.ww2-pin { cursor:pointer; }
+.ww2-pin circle { transition:r .14s, filter .14s; filter:drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
+.ww2-pin:hover circle { filter:drop-shadow(0 3px 7px rgba(0,0,0,.7)) brightness(1.12); }
+.ww2-node-list { display:grid; gap:7px; margin-top:12px; max-height:270px; overflow-y:auto; padding-right:4px; }
+.ww2-n-row {
+  text-align:left; width:100%; border:1.5px solid var(--border); background:var(--surface-2);
+  color:var(--text); font-family:inherit; font-size:12.5px; padding:8px 11px; border-radius:9px;
+  cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+.ww2-n-row.active { background:var(--surface); border-color:var(--accent); font-weight:700; box-shadow:var(--shadow); }
+.ww2-badge { display:inline-block; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; color:#fff; }
+.ww2-cta {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  background:var(--accent-soft); border:1.5px solid var(--accent); border-radius:12px;
+  padding:12px 16px; margin:0 0 18px;
+}
+
+</style></head><body><h1>${escHtml(document.title)} — Wider Reading &amp; Viewing Log</h1><div class="meta">Printed ${new Date().toLocaleDateString('en-GB')}</div>${el ? el.innerHTML : '<p>No entries logged yet.</p>'}</body></html>`);
+  w.document.close(); w.focus(); setTimeout(() => w.print(), 250);
+}
+function renderResources() {
+  stopResDictate();
+  document.getElementById('crumb').textContent = 'Additional Resources & Reading Log';
+  const all = APP_DATA.additionalResources || [];
+  state.resChecked = state.resChecked || {};
+  const doneCnt = all.filter(r => state.resChecked[r.id]).length;
+  const pct = all.length ? Math.round((doneCnt / all.length) * 100) : 0;
+  const libCnt = all.filter(r => r.inLibrary).length;
+
+  const tabsHtml = RES_CATS.map(c => {
+    const cnt = c.id === 'ALL' ? all.length : all.filter(r => r.category === c.id).length;
+    if (c.id !== 'ALL' && cnt === 0) return '';
+    return `<button class="res-tab ${resState.cat===c.id?'active':''}" onclick="setResCat('${c.id}')">${c.icon} ${c.label} (${cnt})</button>`;
+  }).join('');
+
+  document.getElementById('app').innerHTML = `
+    <div class="prose-card" id="ttsTarget">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h1 style="margin:0 0 4px;font-size:1.5em;">🎬 Additional Resources &amp; Wider Reading Log</h1>
+          <div style="font-size:.92em;color:var(--text-muted);">Curated books, documentaries, films, podcasts &amp; archives — track what you explore and type or dictate your own notes.</div>
+        </div>
+        <button class="pill-btn primary" onclick="openResExportModal()">📄 Export / Print My Reading &amp; Viewing Log</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;margin-top:12px;">
+        <span>Your Wider-Reading Progress: <strong style="color:#059669;">${doneCnt} / ${all.length}</strong> resources explored (${pct}%)</span>
+        <span style="color:var(--text-muted);">🏫 ${libCnt} titles in FAC History Library</span>
+      </div>
+      <div class="res-prog-wrap"><div class="res-prog-fill" style="width:${pct}%;"></div></div>
+      <div class="res-caution"><strong>ℹ️ UK Availability Note:</strong> Streaming, broadcast, and podcast catalogues change frequently. Platform suggestions below are indicative — always check BBC iPlayer, Channel 4, Spotify, YouTube, or the <strong>Fine Arts College History Department Library</strong> for current access.</div>
+      <div class="res-tabs">${tabsHtml}</div>
+      <div class="res-filters">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+          <button class="pill-btn ${resState.yr==='ALL'?'primary':''}" onclick="setResYr('ALL')">All Years</button>
+          <button class="pill-btn ${resState.yr==='Y12'?'primary':''}" onclick="setResYr('Y12')">Y12</button>
+          <button class="pill-btn ${resState.yr==='Y13'?'primary':''}" onclick="setResYr('Y13')">Y13</button>
+          <span style="opacity:.35;">|</span>
+          <button class="pill-btn ${resState.status==='ALL'?'primary':''}" onclick="setResStatus('ALL')">All</button>
+          <button class="pill-btn ${resState.status==='DONE'?'primary':''}" onclick="setResStatus('DONE')">✓ Completed (${doneCnt})</button>
+          <button class="pill-btn ${resState.status==='TODO'?'primary':''}" onclick="setResStatus('TODO')">○ To Explore</button>
+          <button class="pill-btn ${resState.status==='LIB'?'primary':''}" onclick="setResStatus('LIB')">🏫 FAC Library (${libCnt})</button>
+        </div>
+        <input type="search" class="search-box" style="width:230px;padding:7px 11px;" placeholder="Search title, author, topic..." value="${escHtml(resState.search)}" oninput="setResSearch(this.value)">
+      </div>
+      <div id="resListMount"></div>
+    </div>`;
+  renderResourcesList();
+}
+
+function renderWritingLabHtml(wl) {
+  const sA = wl.sectionAModel;
+  const mE = wl.modelEssaySlice;
+  return `
+    <div class="prose-card" style="margin-bottom:20px;" id="ttsTarget">
+      <h1 style="margin:0 0 6px;font-size:1.5em;">✍️ A* Sentence Starters Bank</h1>
+      <p style="margin:0 0 12px;color:var(--text-muted);">High-level analytical stems to lift essays and Section A answers from narrative description into Level 5 evaluation.</p>
+      <div class="wl-starter-grid">
+        ${(wl.sentenceStarters || []).map(cat => `
+          <div class="wl-starter-card">
+            <h3>${cat.category}</h3>
+            <ul>${(cat.stems || []).map(st => `<li>${st}</li>`).join('')}</ul>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="prose-card" style="margin-bottom:20px;">
+      <h2 style="margin:0 0 10px;">📝 Model Essay Introduction &amp; Complete Analytical Theme (with Examiner Commentary)</h2>
+      <div class="wl-q-banner">Essay Question: ${mE.question}</div>
+
+      <h3 style="margin:14px 0 8px;">1. A* Model Introduction (Defining Criteria &amp; Nuanced Thesis)</h3>
+      <div class="wl-model-box">${mE.introText}</div>
+      <div class="wl-commentary-box"><strong>🧠 Examiner Commentary — Thinking Behind the Introduction:</strong><br>${mE.introCommentary}</div>
+
+      <h3 style="margin:14px 0 8px;">2. Complete A* Analytical Theme with Interim Judgement — ${mE.themeTitle}</h3>
+      <div class="wl-model-box">${mE.themeText}</div>
+      <div class="wl-commentary-box"><strong>🧠 Examiner Commentary — Thinking Behind the Theme &amp; Judgement:</strong><br>${mE.themeCommentary}</div>
+    </div>
+
+    <div class="prose-card">
+      <div style="margin-bottom:8px;"><span class="badge" style="background:var(--accent-soft);color:var(--accent);font-weight:800;">${sA.badge}</span></div>
+      <h2 style="margin:0 0 10px;">🔍 Model Section A Question, Walkthrough &amp; A* Response</h2>
+      <div class="wl-q-banner">${sA.question}</div>
+
+      <h3 style="margin:12px 0 6px;">${sA.extractTitle}</h3>
+      <div class="wl-source-box">${sA.extractText}</div>
+
+      <h3 style="margin:14px 0 8px;">🧭 Step-by-Step Examiner Walkthrough: How to Approach This Question</h3>
+      <div class="wl-steps-grid">
+        ${(sA.howToSteps || []).map(st => `
+          <div class="wl-step-card">
+            <h4>${st.step}</h4>
+            <div>${st.guidance}</div>
+          </div>`).join('')}
+      </div>
+
+      <h3 style="margin:14px 0 8px;">⭐ Full A* Model Response</h3>
+      <div class="wl-model-box">${sA.modelResponseHtml}</div>
+      <div class="wl-commentary-box"><strong>🧠 Examiner Commentary — Why This Hits Level 5:</strong><br>${sA.examinerCommentary}</div>
+    </div>`;
 }
 
 function renderExams(filterYr = 'ALL') {
   pqState.filterYr = filterYr;
   document.getElementById('crumb').textContent = 'Exam Skills & Verified Past Questions';
   const hasPqCards = Array.isArray(APP_DATA.pastQuestionCards) && APP_DATA.pastQuestionCards.length > 0;
-  const modeBar = hasPqCards ? `
+  const hasWl = !!APP_DATA.writingLab;
+  const modeBar = (hasPqCards || hasWl) ? `
     <div class="exam-mode-bar">
-      <button class="exam-mode-btn ${pqState.mode==='toolkit'?'active':''}" onclick="setExamMode('toolkit')">📚 Exam Toolkit, Skeleton Plans &amp; Past Papers</button>
-      <button class="exam-mode-btn ${pqState.mode==='flashcards'?'active':''}" onclick="setExamMode('flashcards')">🃏 Past-Question Flashcards (Key Terms, Criteria &amp; Themes · ${APP_DATA.pastQuestionCards.length})</button>
+      <button class="exam-mode-btn ${pqState.mode==='toolkit'?'active':''}" onclick="setExamMode('toolkit')">📚 Exam Toolkit &amp; Past Papers</button>
+      ${hasWl ? `<button class="exam-mode-btn ${pqState.mode==='writinglab'?'active':''}" onclick="setExamMode('writinglab')">✍️ A* Writing Lab (Starters, Models &amp; Section A)</button>` : ''}
+      ${hasPqCards ? `<button class="exam-mode-btn ${pqState.mode==='flashcards'?'active':''}" onclick="setExamMode('flashcards')">🃏 Past-Question Flashcards (${APP_DATA.pastQuestionCards.length})</button>` : ''}
     </div>` : '';
+
+  if (hasWl && pqState.mode === 'writinglab') {
+    document.getElementById('app').innerHTML = modeBar + renderWritingLabHtml(APP_DATA.writingLab);
+    return;
+  }
 
   if (hasPqCards && pqState.mode === 'flashcards') {
     const deck = getPqDeck();
@@ -1528,7 +2172,7 @@ document.getElementById('lsRange').oninput = e => { state.prefs.ls = +e.target.v
 document.getElementById('ttsRate').oninput = e => { state.prefs.ttsRate = +e.target.value; save(); applyPrefs(); };
 document.getElementById('resetProgress').onclick = () => {
   if (confirm('Reset all saved RAG ratings, quiz scores, and flashcard progress?')) {
-    state.rag = {}; state.quizScores = {}; state.fcMastered = {}; save(); renderNav(); openView('dashboard');
+    state.rag = {}; state.quizScores = {}; state.fcMastered = {}; state.pqMastered = {}; state.vocabMastered = {}; state.resChecked = {}; state.resNotes = {}; state.timeLog = {}; state.studyDays = []; state.quizCorrectTotal = 0; state.seenTrophies = []; state.lastRankIdx = 0; state.visitedAtlas = false; save(); renderNav(); openView('dashboard');
   }
 };
 
@@ -1544,10 +2188,416 @@ document.getElementById('searchBox').oninput = e => {
   if (currentView.type === 'dashboard') renderDashboard();
 };
 
+/* Gamification: Active Study Timer, 16-Tier Historical Social Hierarchy & Trophy Cabinet */
+const TUDOR_RANKS = [
+  { xp: 0,    icon: '🌾', title: 'Labourer / Peasant', desc: 'At the base of the Tudor Great Chain of Being' },
+  { xp: 30,   icon: '🧑‍🌾', title: 'Husbandman', desc: 'Small tenant farmer working the parish strips' },
+  { xp: 75,   icon: '🔨', title: 'Apprentice', desc: 'Learning a guild craft in a Tudor market town' },
+  { xp: 140,  icon: '⚒️', title: 'Journeyman', desc: 'Skilled wage-earning craftsman travelling the realm' },
+  { xp: 220,  icon: '🏡', title: 'Yeoman', desc: 'Prosperous freehold farmer — backbone of the shire' },
+  { xp: 320,  icon: '⚓', title: 'Master Craftsman / Merchant', desc: 'Guild leader trading English wool and cloth' },
+  { xp: 450,  icon: '🔔', title: 'Parish Constable / Churchwarden', desc: 'Maintaining local order and poor relief in the parish' },
+  { xp: 600,  icon: '📜', title: 'Gentleman', desc: 'Entered the minor gentry with a coat of arms' },
+  { xp: 780,  icon: '🛡️', title: 'Esquire', desc: 'Established landed gentry family in the county' },
+  { xp: 1000, icon: '⚖️', title: 'Justice of the Peace (JP)', desc: 'Enforcing Tudor statutes and order across the shires' },
+  { xp: 1250, icon: '⚔️', title: 'Knight of the Shire', desc: 'Representing the county in the House of Commons' },
+  { xp: 1550, icon: '🏰', title: 'Baron', desc: 'Summoned by royal writ to the House of Lords' },
+  { xp: 1900, icon: '🦅', title: 'Viscount', desc: 'Rising peer of the Tudor realm' },
+  { xp: 2300, icon: '🦁', title: 'Earl', desc: 'Great magnate commanding regional affinity and patronage' },
+  { xp: 2750, icon: '🏛️', title: 'Duke & Privy Councillor', desc: 'Inner-circle statesman advising the Crown at Court' },
+  { xp: 3300, icon: '👑', title: 'Tudor Monarch', desc: 'Supreme Governor at the summit of the Tudor realm' }
+];
+
+const GERMAN_RANKS = [
+  { xp: 0,    icon: '🌾', title: 'Farm Labourer', desc: 'Starting out at the base of the social ladder' },
+  { xp: 30,   icon: '🔧', title: 'Factory Worker', desc: 'Part of the industrial workforce in the cities and Ruhr' },
+  { xp: 75,   icon: '📐', title: 'Apprentice', desc: 'Learning a skilled trade in a workshop' },
+  { xp: 140,  icon: '⚙️', title: 'Skilled Tradesman', desc: 'Qualified specialist in industry and manufacturing' },
+  { xp: 220,  icon: '🔨', title: 'Master Craftsman', desc: 'Independent artisan running a workshop' },
+  { xp: 320,  icon: '🏪', title: 'Shopkeeper', desc: 'Small business owner in the lower middle class' },
+  { xp: 450,  icon: '📋', title: 'Civil Servant', desc: 'Trusted official in state administration' },
+  { xp: 600,  icon: '🎓', title: 'University Scholar', desc: 'Educated member of the professional classes' },
+  { xp: 780,  icon: '⚖️', title: 'Senior Judge', desc: 'High-ranking magistrate of the national courts' },
+  { xp: 1000, icon: '🏦', title: 'Banker & Financier', desc: 'Directing capital and national finance' },
+  { xp: 1250, icon: '🏭', title: 'Major Industrialist', desc: 'Titan of steel, coal, and heavy engineering' },
+  { xp: 1550, icon: '🏛️', title: 'Junker Landowner', desc: 'Influential Prussian estate owner with political clout' },
+  { xp: 1900, icon: '🎖️', title: 'Army General', desc: 'Senior commander of the armed forces' },
+  { xp: 2300, icon: '⭐', title: 'Field Marshal', desc: 'Supreme military strategist at the highest command' },
+  { xp: 2750, icon: '📜', title: 'Chancellor', desc: 'Head of government steering national and foreign policy' },
+  { xp: 3300, icon: '👑', title: 'Kaiser', desc: 'Sovereign at the summit of the Empire' }
+];
+
+function getCourseRanks() {
+  return (STORE_KEY && STORE_KEY.indexOf('tudors') >= 0) ? TUDOR_RANKS : GERMAN_RANKS;
+}
+function formatDur(secs) {
+  const s = Math.max(0, Math.floor(secs || 0));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  if (h > 0) return `${h}h ${m}m`;
+  if (m > 0) return `${m}m`;
+  return s > 0 ? `${s}s` : '0m';
+}
+function calcStudyStreak(days) {
+  if (!days || !days.length) return 0;
+  const set = new Set(days);
+  const d = new Date();
+  const fmt = dt => dt.toISOString().slice(0, 10);
+  if (!set.has(fmt(d))) d.setDate(d.getDate() - 1);
+  let streak = 0;
+  while (set.has(fmt(d))) { streak++; d.setDate(d.getDate() - 1); }
+  return streak;
+}
+function computeGamification() {
+  const subs = APP_DATA.subtopics || [];
+  const timeLog = state.timeLog || {};
+  const totalSecs = Object.values(timeLog).reduce((a, b) => a + (Number(b) || 0), 0);
+  const totalMins = Math.floor(totalSecs / 60);
+  const streak = calcStudyStreak(state.studyDays || []);
+  const quizzesPassed = subs.filter(s => state.quizScores[s.id] && state.quizScores[s.id].best >= 75).length;
+  const perfectQuiz = subs.some(s => state.quizScores[s.id] && state.quizScores[s.id].best === 100);
+  const greenCnt = subs.filter(s => state.rag[s.id] === 'green').length;
+  const subFcMastered = Object.values(state.fcMastered || {}).reduce((a, arr) => a + (Array.isArray(arr) ? arr.length : 0), 0);
+  const vocabMastered = Object.values(state.vocabMastered || {}).filter(Boolean).length;
+  const pqMastered = Object.values(state.pqMastered || {}).filter(Boolean).length;
+  const totalCardsMastered = subFcMastered + vocabMastered + pqMastered;
+  const resDone = Object.values(state.resChecked || {}).filter(Boolean).length;
+
+  const themeSecs = {};
+  subs.forEach(s => { themeSecs[s.themeId] = (themeSecs[s.themeId] || 0) + (timeLog[s.id] || 0); });
+  const themesStudied = Object.values(themeSecs).filter(sec => sec >= 300).length;
+  const targetThemes = Math.min(4, (APP_DATA.themes || []).length || 4);
+
+  const hasExtras = (Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length > 0) ||
+                    (Array.isArray(APP_DATA.glossaryItems) && APP_DATA.glossaryItems.length > 0);
+  const craftCur = (Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length > 0)
+    ? resDone : (Array.isArray(APP_DATA.glossaryItems) && APP_DATA.glossaryItems.length > 0 ? vocabMastered : quizzesPassed);
+  const craftGoal = (Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length > 0)
+    ? 3 : (Array.isArray(APP_DATA.glossaryItems) && APP_DATA.glossaryItems.length > 0 ? 15 : 10);
+  const craftTitle = (Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length > 0)
+    ? 'Wider Reader' : (hasExtras ? 'Vocabulary Virtuoso' : 'Exam Veteran');
+  const craftDesc = (Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length > 0)
+    ? 'Explore & tick off 3 Additional Resources' : (hasExtras ? 'Master 15 Glossary Vocabulary cards' : 'Pass 10 sub-topic quizzes at 75%+');
+
+  const trophies = [
+    { id:'t_15m',    icon:'⏱️', name:'First Steps',           desc:'Log 15 minutes of active revision',            cur: totalMins,          goal: 15 },
+    { id:'t_60m',    icon:'📖', name:'Focused Scholar',       desc:'Log 1 full hour of active revision',           cur: totalMins,          goal: 60 },
+    { id:'t_180m',   icon:'🕯️', name:'Dedicated Historian',   desc:'Log 3 hours of active revision',               cur: totalMins,          goal: 180 },
+    { id:'t_600m',   icon:'🏛️', name:'Master of the Archive', desc:'Log 10 hours of active revision',              cur: totalMins,          goal: 600 },
+    { id:'t_str3',   icon:'🔥', name:'3-Day Study Streak',    desc:'Revise actively on 3 consecutive days',        cur: streak,             goal: 3 },
+    { id:'t_str7',   icon:'⚡', name:'7-Day Revision Streak', desc:'Revise actively on 7 consecutive days',        cur: streak,             goal: 7 },
+    { id:'t_q1',     icon:'✅', name:'First Quiz Victory',    desc:'Score 75%+ on your first sub-topic quiz',      cur: quizzesPassed,      goal: 1 },
+    { id:'t_q5',     icon:'🎯', name:'Quiz Sharpshooter',     desc:'Score 75%+ on 5 different sub-topic quizzes',  cur: quizzesPassed,      goal: 5 },
+    { id:'t_q100',   icon:'💯', name:'Flawless Recall',       desc:'Achieve 100% on any sub-topic quiz',           cur: perfectQuiz ? 1 : 0, goal: 1 },
+    { id:'t_fc25',   icon:'🃏', name:'Card Apprentice',       desc:'Master 25 flashcards across any decks',        cur: totalCardsMastered, goal: 25 },
+    { id:'t_fc100',  icon:'🌟', name:'Flashcard Virtuoso',    desc:'Master 100 flashcards across any decks',       cur: totalCardsMastered, goal: 100 },
+    { id:'t_rag5',   icon:'🟢', name:'Confidence Builder',    desc:'Rate 5 sub-topics Green (RAG confident)',      cur: greenCnt,           goal: 5 },
+    { id:'t_themes', icon:'🧭', name:'Theme All-Rounder',     desc:`Spend 5+ mins in ${targetThemes} different themes`, cur: themesStudied, goal: targetThemes },
+    { id:'t_atlas',  icon:'🗺️', name:'Historical Cartographer', desc:'Explore the Interactive Map / WWII Atlas',   cur: state.visitedAtlas ? 1 : 0, goal: 1 },
+    { id:'t_craft',  icon:'🎓', name: craftTitle,             desc: craftDesc,                                      cur: craftCur,           goal: craftGoal }
+  ].map(t => Object.assign(t, { unlocked: t.cur >= t.goal }));
+
+  const unlockedCount = trophies.filter(t => t.unlocked).length;
+  const quizCorrectXP = Math.max((state.quizCorrectTotal || 0) * 5, quizzesPassed * 30);
+  const totalXP = (totalMins * 2) + quizCorrectXP + (quizzesPassed * 25) + (totalCardsMastered * 3)
+                + (resDone * 15) + (greenCnt * 10) + ((state.studyDays || []).length * 15) + (unlockedCount * 50);
+
+  const ranks = getCourseRanks();
+  let rankIdx = 0;
+  for (let i = 0; i < ranks.length; i++) {
+    if (totalXP >= ranks[i].xp) rankIdx = i;
+  }
+  const rank = ranks[rankIdx];
+  const nextRank = ranks[rankIdx + 1] || null;
+  const pctToNext = nextRank
+    ? Math.min(100, Math.round(((totalXP - rank.xp) / (nextRank.xp - rank.xp)) * 100))
+    : 100;
+  const xpToNext = nextRank ? Math.max(0, nextRank.xp - totalXP) : 0;
+
+  return { totalXP, totalSecs, totalMins, streak, rank, rankIdx, nextRank, pctToNext, xpToNext, trophies, unlockedCount, ranks };
+}
+
+function showGmToast(msg) {
+  let el = document.getElementById('gmToast');
+  if (!el) { el = document.createElement('div'); el.id = 'gmToast'; document.body.appendChild(el); }
+  el.innerHTML = msg;
+  el.classList.add('show');
+  clearTimeout(window._gmToastT);
+  window._gmToastT = setTimeout(() => el.classList.remove('show'), 4500);
+}
+function checkGamificationMilestones() {
+  const g = computeGamification();
+  state.seenTrophies = state.seenTrophies || [];
+  let changed = false;
+  const newT = g.trophies.filter(t => t.unlocked && !state.seenTrophies.includes(t.id));
+  if (newT.length) {
+    newT.forEach(t => state.seenTrophies.push(t.id));
+    showGmToast(`<strong>🏆 Trophy Unlocked!</strong><br>${newT[0].icon} ${newT[0].name} (+50 XP)`);
+    changed = true;
+  }
+  if (g.rankIdx > (state.lastRankIdx || 0)) {
+    state.lastRankIdx = g.rankIdx;
+    showGmToast(`<strong>⬆️ Rank Up! Level ${g.rankIdx+1} / ${g.ranks.length}</strong><br>${g.rank.icon} ${g.rank.title}`);
+    changed = true;
+  }
+  if (changed) save();
+}
+
+function renderDashRankBanner() {
+  const g = computeGamification();
+  const nextHtml = g.nextRank
+    ? `Next Level Up: <strong>${g.nextRank.icon} ${g.nextRank.title}</strong> (${g.xpToNext} XP to go)`
+    : `<strong>👑 Maximum Rank Achieved!</strong> You have reached the summit of the hierarchy.`;
+  return `
+    <div class="gm-banner">
+      <div class="gm-banner-top">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+            <span class="gm-rank-pill">${g.rank.icon} Rank ${g.rankIdx+1}/${g.ranks.length}: ${g.rank.title}</span>
+            <span class="badge" style="font-weight:800;">⭐ ${g.totalXP} XP</span>
+          </div>
+          <div style="font-size:13px;color:var(--text-muted);">${g.rank.desc}</div>
+        </div>
+        <button class="pill-btn primary" onclick="openView('progress')">🏆 Timer Log, Ranks &amp; Trophies →</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;flex-wrap:wrap;gap:6px;">
+        <span>${nextHtml}</span>
+        <strong>${g.pctToNext}%</strong>
+      </div>
+      <div class="gm-bar-track"><div class="gm-bar-fill" style="width:${g.pctToNext}%;"></div></div>
+      <div class="gm-kpis">
+        <span class="gm-kpi-chip">⏱️ Active Study: ${formatDur(g.totalSecs)}</span>
+        <span class="gm-kpi-chip">🔥 Streak: ${g.streak} day${g.streak===1?'':'s'}</span>
+        <span class="gm-kpi-chip">🏆 Trophies: ${g.unlockedCount} / ${g.trophies.length}</span>
+      </div>
+    </div>`;
+}
+
+function renderProgress() {
+  document.getElementById('crumb').textContent = 'Progress, Active Timer Log & Trophies';
+  const g = computeGamification();
+  const subs = APP_DATA.subtopics || [];
+  const timeLog = state.timeLog || {};
+  const maxSubSec = Math.max(300, ...subs.map(s => timeLog[s.id] || 0));
+
+  const nextText = g.nextRank
+    ? `Next Level Up: <strong>${g.nextRank.icon} ${g.nextRank.title}</strong> (${g.xpToNext} XP needed)`
+    : `<strong>👑 Maximum Rank Achieved!</strong>`;
+
+  let timeByThemeHtml = '';
+  (APP_DATA.themes || []).forEach(th => {
+    const tSubs = subs.filter(s => s.themeId === th.id);
+    const tTotal = tSubs.reduce((a, s) => a + (timeLog[s.id] || 0), 0);
+    timeByThemeHtml += `
+      <div style="margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid var(--border);">
+          <strong style="font-size:14.5px;"><span class="theme-dot" style="background:${th.color}"></span>${th.shortTitle}</strong>
+          <span class="badge">${formatDur(tTotal)}</span>
+        </div>
+        ${tSubs.map(s => {
+          const sec = timeLog[s.id] || 0;
+          const pct = Math.min(100, Math.round((sec / maxSubSec) * 100));
+          return `
+            <div class="gm-time-row">
+              <button class="sub-btn" style="padding:3px 6px;margin:0;" onclick="openSubtopic('${s.id}')"><span>${s.code} · ${s.shortTitle}</span></button>
+              <div class="gm-time-bar-wrap"><div class="gm-time-bar" style="width:${pct}%;background:${th.color};"></div></div>
+              <div style="text-align:right;font-weight:700;color:${sec>0?'var(--text)':'var(--text-muted)'};">${formatDur(sec)}</div>
+            </div>`;
+        }).join('')}
+      </div>`;
+  });
+
+  document.getElementById('app').innerHTML = `
+    <div class="prose-card" style="margin-bottom:18px;" id="ttsTarget">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+        <div>
+          <span class="gm-rank-pill" style="margin-bottom:6px;">${g.rank.icon} Rank ${g.rankIdx+1} of ${g.ranks.length} · ${g.rank.title}</span>
+          <h1 style="margin:4px 0 4px;font-size:1.5em;">🏆 Revision Timer Log, Ranks &amp; Trophies</h1>
+          <div style="font-size:13.5px;color:var(--text-muted);">${g.rank.desc} · Active study timer automatically pauses when you switch tabs or go idle (90s).</div>
+        </div>
+        <button class="pill-btn primary" onclick="openProgressReport()">📄 Print / Copy Revision Report</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-top:8px;flex-wrap:wrap;gap:6px;">
+        <span>⭐ <strong>${g.totalXP} XP</strong> · ${nextText}</span>
+        <strong>${g.pctToNext}%</strong>
+      </div>
+      <div class="gm-bar-track"><div class="gm-bar-fill" style="width:${g.pctToNext}%;"></div></div>
+      <div class="gm-kpis">
+        <span class="gm-kpi-chip">⏱️ Total Active Time: ${formatDur(g.totalSecs)}</span>
+        <span class="gm-kpi-chip">🔥 Study Streak: ${g.streak} day${g.streak===1?'':'s'}</span>
+        <span class="gm-kpi-chip">🏆 Trophies Unlocked: ${g.unlockedCount} / ${g.trophies.length}</span>
+      </div>
+      <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted);">
+        <strong>How XP is earned:</strong> +2 XP/active minute · +5 XP/correct quiz answer (+25 XP for 75%+) · +3 XP/flashcard or glossary card mastered · +10 XP/Green RAG · +15 XP/study day or resource logged · +50 XP/trophy unlocked.
+      </div>
+    </div>
+
+    <div class="prose-card" style="margin-bottom:18px;">
+      <h2 style="margin:0 0 4px;">🏆 Trophy Cabinet (${g.unlockedCount} / ${g.trophies.length} Unlocked)</h2>
+      <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-muted);">Each unlocked trophy awards a <strong>+50 XP</strong> bonus towards your next rank!</p>
+      <div class="gm-trophy-grid">
+        ${g.trophies.map(t => {
+          const pct = Math.min(100, Math.round((t.cur / t.goal) * 100));
+          return `
+            <div class="gm-trophy ${t.unlocked?'unlocked':''}">
+              <div class="gm-trophy-head">
+                <span class="gm-trophy-icon">${t.icon}</span>
+                <div>
+                  <div style="font-weight:800;font-size:14px;">${t.name}</div>
+                  <div style="font-size:11.5px;font-weight:700;color:${t.unlocked?'#059669':'var(--text-muted)'};">${t.unlocked ? '✓ Unlocked (+50 XP)' : `${Math.min(t.cur, t.goal)} / ${t.goal}`}</div>
+                </div>
+              </div>
+              <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:6px;">${t.desc}</div>
+              <div class="gm-bar-track" style="height:6px;margin:0;"><div class="gm-bar-fill" style="width:${pct}%;"></div></div>
+            </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="prose-card" style="margin-bottom:18px;">
+      <h2 style="margin:0 0 4px;">⏱️ Active Study Time by Topic</h2>
+      <p style="margin:0 0 14px;font-size:13.5px;color:var(--text-muted);">Click any topic with 0m to jump straight in and balance your revision across the whole specification.</p>
+      ${timeByThemeHtml}
+    </div>
+
+    <div class="prose-card">
+      <h2 style="margin:0 0 4px;">👑 Historical Social Hierarchy Ladder (${g.ranks.length} Ranks)</h2>
+      <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-muted);">Climb all ${g.ranks.length} historical tiers from ${g.ranks[0].title} to ${g.ranks[g.ranks.length-1].title}!</p>
+      <div class="gm-ladder">
+        ${g.ranks.map((r, i) => {
+          const cls = i === g.rankIdx ? 'current' : (i < g.rankIdx ? 'reached' : '');
+          const tag = i === g.rankIdx ? '⭐ Current Rank' : (i < g.rankIdx ? '✓ Unlocked' : `🔒 ${r.xp} XP`);
+          return `
+            <div class="gm-tier ${cls}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;">
+                <strong>${i+1}. ${r.icon} ${r.title}</strong>
+                <span style="font-size:11px;font-weight:800;color:${i<=g.rankIdx?'#059669':'var(--text-muted)'};">${tag}</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-muted);">${r.desc}</div>
+            </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+}
+
+function openProgressReport() {
+  const g = computeGamification();
+  const subs = APP_DATA.subtopics || [];
+  const timeLog = state.timeLog || {};
+  const today = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+  const rows = subs.map(s => `<tr><td>${s.code} · ${s.shortTitle}</td><td>${formatDur(timeLog[s.id]||0)}</td><td>${(state.rag[s.id]||'—').toUpperCase()}</td><td>${state.quizScores[s.id]?state.quizScores[s.id].best+'%':'—'}</td></tr>`).join('');
+  const w = window.open('', '_blank', 'width=820,height=740');
+  if (!w) { window.print(); return; }
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Revision Progress Report</title><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;color:#111;line-height:1.5;}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px;}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;}th{background:#f1f5f9;}
+/* IGCSE 0977 Tabbed Exam Skills (Paper 1, Paper 2 Sample Paper, Paper 4 & Question Bank) */
+.ig-exam-tabs { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:18px; }
+@media (max-width:700px) { .ig-exam-tabs { grid-template-columns:repeat(2, 1fr); } }
+.ig-exam-tab {
+  border:1.5px solid var(--border); background:var(--surface); color:var(--text-muted);
+  font-family:inherit; font-size:13px; font-weight:800; padding:11px 10px; border-radius:12px;
+  cursor:pointer; box-shadow:var(--shadow); transition:all .15s; text-align:center;
+}
+.ig-exam-tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+.ig-model-box {
+  background:var(--surface-2); border:1px solid var(--border); border-left:4px solid var(--accent);
+  border-radius:12px; padding:15px 18px; margin-top:12px;
+}
+.ig-examiner-note {
+  margin-top:10px; padding:10px 13px; border-radius:9px;
+  background:var(--surface); border-left:4px solid #059669; font-size:.9em;
+}
+.p2-src-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; margin:14px 0 20px; }
+@media (max-width:820px) { .p2-src-grid { grid-template-columns:1fr; } }
+.p2-src-card {
+  background:var(--surface); border:1.5px solid var(--border); border-radius:14px;
+  padding:16px 18px; box-shadow:var(--shadow); display:flex; flex-direction:column; justify-content:space-between;
+}
+.p2-src-quote {
+  background:var(--surface-2); border-left:4px solid var(--accent); border-radius:8px;
+  padding:12px 14px; font-style:italic; font-size:.94em; margin:8px 0 10px; line-height:1.55;
+}
+.p2-src-fig { margin:8px 0 10px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; overflow:hidden; cursor:zoom-in; }
+.p2-src-fig img { width:auto; max-width:100%; height:auto; max-height:320px; object-fit:contain; display:block; margin:0 auto; }
+.p2-src-fig figcaption { padding:7px 10px; font-size:11.5px; color:var(--text-muted); text-align:center; }
+.p2-analysis {
+  display:none; margin-top:10px; padding:12px 14px; border-radius:10px;
+  background:var(--surface-2); border:1px solid var(--border); font-size:.89em;
+}
+.p2-analysis.show { display:block; }
+.p2-q-card {
+  background:var(--surface); border:1.5px solid var(--border); border-left:5px solid var(--accent);
+  border-radius:14px; padding:18px 20px; margin-bottom:16px; box-shadow:var(--shadow);
+}
+.p2-model-wrap { display:none; margin-top:12px; padding:14px 16px; border-radius:11px; background:var(--surface-2); border:1px solid var(--border); }
+.p2-model-wrap.show { display:block; }
+
+/* IGCSE Interactive 4-Stage WWII & Holocaust Europe Map */
+.ww2-stage-bar { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin:14px 0 12px; }
+@media (max-width:720px) { .ww2-stage-bar { grid-template-columns:repeat(2, 1fr); } }
+.ww2-s-btn {
+  border:1.5px solid var(--border); background:var(--surface-2); color:var(--text);
+  border-radius:11px; padding:9px 8px; cursor:pointer; font-family:inherit;
+  display:flex; flex-direction:column; align-items:center; gap:2px; transition:all .15s;
+}
+.ww2-s-btn strong { font-size:13px; }
+.ww2-s-btn span { font-size:11px; opacity:.82; text-align:center; }
+.ww2-s-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); box-shadow:var(--shadow); }
+.ww2-toggles { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:10px 0 14px; }
+.ww2-t-chip {
+  border:1.5px solid var(--border); background:var(--surface); font-family:inherit;
+  font-size:12.5px; font-weight:800; padding:6px 12px; border-radius:999px; cursor:pointer; transition:all .12s;
+}
+.ww2-layout { display:grid; grid-template-columns:1.35fr 1fr; gap:16px; align-items:start; }
+@media (max-width:960px) { .ww2-layout { grid-template-columns:1fr; } }
+.ww2-svg-wrap svg { width:100%; height:auto; display:block; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); }
+.ww2-pin { cursor:pointer; }
+.ww2-pin circle { transition:r .14s, filter .14s; filter:drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
+.ww2-pin:hover circle { filter:drop-shadow(0 3px 7px rgba(0,0,0,.7)) brightness(1.12); }
+.ww2-node-list { display:grid; gap:7px; margin-top:12px; max-height:270px; overflow-y:auto; padding-right:4px; }
+.ww2-n-row {
+  text-align:left; width:100%; border:1.5px solid var(--border); background:var(--surface-2);
+  color:var(--text); font-family:inherit; font-size:12.5px; padding:8px 11px; border-radius:9px;
+  cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+.ww2-n-row.active { background:var(--surface); border-color:var(--accent); font-weight:700; box-shadow:var(--shadow); }
+.ww2-badge { display:inline-block; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; color:#fff; }
+.ww2-cta {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  background:var(--accent-soft); border:1.5px solid var(--accent); border-radius:12px;
+  padding:12px 16px; margin:0 0 18px;
+}
+
+</style></head><body><h1>${document.title} — Revision Progress Report</h1><p><strong>Date:</strong> ${today} &nbsp;|&nbsp; <strong>Rank:</strong> ${g.rank.title} (Level ${g.rankIdx+1}/${g.ranks.length}, ${g.totalXP} XP) &nbsp;|&nbsp; <strong>Active Study Time:</strong> ${formatDur(g.totalSecs)} &nbsp;|&nbsp; <strong>Trophies:</strong> ${g.unlockedCount}/${g.trophies.length}</p><table><thead><tr><th>Sub-Topic</th><th>Active Time</th><th>RAG</th><th>Best Quiz</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);
+  w.document.close(); w.focus(); setTimeout(() => w.print(), 250);
+}
+
+/* Silent Anti-Idle Active Timer (pauses on tab hide or 90s inactivity) */
+let _lastAct = Date.now(), _tickUnsaved = 0;
+['mousemove','keydown','scroll','click','touchstart'].forEach(ev =>
+  document.addEventListener(ev, () => { _lastAct = Date.now(); }, { passive: true })
+);
+setInterval(() => {
+  if (document.hidden || (Date.now() - _lastAct > 90000)) return;
+  const key = (currentView && currentView.type === 'subtopic' && currentView.id) ? currentView.id : ((currentView && currentView.type) || 'dashboard');
+  state.timeLog = state.timeLog || {};
+  state.timeLog[key] = (state.timeLog[key] || 0) + 5;
+  const today = new Date().toISOString().slice(0, 10);
+  state.studyDays = state.studyDays || [];
+  if (!state.studyDays.includes(today)) state.studyDays.push(today);
+  _tickUnsaved += 5;
+  if (_tickUnsaved >= 15) {
+    _tickUnsaved = 0;
+    save();
+    checkGamificationMilestones();
+  }
+}, 5000);
+window.addEventListener('beforeunload', () => { if (_tickUnsaved > 0) save(); });
+
 applyPrefs();
 renderNav();
 renderDashboard();
 </script>
 </body>
 </html>
+
 
