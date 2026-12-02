@@ -1674,11 +1674,11 @@ function getPracticeTemplates() {
           { key:'p2', title:'Disagree / Other Factors (2 Explained Points)', tip:'Explain counter-evidence or more important alternative factors.', starters:['On the other hand, this view can be challenged because...', 'A more decisive factor was...', 'This mattered more because...'] },
           { key:'p3', title:'Sustained Judgement (Level 5)', tip:'Answer "How far?" directly and weigh why one side outweighs the other.', starters:['Overall, I agree only partially / to a large extent because...', 'Ultimately, while [Factor A] was important, [Factor B] was decisive because...'] }
         ] },
-      { id:'ig_p2', label:'Paper 2: Source Evaluation (8/10m)', hint:'Evaluate the source using Content/Message + Provenance (Nature, Origin, Purpose) + Contextual Knowledge.',
+      { id:'ig_p2', label:'Paper 2: Source Questions (a–e, 7–9m)', hint:'Cambridge 0977 Paper 2 (40 marks: Q(a) 7m, Q(b–d) 8m, Q(e) 9m). View Sources A–F in the Paper 2 Sample tab, then combine Content/Quotes + Provenance (Who/When/Why) + Contextual Knowledge.',
         sections:[
-          { key:'p1', title:'Message & Content (Quote Specific Details)', tip:'Identify the source\'s big message and support it with exact details or quotes from the source.', starters:['The main message of Source [X] is that...', 'This is shown by the detail/quote "..." which suggests...'] },
-          { key:'p2', title:'Provenance (Author, Date, Audience & Purpose)', tip:'Explain how WHO wrote it, WHEN, and WHY affects its reliability or usefulness.', starters:['Given that Source [X] was produced by [author] in [year] for [audience], its purpose was to...', 'This makes it useful/limited because...'] },
-          { key:'p3', title:'Contextual Knowledge & Final Judgement', tip:'Cross-check the source against your own historical knowledge and reach a clear verdict.', starters:['From my contextual knowledge, this is corroborated / contradicted by...', 'Overall, Source [X] is therefore [very / partially] useful because...'] }
+          { key:'p1', title:'Direct Judgement & Source Content (Quote Specific Details)', tip:'Answer the exact question in your opening sentence and support with short quotes or visual details from the named source(s).', starters:['Overall, Source [X] / Sources [A and B] ...', 'This is shown by the detail/quote "..." which suggests...'] },
+          { key:'p2', title:'Provenance, Purpose & Cross-Referencing', tip:'Explain how WHO produced the source, WHEN, for WHOM, and WHY affects its message, reliability, or usefulness (or cross-reference Sources).', starters:['Given that Source [X] was produced by [author] in [year] for [audience], its purpose was to...', 'This strengthens / limits the evidence because...'] },
+          { key:'p3', title:'Contextual Knowledge & Final Verdict', tip:'Test the source(s) against precise Eastern Europe (1948–89) contextual knowledge and finish with a clear overall judgement.', starters:['From my contextual knowledge of [event/year], this is corroborated / contradicted by...', 'Therefore, overall, ...'] }
         ] },
       { id:'ig_p4', label:'Paper 4: 15m Account / 25m Essay', hint:'Multi-facet analytical paragraphs (e.g. Political, Economic, Social/Terror) with a sustained final judgement.',
         sections:[
@@ -1755,8 +1755,30 @@ function insertPsStarter(tplId, fieldKey, stem) {
   ta.focus();
   savePsField(tplId, fieldKey, ta.value);
 }
+function getPsQuestionBank(tplId) {
+  const all = APP_DATA.pastQuestions || [];
+  if (STORE_KEY && STORE_KEY.indexOf('igcse') >= 0) {
+    if (tplId === 'ig_p2') {
+      const p2 = (APP_DATA.paper2Sample && Array.isArray(APP_DATA.paper2Sample.questions)) ? APP_DATA.paper2Sample.questions : [];
+      if (p2.length) {
+        return p2.map(q => ({
+          year: 'Paper 2 ' + q.part + ' [' + q.marks + 'm]',
+          q: q.skillType || 'Source Q',
+          prompt: q.question
+        }));
+      }
+    }
+    const matched = all.filter(q => q.psType === tplId);
+    return matched;
+  }
+  if (tplId === 'al_secA_1c' || tplId === 'al_secA_2o') {
+    const sA = APP_DATA.writingLab && APP_DATA.writingLab.sectionAModel;
+    return sA && sA.question ? [{ year: 'Section A (30m)', q: 'Model', prompt: sA.question }] : [];
+  }
+  return all;
+}
 function pickPsPastQ(tplId, idx) {
-  const pqs = APP_DATA.pastQuestions || [];
+  const pqs = getPsQuestionBank(tplId);
   const item = pqs[idx];
   if (!item || !item.prompt) return;
   const val = item.prompt;
@@ -1846,7 +1868,7 @@ function renderPracticeStudioHtml() {
   const d = loadPsDraft(tpl.id);
   const allTxt = Object.values(d.fields || {}).join(' ').trim();
   const wc = allTxt ? allTxt.split(/\s+/).length : 0;
-  const pqs = APP_DATA.pastQuestions || [];
+  const pqs = getPsQuestionBank(tpl.id);
 
   return `
     <div class="prose-card" id="ttsTarget">
