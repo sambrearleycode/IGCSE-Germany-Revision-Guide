@@ -531,10 +531,14 @@ body {
 .qz-dot.ok { border-color: #10b981; background: #d1fae5; color: #047857; }
 .qz-dot.bad { border-color: #ef4444; background: #fee2e2; color: #b91c1c; }
 .qz-dot.cur.ok, .qz-dot.cur.bad { box-shadow: 0 0 0 2px var(--accent); }
-.ps-type-bar { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 14px; }
+.ps-type-bar { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 12px; }
 .ps-type-btn { border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 7px 12px; border-radius: 9px; cursor: pointer; }
 .ps-type-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-.ps-meta-grid { display: grid; grid-template-columns: 220px 1fr; gap: 10px; margin-bottom: 12px; }
+.ps-sub-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: -2px 0 14px; padding: 8px 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; align-items: center; }
+.ps-sub-label { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); margin-right: 4px; }
+.ps-sub-btn { border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 99px; cursor: pointer; }
+.ps-sub-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.ps-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
 @media (max-width:680px) { .ps-meta-grid { grid-template-columns: 1fr; } }
 .ps-input { width: 100%; padding: 8px 11px; border: 1.5px solid var(--border); border-radius: 9px; background: var(--bg); color: var(--text); font-family: inherit; font-size: 13.5px; }
 .ps-q-textarea { resize: vertical; min-height: 54px; line-height: 1.45; }
@@ -1656,36 +1660,79 @@ function renderResources() {
 }
 
 /* Interactive Exam Practice Writing Studio (Scaffolded + Sentence Starters + .txt / .pdf Export) */
-let psState = { typeIdx: 0 };
+let psState = { typeIdx: 0, subIdx: 0 };
 
 function getPracticeTemplates() {
   if (STORE_KEY && STORE_KEY.indexOf('igcse') >= 0) {
     return [
-      { id:'ig_4m', label:'Paper 1: 4-Mark Describe', hint:'Write 4 crisp, specific factual points (names, dates, events) — 1 mark per accurate point (~5 mins).',
-        sections:[{ key:'p1', title:'4 Specific Factual Points', tip:'Aim for 4 clear, distinct facts without wasting time on long explanations.', starters:['Firstly, in [year], ...', 'Secondly, ...', 'In addition, ...', 'Finally, ...'] }] },
-      { id:'ig_6m', label:'Paper 1: 6-Mark Explain', hint:'Write TWO developed PEEL paragraphs explaining two distinct reasons (~8–10 mins).',
+      { id:'ig_4m', label:'Paper 1: 4-Mark Describe', hint:'Write 4 crisp, specific factual points (names, dates, events) — 1 mark per accurate point (~3–4 mins). Pure AO1 recall: no introduction, no conclusion, no causal analysis.',
+        sections:[{ key:'p1', title:'4 Specific Factual Points', tip:'Aim for 4 clear, distinct facts (dates, terms, names, figures) in 4–5 crisp sentences.', starters:['Firstly, in [year], ...', 'Secondly, ...', 'In addition, ...', 'Finally, ...'] }] },
+      { id:'ig_6m', label:'Paper 1: 6-Mark Explain', hint:'Write TWO developed PEEL paragraphs explaining two distinct reasons (~7–8 mins). Pure causation — do not just tell the story.',
         sections:[
-          { key:'p1', title:'Reason 1 (Point → Evidence → Explain)', tip:'Identify one clear cause/reason, add a specific fact, and explicitly link back to the question.', starters:['One major reason why [topic] occurred was...', 'This was significant because...', 'As a result, this directly led to...'] },
-          { key:'p2', title:'Reason 2 (Point → Evidence → Explain)', tip:'Develop a second, distinct reason with precise detail.', starters:['A second important factor was...', 'For example, in [year]...', 'Consequently, this meant that...'] }
+          { key:'p1', title:'Reason 1 (Point → Evidence → Explain)', tip:'Identify one clear cause/reason, add a specific fact, and explicitly link back to the question.', starters:['One major reason why [topic] occurred was...', 'For example, in [year]...', 'This was significant because / Consequently, this led to...'] },
+          { key:'p2', title:'Reason 2 (Point → Evidence → Explain)', tip:'Develop a second, distinct reason with precise detail and a clear causal link.', starters:['A second important reason was...', 'Specifically, ...', 'As a result, this meant that...'] }
         ] },
-      { id:'ig_10m', label:'Paper 1: 10-Mark "How Far"', hint:'Balanced two-sided essay (Agree + Disagree) finishing with a clear, justified judgement (~15 mins).',
+      { id:'ig_10m', label:'Paper 1: 10-Mark "How Far"', hint:'Balanced two-sided essay (Agree + Disagree) finishing with a clear, justified Level 5 judgement (~22–25 mins).',
         sections:[
           { key:'p1', title:'Agree / Named Factor (2 Explained Points)', tip:'Explain how far the named factor/view is supported by specific evidence.', starters:['On one hand, there is strong evidence to agree that...', 'For instance, ...', 'This supports the view because...'] },
           { key:'p2', title:'Disagree / Other Factors (2 Explained Points)', tip:'Explain counter-evidence or more important alternative factors.', starters:['On the other hand, this view can be challenged because...', 'A more decisive factor was...', 'This mattered more because...'] },
-          { key:'p3', title:'Sustained Judgement (Level 5)', tip:'Answer "How far?" directly and weigh why one side outweighs the other.', starters:['Overall, I agree only partially / to a large extent because...', 'Ultimately, while [Factor A] was important, [Factor B] was decisive because...'] }
+          { key:'p3', title:'Sustained Judgement (Level 5 — 10/10)', tip:'Answer "How far?" directly — weigh precondition vs. decisive trigger rather than sitting on the fence.', starters:['Overall, I agree only partially / to a large extent because...', 'Ultimately, while [Factor A] was an important precondition, [Factor B] was decisive because...'] }
         ] },
-      { id:'ig_p2', label:'Paper 2: Source Questions (a–e, 7–9m)', hint:'Cambridge 0977 Paper 2 (40 marks: Q(a) 7m, Q(b–d) 8m, Q(e) 9m). View Sources A–F in the Paper 2 Sample tab, then combine Content/Quotes + Provenance (Who/When/Why) + Contextual Knowledge.',
-        sections:[
-          { key:'p1', title:'Direct Judgement & Source Content (Quote Specific Details)', tip:'Answer the exact question in your opening sentence and support with short quotes or visual details from the named source(s).', starters:['Overall, Source [X] / Sources [A and B] ...', 'This is shown by the detail/quote "..." which suggests...'] },
-          { key:'p2', title:'Provenance, Purpose & Cross-Referencing', tip:'Explain how WHO produced the source, WHEN, for WHOM, and WHY affects its message, reliability, or usefulness (or cross-reference Sources).', starters:['Given that Source [X] was produced by [author] in [year] for [audience], its purpose was to...', 'This strengthens / limits the evidence because...'] },
-          { key:'p3', title:'Contextual Knowledge & Final Verdict', tip:'Test the source(s) against precise Eastern Europe (1948–89) contextual knowledge and finish with a clear overall judgement.', starters:['From my contextual knowledge of [event/year], this is corroborated / contradicted by...', 'Therefore, overall, ...'] }
-        ] },
-      { id:'ig_p4', label:'Paper 4: 15m Account / 25m Essay', hint:'Multi-facet analytical paragraphs (e.g. Political, Economic, Social/Terror) with a sustained final judgement.',
-        sections:[
-          { key:'p1', title:'Introduction & Facet 1 (Named Factor)', tip:'State your line of argument and analyse the named facet with sharp Germany statistics/events.', starters:['To assess how important [factor] was, it must be weighed against...', 'In the first place, [named factor] had a major impact because...'] },
-          { key:'p2', title:'Facet 2 (Alternative Factor / Counter-Argument)', tip:'Analyse a second facet (e.g. propaganda, economy, terror, opposition) with precise evidence.', starters:['However, [Facet 2] was equally / more significant because...', 'For example, [specific date/statistic]...'] },
-          { key:'p3', title:'Facet 3 & Overall Judgement (Level 5)', tip:'Synthesise a third angle and conclude by weighing which facet was most decisive.', starters:['Furthermore, [Facet 3] reveals that...', 'In conclusion, while [Factor A] mattered, [Factor B] was the decisive driver because...'] }
-        ] }
+      { id:'ig_p2', label:'Paper 2: Source Questions (a–e)', subLabel:'Paper 2 Question Type:', subTypes:[
+        { id:'ig_p2_comp', label:'1. Comparison ("How far agree?")', fullLabel:'Paper 2 — Comparison ("How far do two sources agree?" · 7–8m)',
+          hint:'Play 1 (7–8m · ~15 mins): Match specific AGREEMENTS and DISAGREEMENTS with quotes from BOTH sources, and compare their overarching BIG MESSAGES for top marks. Never compare provenance alone or list points from only one source.',
+          sections:[
+            { key:'p1', title:'1. Direct Judgement & Big Message Comparison', tip:'Open with a direct verdict on "how far" they agree, contrasting the overarching big message of Source A vs. Source B.', starters:['Overall, Sources [A] and [B] agree only to a limited / large extent because...', 'The overarching big message of Source [A] is that..., whereas Source [B] argues that...'] },
+            { key:'p2', title:'2. Matched Agreements (Quote Both Sources)', tip:'Identify specific points where both sources say the same thing, embedding short quotes from BOTH.', starters:['There is clear agreement between the two sources regarding...', 'Source [A] states "[quote]", which is directly matched by Source [B], which confirms "[quote]".'] },
+            { key:'p3', title:'3. Paired Disagreements (Quote Both Sources)', tip:'Contrast specific points where the sources directly clash (e.g. blame, legality, motives, outcomes).', starters:['However, the two sources disagree sharply over...', 'While Source [A] portrays this as "[quote]", Source [B] reverses this completely by claiming "[quote]".', 'In conclusion, their agreement is limited to..., whereas on the central issue they are fundamentally opposed.'] }
+          ] },
+        { id:'ig_p2_msg', label:'2. Cartoon / Visual Message', fullLabel:'Paper 2 — Cartoon / Visual Message ("What is the message?" · 7–8m)',
+          hint:'Play 2 (7–8m · ~15 mins): State the BIG MESSAGE (who is being criticised/defended and why) immediately, unpack specific visual symbols/irony, and anchor it in historical context. Surface description alone is capped at Level 1 (1–2m)!',
+          sections:[
+            { key:'p1', title:'1. Big Message Upfront (Who is Attacked / Defended & Why)', tip:'State the cartoonist\'s or photographer\'s overarching point in your very first sentence — go beyond sub-messages.', starters:['The main (big) message of Source [X] is that...', 'The artist / photographer is clearly criticising / ridiculing / celebrating [target] because...'] },
+            { key:'p2', title:'2. Visual Details, Symbols & Irony', tip:'Pinpoint 2–3 exact visual details, captions, or ironies in the image and explain what each represents.', starters:['This message is conveyed visually by [specific detail/symbol], which represents...', 'Furthermore, the caption / visual irony of "..." mocks / highlights the fact that...'] },
+            { key:'p3', title:'3. Contextual Knowledge (Why This Made Sense at the Time)', tip:'Link the message to exact historical events, dates, and attitudes of the year the source was created.', starters:['This message makes complete sense in the context of [month/year], when...', 'Specifically, [contextual event/fact] explains why the creator wanted viewers to see that...'] }
+          ] },
+        { id:'ig_p2_purp', label:'3. Purpose ("Why published / made?")', fullLabel:'Paper 2 — Purpose ("Why was this source published / made?" · 7–8m)',
+          hint:'Play 3 (7–8m · ~15 mins): Top-Level Formula = Source Detail + Immediate Historical Context (what was happening that exact week/month) + PURPOSE (the intended impact on its specific audience — what the author wanted people to think or do).',
+          sections:[
+            { key:'p1', title:'1. Intended Purpose & Target Audience (Sentence 1)', tip:'State WHY it was published/circulated/spoken — what specific reaction or action the author wanted to provoke.', starters:['Source [X] was published / circulated / delivered in [date] in order to persuade / warn / rally [audience] to...', 'Its core purpose was not merely to inform, but to provoke [specific political/public action]...'] },
+            { key:'p2', title:'2. Message & Source Details Serving That Purpose', tip:'Quote or describe exact details/tone from the source and explain HOW they were crafted to influence the audience.', starters:['To achieve this purpose, the author emphasises "[quote / visual detail]", conveying the message that...', 'The [emotive / euphemistic / defiant] tone is deliberately designed to make [audience] feel...'] },
+            { key:'p3', title:'3. Immediate Historical Context (Why AT THIS EXACT TIME?)', tip:'Explain what was happening in that exact month/year that made publishing this source urgent.', starters:['The timing of [month/year] is crucial because at that exact moment...', 'In the context of [specific crisis/event], the author urgently needed to [purpose] so that...'] }
+          ] },
+        { id:'ig_p2_eval', label:'4. Utility / Reliability / Surprise / Truth', fullLabel:'Paper 2 — Utility, Reliability, Surprise & "Telling the Truth?" (7–8m)',
+          hint:'Play 4 (7–8m · ~15–17 mins): Echo the exact command word in sentence 1 ("useful", "surprised", "proves/lying", "reliable"). Combine Content + Cross-Referencing + Provenance/Purpose + Context. Never just write "it is biased so it is useless"!',
+          sections:[
+            { key:'p1', title:'1. Direct Opening Judgement (Answer the Question)', tip:'State a balanced, nuanced verdict immediately using the exact wording of the question.', starters:['Overall, I am [partly / very] surprised by Source [X] — OR — Source [X] is very useful for..., but limited for... — OR — Source [B] does not prove that [Author A] was lying because...'] },
+            { key:'p2', title:'2. Content, Cross-Referencing & Contextual Knowledge', tip:'Test the source\'s claims against the other named source (quote both!) and/or your own historical knowledge.', starters:['On one hand, comparing Source [X] with Source [Y] / my contextual knowledge shows that...', 'Source [X] claims "[quote]", which is directly corroborated / contradicted by [Source Y / historical fact]...'] },
+            { key:'p3', title:'3. Provenance, Purpose & Final Verdict', tip:'Evaluate WHO wrote it, WHEN, for WHOM, and WHY — explain how motive/purpose affects trustworthiness or usefulness, and give a crisp conclusion.', starters:['However, the provenance of Source [X] — produced by [author] in [year] for [audience] — reveals a clear purpose to...', 'While this makes the source [selective / propagandistic] regarding [X], it remains highly valuable as evidence of [attitudes/fears/official policy].', 'Therefore, overall, ...'] }
+          ] },
+        { id:'ig_p2_all', label:'5. Part (e): Study All Sources (9m)', fullLabel:'Paper 2 — Part (e): "Study All the Sources" Hypothesis Test (9m)',
+          hint:'Play 5 (9 marks · ~20–25 mins): You MUST cover BOTH sides (Supports AND Challenges — one side only is capped at max 5/9!). Cite ALL sources by letter (A–F) with quotes/details, evaluate reliability/weight of key sources, and end with a sharp verdict.',
+          sections:[
+            { key:'p1', title:'1. Opening Verdict & T-Chart Grouping', tip:'State how far the sources as a whole support the statement, signposting which sources support and which challenge it.', starters:['Taken together, Sources A–F provide [very / partially] convincing evidence that..., although Sources [X and Y] qualify this view by showing...'] },
+            { key:'p2', title:'2. Sources SUPPORTING the Statement (Cite by Letter + Quotes)', tip:'Group the supporting sources, naming each by letter with a brief quote or visual detail and explaining HOW it supports the hypothesis.', starters:['A strong body of evidence across Sources [C, D, F, E] supports the statement...', 'Source [C] shows "...", which demonstrates that...', 'Similarly, Source [F] confirms this by depicting / stating "...", proving that...'] },
+            { key:'p3', title:'3. Sources CHALLENGING / QUALIFYING the Statement (Cite by Letter + Quotes)', tip:'Group the sources that contradict or qualify the statement — remember some sources can be used on BOTH sides!', starters:['However, Sources [A and B] challenge / qualify the hypothesis by showing that...', 'In Source [B], [author] insists "[quote]", demonstrating that...', 'Even Source [D] has limits when tested against context because...'] },
+            { key:'p4', title:'4. Source Evaluation (Reliability/Weight) & Final Judgement', tip:'Weigh which side is MORE convincing by evaluating provenance/purpose of key sources (e.g. propaganda revealing underlying fear).', starters:['Evaluating the reliability and weight of the sources as a whole, the evidence supporting / challenging the statement is more convincing because...', 'Even [propaganda/selective] Source [B] unwittingly reveals..., so overall...'] }
+          ] }
+      ] },
+      { id:'ig_p4', label:'Paper 4: Depth Study B (Germany)', subLabel:'Paper 4 Question Part:', subTypes:[
+        { id:'ig_p4a', label:'Part (a): 15-Mark Narrative Account', fullLabel:'Paper 4 Part (a) — 15-Mark Structured Chronological Account (AO1)',
+          hint:'Table A (15 marks · 20–22 mins · 100% AO1): Write a thorough, accurate, LOGICALLY SEQUENCED chronological narrative ("Write an account of...") across 3–4 linked phases (5–7 key milestones with exact dates, laws, figures & names). Do NOT waste time evaluating "how far" — save analysis for Part (b)!',
+          sections:[
+            { key:'p1', title:'Phase 1: Origins & Opening Developments', tip:'Start at the beginning of the date range/event. Establish the immediate trigger and initial steps with pinpoint AO1 detail.', starters:['The process began in [month/year] when...', 'Initially, [key figure/event] faced / triggered...', 'Crucially, on [exact date], [specific law/event/figure] occurred...'] },
+            { key:'p2', title:'Phase 2: Key Turning Point & Escalation (Linked Chronology)', tip:'Explicitly connect Phase 1 to the pivotal turning point using sequential/causal links ("Building on this...", "This paved the way for...").', starters:['Building on this momentum, [next major development] took place in [month/year]...', 'This was a pivotal turning point because...', 'Armed with [power/event], the Nazis / Weimar government next...'] },
+            { key:'p3', title:'Phase 3: Final Stage & Outcome (Completing the Sequence)', tip:'Bring the chronological narrative cleanly to its conclusion, packing in exact dates, vote tallies, laws, or statistics.', starters:['This directly paved the way for the final stage in [month/year], when...', 'Consequently, on [exact date], [final milestone]...', 'By [end date], the process was completed as...'] }
+          ] },
+        { id:'ig_p4b', label:'Part (b): 25-Mark Multi-Facet Essay', fullLabel:'Paper 4 Part (b) — 25-Mark Multi-Facet Analytical Essay (AO2)',
+          hint:'Table B (25 marks · 36–38 mins · 100% AO2): NOT a chronological story and NOT a simple Agree/Disagree! Unpack 3+ distinct FACETS of importance/impact (e.g. Political, Military, Economic, Social/Terror), explain WHY each mattered (F → EG → EXP → LNK), weigh limits/other factors, and finish with a substantiated judgement on RELATIVE importance (Level 5: 21–25m).',
+          sections:[
+            { key:'p1', title:'1. Introduction & Facet 1 (First Dimension of Importance / Impact)', tip:'State your thesis on relative importance, then analyse Facet 1 (e.g. Political / Electoral / Destruction of Opposition) with precise German evidence.', starters:['Assessing the importance / impact of [topic] requires examining its [political, military/economic, and social] dimensions, alongside its limits.', 'First, [topic] was vitally important in a [political / economic / social] sense because...', 'For example, [exact date/statistic/event]...', 'This mattered enormously because...'] },
+            { key:'p2', title:'2. Facet 2 (Second Distinct Dimension of Importance / Impact)', tip:'Analyse a second, clearly distinct facet (e.g. Psychological Deterrence, Military Oath, Positive vs. Negative Propaganda Image). Explaining only 1 facet caps you at Level 3 (max 15/25)!', starters:['Second, [topic] had a major [psychological / military / social] impact...', 'Specifically, [precise Germany evidence]...', 'Consequently, this transformed / strengthened... because...'] },
+            { key:'p3', title:'3. Facet 3 & Limits / Interacting Factors', tip:'Develop a third facet (e.g. Racial/Social Policing or Economic Recovery) AND evaluate the limits of the named factor compared to complementary factors.', starters:['A third crucial dimension was..., shown by [specific evidence]...', 'Nevertheless, [named factor] did not operate in isolation and had clear limits, notably...', 'Equally vital was the interplay with [other factor, e.g. propaganda / economic consent / army support], because...'] },
+            { key:'p4', title:'4. Substantiated Judgement on Relative Importance (Level 5 — 21–25m)', tip:'Directly weigh WHICH facet mattered most and why — avoid a generic summary!', starters:['In conclusion, [topic] was fundamentally important primarily because of [most decisive facet]...', 'While [Facet B] was significant in [short-term/specific way], [Facet A] outranked it in relative importance because...'] }
+          ] }
+      ] }
     ];
   }
   const isTudor = (STORE_KEY && STORE_KEY.indexOf('tudors') >= 0);
@@ -1734,13 +1781,14 @@ function getPracticeTemplates() {
 function getPsDraftKey(tplId) { return 'ps_' + tplId; }
 function loadPsDraft(tplId) {
   state.practiceDrafts = state.practiceDrafts || {};
-  return state.practiceDrafts[getPsDraftKey(tplId)] || { student: state.studentName || '', question: '', fields: {} };
+  return state.practiceDrafts[getPsDraftKey(tplId)] || { student: state.studentName || '', paperRef: '', question: '', fields: {} };
 }
 function savePsField(tplId, fieldKey, val) {
   state.practiceDrafts = state.practiceDrafts || {};
   const k = getPsDraftKey(tplId);
-  const d = state.practiceDrafts[k] || { student: state.studentName || '', question: '', fields: {} };
+  const d = state.practiceDrafts[k] || { student: state.studentName || '', paperRef: '', question: '', fields: {} };
   if (fieldKey === '_student') { d.student = val; state.studentName = val; }
+  else if (fieldKey === '_paperRef') { d.paperRef = val; }
   else if (fieldKey === '_question') { d.question = val; }
   else { d.fields = d.fields || {}; d.fields[fieldKey] = val; }
   state.practiceDrafts[k] = d;
@@ -1755,21 +1803,20 @@ function insertPsStarter(tplId, fieldKey, stem) {
   ta.focus();
   savePsField(tplId, fieldKey, ta.value);
 }
+function findPracticeTemplate(tplId) {
+  for (const t of getPracticeTemplates()) {
+    if (t.id === tplId) return t;
+    if (t.subTypes) {
+      const sub = t.subTypes.find(s => s.id === tplId);
+      if (sub) return sub;
+    }
+  }
+  return null;
+}
 function getPsQuestionBank(tplId) {
   const all = APP_DATA.pastQuestions || [];
   if (STORE_KEY && STORE_KEY.indexOf('igcse') >= 0) {
-    if (tplId === 'ig_p2') {
-      const p2 = (APP_DATA.paper2Sample && Array.isArray(APP_DATA.paper2Sample.questions)) ? APP_DATA.paper2Sample.questions : [];
-      if (p2.length) {
-        return p2.map(q => ({
-          year: 'Paper 2 ' + q.part + ' [' + q.marks + 'm]',
-          q: q.skillType || 'Source Q',
-          prompt: q.question
-        }));
-      }
-    }
-    const matched = all.filter(q => q.psType === tplId);
-    return matched;
+    return all.filter(q => q.psType === tplId);
   }
   if (tplId === 'al_secA_1c' || tplId === 'al_secA_2o') {
     const sA = APP_DATA.writingLab && APP_DATA.writingLab.sectionAModel;
@@ -1781,7 +1828,7 @@ function pickPsPastQ(tplId, idx) {
   const pqs = getPsQuestionBank(tplId);
   const item = pqs[idx];
   if (!item || !item.prompt) return;
-  const val = item.prompt;
+  const val = item.prompt.split(' — How to answer:')[0];
   const inp = document.getElementById('ps-q-' + tplId);
   if (inp) inp.value = val;
   savePsField(tplId, '_question', val);
@@ -1802,7 +1849,8 @@ function clearPsDraft(tplId) {
   save();
   renderExams(pqState.filterYr || 'ALL');
 }
-function setPsType(idx) { psState.typeIdx = idx; renderExams(pqState.filterYr || 'ALL'); }
+function setPsType(idx) { psState.typeIdx = idx; psState.subIdx = 0; renderExams(pqState.filterYr || 'ALL'); }
+function setPsSubType(idx) { psState.subIdx = idx; renderExams(pqState.filterYr || 'ALL'); }
 
 function buildPracticePlainText(tpl) {
   const d = loadPsDraft(tpl.id);
@@ -1811,7 +1859,8 @@ function buildPracticePlainText(tpl) {
     document.title + ' — Exam Practice Response',
     'Student: ' + (d.student || '[Enter Name]'),
     'Date: ' + today,
-    'Question Type: ' + tpl.label,
+    'Question Type: ' + (tpl.fullLabel || tpl.label),
+    ...(d.paperRef ? ['Past Paper / Source Ref: ' + d.paperRef] : []),
     'Question: ' + (d.question || '[No question entered]'),
     '============================================================',
     ''
@@ -1829,7 +1878,7 @@ function buildPracticePlainText(tpl) {
   return { text: lines.join('\n'), totalW, draft: d, today };
 }
 function downloadPracticeTxt(tplId) {
-  const tpl = getPracticeTemplates().find(t => t.id === tplId);
+  const tpl = findPracticeTemplate(tplId);
   if (!tpl) return;
   const res = buildPracticePlainText(tpl);
   const slug = (res.draft.student || 'Student').replace(/[^a-z0-9]+/gi, '_');
@@ -1841,13 +1890,13 @@ function downloadPracticeTxt(tplId) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function copyPracticeText(tplId) {
-  const tpl = getPracticeTemplates().find(t => t.id === tplId);
+  const tpl = findPracticeTemplate(tplId);
   if (!tpl) return;
   const res = buildPracticePlainText(tpl);
   navigator.clipboard.writeText(res.text).then(() => alert('Practice answer copied to clipboard!')).catch(() => alert('Could not copy automatically — please use Download .txt or Export .pdf.'));
 }
 function exportPracticePdf(tplId) {
-  const tpl = getPracticeTemplates().find(t => t.id === tplId);
+  const tpl = findPracticeTemplate(tplId);
   if (!tpl) return;
   const res = buildPracticePlainText(tpl);
   const d = res.draft;
@@ -1857,14 +1906,17 @@ function exportPracticePdf(tplId) {
   }).join('');
   const w = window.open('', '_blank', 'width=820,height=740');
   if (!w) { window.print(); return; }
-  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${escHtml(tpl.label)} — Practice Response</title></head><body style="font-family:Georgia,serif;max-width:740px;margin:28px auto;color:#111;line-height:1.6;"><h1 style="font-family:system-ui,sans-serif;font-size:20px;margin:0 0 6px;">${escHtml(document.title)}</h1><div style="font-family:system-ui,sans-serif;font-size:13px;color:#475569;margin-bottom:14px;"><strong>Student:</strong> ${escHtml(d.student || '—')} &nbsp;|&nbsp; <strong>Date:</strong> ${escHtml(res.today)} &nbsp;|&nbsp; <strong>Type:</strong> ${escHtml(tpl.label)} &nbsp;|&nbsp; <strong>Words:</strong> ${res.totalW}</div><div style="font-family:system-ui,sans-serif;background:#f8fafc;border-left:4px solid #4f46e5;padding:10px 14px;margin-bottom:18px;font-weight:700;">Question: ${escHtml(d.question || '—')}</div>${bodyHtml}</body></html>`);
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${escHtml(tpl.fullLabel || tpl.label)} — Practice Response</title></head><body style="font-family:Georgia,serif;max-width:740px;margin:28px auto;color:#111;line-height:1.6;"><h1 style="font-family:system-ui,sans-serif;font-size:20px;margin:0 0 6px;">${escHtml(document.title)}</h1><div style="font-family:system-ui,sans-serif;font-size:13px;color:#475569;margin-bottom:14px;"><strong>Student:</strong> ${escHtml(d.student || '—')} &nbsp;|&nbsp; <strong>Date:</strong> ${escHtml(res.today)} &nbsp;|&nbsp; <strong>Type:</strong> ${escHtml(tpl.fullLabel || tpl.label)}${d.paperRef ? ' &nbsp;|&nbsp; <strong>Past Paper:</strong> ' + escHtml(d.paperRef) : ''} &nbsp;|&nbsp; <strong>Words:</strong> ${res.totalW}</div><div style="font-family:system-ui,sans-serif;background:#f8fafc;border-left:4px solid #4f46e5;padding:10px 14px;margin-bottom:18px;font-weight:700;">Question: ${escHtml(d.question || '—')}</div>${bodyHtml}</body></html>`);
   w.document.close(); w.focus(); setTimeout(() => w.print(), 250);
 }
 
 function renderPracticeStudioHtml() {
   const tpls = getPracticeTemplates();
   if (psState.typeIdx >= tpls.length) psState.typeIdx = 0;
-  const tpl = tpls[psState.typeIdx];
+  const group = tpls[psState.typeIdx];
+  const hasSubs = Array.isArray(group.subTypes) && group.subTypes.length > 0;
+  if (hasSubs && psState.subIdx >= group.subTypes.length) psState.subIdx = 0;
+  const tpl = hasSubs ? group.subTypes[psState.subIdx] : group;
   const d = loadPsDraft(tpl.id);
   const allTxt = Object.values(d.fields || {}).join(' ').trim();
   const wc = allTxt ? allTxt.split(/\s+/).length : 0;
@@ -1884,6 +1936,12 @@ function renderPracticeStudioHtml() {
         ${tpls.map((t, i) => `<button class="ps-type-btn ${i===psState.typeIdx?'active':''}" onclick="setPsType(${i})">${t.label}</button>`).join('')}
       </div>
 
+      ${hasSubs ? `
+        <div class="ps-sub-bar">
+          <span class="ps-sub-label">${escHtml(group.subLabel || 'Choose Question Type:')}</span>
+          ${group.subTypes.map((st, si) => `<button class="ps-sub-btn ${si===psState.subIdx?'active':''}" onclick="setPsSubType(${si})">${st.label}</button>`).join('')}
+        </div>` : ''}
+
       <div style="background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:9px;padding:10px 14px;font-size:13.5px;margin-bottom:14px;">
         <strong>🎯 Scaffold Guide:</strong> ${tpl.hint}
       </div>
@@ -1894,14 +1952,19 @@ function renderPracticeStudioHtml() {
           <input type="text" class="ps-input" placeholder="e.g. Alex Smith" value="${escHtml(d.student)}" oninput="savePsField('${tpl.id}','_student',this.value)">
         </div>
         <div>
-          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:var(--text-muted);">Question Prompt (type your own or pick below)</label>
-          <textarea class="ps-input ps-q-textarea" rows="2" id="ps-q-${tpl.id}" placeholder="Paste or type your practice question..." oninput="savePsField('${tpl.id}','_question',this.value)">${escHtml(d.question)}</textarea>
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:var(--text-muted);">Past Paper / Source Reference (optional)</label>
+          <input type="text" class="ps-input" placeholder="e.g. May/June 2025 Paper 42 Q4(a)" value="${escHtml(d.paperRef || '')}" oninput="savePsField('${tpl.id}','_paperRef',this.value)">
         </div>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:var(--text-muted);">Question Prompt (type your past paper question or quick-fill a stem below)</label>
+        <textarea class="ps-input ps-q-textarea" rows="2" id="ps-q-${tpl.id}" placeholder="Paste or type your practice question..." oninput="savePsField('${tpl.id}','_question',this.value)">${escHtml(d.question)}</textarea>
       </div>
 
       ${pqs.length ? `
         <details class="ps-qpicker" id="ps-qpicker-${tpl.id}">
-          <summary><span>📚 Quick-fill from Past Question Bank (${pqs.length} full questions)</span></summary>
+          <summary><span>${tpl.id.startsWith('ig_p4') ? `📋 Generic Paper 4 Question Stems (${pqs.length} stems — click to quick-fill &amp; customise)` : (tpl.id.startsWith('ig_p2') ? `📋 Generic Paper 2 Question Stems (${pqs.length} stems — click to quick-fill &amp; customise)` : `📚 Quick-fill from Past Question Bank (${pqs.length} full questions)`)}</span></summary>
           <div class="ps-qpicker-list">
             ${pqs.map((q, idx) => `<button type="button" class="ps-qpicker-item" onclick="pickPsPastQ('${tpl.id}', ${idx})"><span class="ps-qpicker-tag">${escHtml(q.year + ' ' + q.q)}</span>${escHtml(q.prompt)}</button>`).join('')}
           </div>
