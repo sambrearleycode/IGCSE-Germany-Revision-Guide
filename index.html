@@ -1217,7 +1217,8 @@ function renderHistoriography() {
     </div>`;
 }
 
-let pqState = { mode: 'toolkit', filterYr: 'ALL', idx: 0, flipped: false, order: null };
+let pqState = { mode: 'toolkit', filterYr: 'ALL', paperTab: 'P1', idx: 0, flipped: false, order: null };
+function setExamPaperTab(tab) { pqState.paperTab = tab; renderExams(tab === 'P1' ? (pqState.filterYr || 'ALL') : 'ALL'); }
 
 function getPqDeck() {
   const all = APP_DATA.pastQuestionCards || [];
@@ -2136,7 +2137,22 @@ function renderExams(filterYr = 'ALL') {
     return;
   }
 
-  const qs = APP_DATA.pastQuestions.filter(q => filterYr === 'ALL' || q.yr === filterYr);
+  const isIgcseBank = (STORE_KEY && STORE_KEY.indexOf('igcse') >= 0);
+  const paperOf = q => (q.year && q.year.indexOf('Paper 2') >= 0) ? 'P2' : ((q.year && q.year.indexOf('Paper 4') >= 0) ? 'P4' : 'P1');
+  const p1Cnt = isIgcseBank ? APP_DATA.pastQuestions.filter(q => paperOf(q) === 'P1').length : 0;
+  const p2Cnt = isIgcseBank ? APP_DATA.pastQuestions.filter(q => paperOf(q) === 'P2').length : 0;
+  const p4Cnt = isIgcseBank ? APP_DATA.pastQuestions.filter(q => paperOf(q) === 'P4').length : 0;
+  const activePaper = isIgcseBank ? (pqState.paperTab || 'P1') : 'ALL';
+  const qs = APP_DATA.pastQuestions.filter(q => {
+    if (isIgcseBank && paperOf(q) !== activePaper) return false;
+    return filterYr === 'ALL' || q.yr === filterYr;
+  });
+  const igPaperTabsHtml = isIgcseBank ? `
+    <div class="ps-type-bar" style="margin:0 0 12px;">
+      <button class="ps-type-btn ${activePaper==='P1'?'active':''}" onclick="setExamPaperTab('P1')">📄 Paper 1: 4m / 6m / 10m (${p1Cnt})</button>
+      <button class="ps-type-btn ${activePaper==='P2'?'active':''}" onclick="setExamPaperTab('P2')">🔍 Paper 2: Source Stems a–e (${p2Cnt})</button>
+      <button class="ps-type-btn ${activePaper==='P4'?'active':''}" onclick="setExamPaperTab('P4')">📝 Paper 4: 15m Account &amp; 25m Essay (${p4Cnt})</button>
+    </div>` : '';
   document.getElementById('app').innerHTML = modeBar + `
     <div class="prose-card" style="margin-bottom:20px;" id="ttsTarget">
       <h1 style="margin-top:0;">Cambridge IGCSE 0977 Exam Skills (Papers 1, 2 &amp; 4)</h1>
@@ -2156,14 +2172,15 @@ function renderExams(filterYr = 'ALL') {
         </div>`).join('')}
     </div>
     <div class="prose-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
         <h2 style="margin:0;">IGCSE 0977 Exam Question Bank (Papers 1, 2 &amp; 4)</h2>
-        <div style="display:flex;gap:6px;">
+        ${(!isIgcseBank || activePaper === 'P1') ? `<div style="display:flex;gap:6px;">
           <button class="pill-btn ${filterYr==='ALL'?'primary':''}" onclick="renderExams('ALL')">All</button>
           <button class="pill-btn ${filterYr==='Y12'?'primary':''}" onclick="renderExams('GER')">Germany (Depth)</button>
           <button class="pill-btn ${filterYr==='Y13'?'primary':''}" onclick="renderExams('IR')">Int. Relations</button>
-        </div>
+        </div>` : ''}
       </div>
+      ${igPaperTabsHtml}
       <table>
         <thead><tr><th>Series</th><th>Q</th><th>Theme</th><th>Exact Essay Question</th></tr></thead>
         <tbody>${qs.map(q => `<tr><td><strong>${q.year}</strong></td><td>${q.q}</td><td><span class="badge">${q.theme}</span></td><td>${q.prompt}</td></tr>`).join('')}</tbody>
