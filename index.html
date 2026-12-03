@@ -558,6 +558,13 @@ body {
 .ps-stems li { margin-bottom: 3px; color: var(--text); }
 .ps-textarea { width: 100%; min-height: 110px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 9px; background: var(--bg); color: var(--text); font-family: inherit; font-size: 14.5px; line-height: 1.6; resize: vertical; }
 .ps-export-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px; margin-top: 16px; }
+.sa-tag { display: inline-block; background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 5px; margin-right: 3px; vertical-align: 1px; letter-spacing: .02em; }
+.sa-acc { border: 1.5px solid var(--border); border-radius: 11px; background: var(--surface); margin-top: 14px; overflow: hidden; }
+.sa-acc summary { padding: 12px 15px; cursor: pointer; font-weight: 800; font-size: 14.5px; background: var(--surface-2); color: var(--text); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.sa-acc summary::-webkit-details-marker { display: none; }
+.sa-acc summary::after { content: 'Expand ▾'; font-size: 12px; font-weight: 700; color: var(--accent); }
+.sa-acc[open] summary::after { content: 'Collapse ▴'; }
+.sa-acc-body { padding: 14px 16px; border-top: 1px solid var(--border); }
 
 /* IGCSE 0977 Tabbed Exam Skills (Paper 1, Paper 2 Sample Paper, Paper 4 & Question Bank) */
 .ig-exam-tabs { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:18px; }
@@ -1782,15 +1789,16 @@ function getPracticeTemplates() {
 function getPsDraftKey(tplId) { return 'ps_' + tplId; }
 function loadPsDraft(tplId) {
   state.practiceDrafts = state.practiceDrafts || {};
-  return state.practiceDrafts[getPsDraftKey(tplId)] || { student: state.studentName || '', paperRef: '', question: '', fields: {} };
+  return state.practiceDrafts[getPsDraftKey(tplId)] || { student: state.studentName || '', paperRef: '', question: '', refMeta: null, fields: {} };
 }
 function savePsField(tplId, fieldKey, val) {
   state.practiceDrafts = state.practiceDrafts || {};
   const k = getPsDraftKey(tplId);
-  const d = state.practiceDrafts[k] || { student: state.studentName || '', paperRef: '', question: '', fields: {} };
+  const d = state.practiceDrafts[k] || { student: state.studentName || '', paperRef: '', question: '', refMeta: null, fields: {} };
   if (fieldKey === '_student') { d.student = val; state.studentName = val; }
   else if (fieldKey === '_paperRef') { d.paperRef = val; }
   else if (fieldKey === '_question') { d.question = val; }
+  else if (fieldKey === '_refMeta') { d.refMeta = val; }
   else { d.fields = d.fields || {}; d.fields[fieldKey] = val; }
   state.practiceDrafts[k] = d;
   save();
@@ -1817,11 +1825,39 @@ function findPracticeTemplate(tplId) {
 function getPsQuestionBank(tplId) {
   const all = APP_DATA.pastQuestions || [];
   if (STORE_KEY && STORE_KEY.indexOf('igcse') >= 0) {
+    if (tplId.startsWith('ig_p2_') && Array.isArray(APP_DATA.paper2Bank) && APP_DATA.paper2Bank.length) {
+      const out = [];
+      APP_DATA.paper2Bank.forEach((paper, pIdx) => {
+        (paper.questions || []).forEach((q, qIdx) => {
+          if (q.psType === tplId) {
+            out.push({
+              year: paper.tabLabel,
+              q: 'Q' + q.num + ' [' + q.marks + 'm]',
+              prompt: q.question,
+              paperRef: paper.tabLabel + ' — Question ' + q.num + ' [' + q.marks + 'm]',
+              refMeta: { kind: 'ig_p2', pIdx: pIdx, qIdx: qIdx }
+            });
+          }
+        });
+      });
+      if (out.length) return out;
+    }
     return all.filter(q => q.psType === tplId);
   }
   if (tplId === 'al_secA_1c' || tplId === 'al_secA_2o') {
+    const out = [];
+    if (Array.isArray(APP_DATA.secAPracticeBank)) {
+      APP_DATA.secAPracticeBank.forEach((s, sIdx) => out.push({
+        year: s.tabLabel,
+        q: '30m',
+        prompt: s.question,
+        paperRef: s.tabLabel,
+        refMeta: { kind: 'al_secA', sIdx: sIdx }
+      }));
+    }
     const sA = APP_DATA.writingLab && APP_DATA.writingLab.sectionAModel;
-    return sA && sA.question ? [{ year: 'Section A (30m)', q: 'Model', prompt: sA.question }] : [];
+    if (sA && sA.question) out.push({ year: 'Writing Lab', q: 'Model', prompt: sA.question, paperRef: 'Writing Lab Model', refMeta: { kind: 'al_wl' } });
+    return out;
   }
   return all;
 }
@@ -1833,8 +1869,69 @@ function pickPsPastQ(tplId, idx) {
   const inp = document.getElementById('ps-q-' + tplId);
   if (inp) inp.value = val;
   savePsField(tplId, '_question', val);
+  if (item.paperRef) savePsField(tplId, '_paperRef', item.paperRef);
+  savePsField(tplId, '_refMeta', item.refMeta || null);
   const det = document.getElementById('ps-qpicker-' + tplId);
   if (det) det.open = false;
+  if (item.refMeta || item.paperRef) renderExams(pqState.filterYr || 'ALL');
+}
+function renderPsReferenceSourcesHtml(tplId, d) {
+  const meta = d && d.refMeta;
+  if (!meta) return '';
+  if (meta.kind === 'ig_p2' && Array.isArray(APP_DATA.paper2Bank)) {
+    const paper = APP_DATA.paper2Bank[meta.pIdx];
+    const q = paper && paper.questions && paper.questions[meta.qIdx];
+    if (!paper || !q) return '';
+    const wanted = Array.isArray(q.sourceLetters) ? q.sourceLetters : [];
+    const srcs = (paper.sources || []).filter(s => !wanted.length || wanted.indexOf(s.letter) >= 0);
+    return `
+      <details class="sa-acc" open style="margin-bottom:14px;border:2px solid var(--accent);border-radius:12px;">
+        <summary style="background:var(--accent-soft);color:var(--accent);font-weight:800;">📄 Reference Sources for This Question — ${escHtml(paper.tabLabel)} (${wanted.length ? 'Sources ' + wanted.join(', ') : 'All Sources'})</summary>
+        <div class="sa-acc-body" style="padding:14px 16px;">
+          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;">Topic: ${escHtml(paper.topic)}</div>
+          ${paper.backgroundHtml ? `
+            <details style="margin-bottom:12px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:8px 12px;">
+              <summary style="cursor:pointer;font-weight:700;font-size:13px;color:var(--text-muted);">📖 Background Information (Click to expand)</summary>
+              <div style="margin-top:8px;font-size:13px;line-height:1.55;">${paper.backgroundHtml}</div>
+            </details>` : ''}
+          ${srcs.map(s => `
+            <div style="background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:9px;padding:12px 14px;margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
+                <strong style="font-size:14px;color:var(--accent);">Source ${escHtml(s.letter)}</strong>
+                ${s.badge ? `<span class="badge" style="font-size:11px;">${escHtml(s.badge)}</span>` : ''}
+              </div>
+              <div style="font-size:12.5px;font-style:italic;color:var(--text-muted);margin-bottom:8px;">${escHtml(s.provenance || '')}</div>
+              ${s.image ? `<div style="margin:8px 0;text-align:center;"><img src="${escHtml(s.image)}" alt="Source ${escHtml(s.letter)}" onclick="openLightbox(this.src, this.alt)" style="max-width:100%;max-height:360px;border-radius:8px;border:1px solid var(--border);cursor:zoom-in;"></div>` : ''}
+              ${s.textHtml ? `<div style="font-size:13.5px;line-height:1.6;">${s.textHtml}</div>` : ''}
+              ${s.credit ? `<div style="font-size:11.5px;color:var(--text-muted);margin-top:6px;">${escHtml(s.credit)}</div>` : ''}
+            </div>`).join('')}
+        </div>
+      </details>`;
+  }
+  if (meta.kind === 'al_secA' && Array.isArray(APP_DATA.secAPracticeBank)) {
+    const item = APP_DATA.secAPracticeBank[meta.sIdx];
+    if (!item) return '';
+    const isTudor = (STORE_KEY && STORE_KEY.indexOf('tudors') >= 0);
+    return `
+      <details class="sa-acc" open style="margin-bottom:14px;border:2px solid var(--accent);border-radius:12px;">
+        <summary style="background:var(--accent-soft);color:var(--accent);font-weight:800;">📜 Reference ${isTudor ? 'Extracts A–C' : 'Primary Sources A–C'} — ${escHtml(item.tabLabel)}</summary>
+        <div class="sa-acc-body" style="padding:14px 16px;">
+          <div class="sa-sources-wrap">${item.sourcesHtml}</div>
+        </div>
+      </details>`;
+  }
+  if (meta.kind === 'al_wl' && APP_DATA.writingLab && APP_DATA.writingLab.sectionAModel) {
+    const sA = APP_DATA.writingLab.sectionAModel;
+    return `
+      <details class="sa-acc" open style="margin-bottom:14px;border:2px solid var(--accent);border-radius:12px;">
+        <summary style="background:var(--accent-soft);color:var(--accent);font-weight:800;">📜 Reference Extract / Source — Writing Lab Model</summary>
+        <div class="sa-acc-body" style="padding:14px 16px;">
+          <h4 style="margin:0 0 6px;">${sA.extractTitle || ''}</h4>
+          <div class="wl-source-box">${sA.extractText || ''}</div>
+        </div>
+      </details>`;
+  }
+  return '';
 }
 function updatePsWordCount(tplId) {
   const d = loadPsDraft(tplId);
@@ -1846,7 +1943,7 @@ function updatePsWordCount(tplId) {
 function clearPsDraft(tplId) {
   if (!confirm('Clear your current draft for this question type?')) return;
   state.practiceDrafts = state.practiceDrafts || {};
-  state.practiceDrafts[getPsDraftKey(tplId)] = { student: state.studentName || '', question: '', fields: {} };
+  state.practiceDrafts[getPsDraftKey(tplId)] = { student: state.studentName || '', paperRef: '', question: '', refMeta: null, fields: {} };
   save();
   renderExams(pqState.filterYr || 'ALL');
 }
@@ -1965,11 +2062,13 @@ function renderPracticeStudioHtml() {
 
       ${pqs.length ? `
         <details class="ps-qpicker" id="ps-qpicker-${tpl.id}">
-          <summary><span>${tpl.id.startsWith('ig_p4') ? `📋 Generic Paper 4 Question Stems (${pqs.length} stems — click to quick-fill &amp; customise)` : (tpl.id.startsWith('ig_p2') ? `📋 Generic Paper 2 Question Stems (${pqs.length} stems — click to quick-fill &amp; customise)` : `📚 Quick-fill from Past Question Bank (${pqs.length} full questions)`)}</span></summary>
+          <summary><span>${tpl.id.startsWith('ig_p4') ? `📋 Generic Paper 4 Question Stems (${pqs.length} stems — click to quick-fill &amp; customise)` : (tpl.id.startsWith('ig_p2') ? `📚 Pick a Paper 2 Practice Question (${pqs.length} questions — sources appear automatically below)` : ((tpl.id === 'al_secA_1c' || tpl.id === 'al_secA_2o') ? `📜 Pick a Section A Question (${pqs.length} questions — Extracts/Sources appear automatically below)` : `📚 Quick-fill from Past Question Bank (${pqs.length} full questions)`))}</span></summary>
           <div class="ps-qpicker-list">
             ${pqs.map((q, idx) => `<button type="button" class="ps-qpicker-item" onclick="pickPsPastQ('${tpl.id}', ${idx})"><span class="ps-qpicker-tag">${escHtml(q.year + ' ' + q.q)}</span>${escHtml(q.prompt)}</button>`).join('')}
           </div>
         </details>` : ''}
+
+      ${renderPsReferenceSourcesHtml(tpl.id, d)}
 
       ${tpl.sections.map(sec => `
         <div class="ps-para-card">
@@ -2045,21 +2144,183 @@ function renderWritingLabHtml(wl) {
     </div>`;
 }
 
+let secABankIdx = 'overview';
+function setSecASet(idx) { secABankIdx = idx; renderExams(pqState.filterYr || 'ALL'); }
+function draftSecAInStudio(idx) {
+  const bank = APP_DATA.secAPracticeBank || [];
+  const item = bank[idx];
+  if (!item) return;
+  const isTudor = (STORE_KEY && STORE_KEY.indexOf('tudors') >= 0);
+  const tplId = isTudor ? 'al_secA_1c' : 'al_secA_2o';
+  psState.typeIdx = 1; psState.subIdx = 0;
+  savePsField(tplId, '_question', item.question);
+  savePsField(tplId, '_paperRef', item.tabLabel);
+  savePsField(tplId, '_refMeta', { kind: 'al_secA', sIdx: idx });
+  setExamMode('practice');
+}
+function printSecAPaper(idx) {
+  const bank = APP_DATA.secAPracticeBank || [];
+  const item = bank[idx];
+  if (!item) return;
+  const isTudor = (STORE_KEY && STORE_KEY.indexOf('tudors') >= 0);
+  const paperTitle = isTudor
+    ? 'AQA A-Level History — Component 1C: The Tudors: England, 1485–1603 (Section A Practice Paper)'
+    : 'AQA A-Level History — Component 2O: Democracy and Nazism: Germany, 1918–1945 (Section A Practice Paper)';
+  const w = window.open('', '_blank', 'width=860,height=780');
+  if (!w) { window.print(); return; }
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${escHtml(item.tabLabel)} — Section A Practice Paper</title>
+  <style>
+    body{font-family:Georgia,"Times New Roman",serif;max-width:760px;margin:24px auto;color:#111;line-height:1.6;font-size:13.5px;}
+    .cover{border:2px solid #1e293b;padding:16px 20px;margin-bottom:20px;font-family:system-ui,-apple-system,sans-serif;}
+    .cover h1{margin:0 0 6px;font-size:18px;}
+    .cover .meta{font-size:12.5px;color:#334155;margin-bottom:8px;}
+    .cover ul{margin:6px 0 0;padding-left:18px;font-size:12.5px;}
+    .qbox{background:#f8fafc;border-left:4px solid #1e293b;padding:12px 16px;margin:16px 0 20px;font-family:system-ui,sans-serif;font-weight:700;font-size:14.5px;}
+    .sa-source-card,.wl-source-box,blockquote{border:1px solid #cbd5e1;border-left:4px solid #334155;padding:10px 14px;margin:12px 0;background:#fff;page-break-inside:avoid;}
+    h3,h4{font-family:system-ui,sans-serif;margin:10px 0 4px;}
+    @media print { .no-print{display:none;} body{margin:0;} }
+  </style></head><body>
+  <div class="cover">
+    <h1>${escHtml(paperTitle)}</h1>
+    <div class="meta"><strong>${escHtml(item.tabLabel)}</strong> &nbsp;|&nbsp; <strong>Marks:</strong> 30 marks &nbsp;|&nbsp; <strong>Recommended Time:</strong> 60 minutes (<strong>+25% Extra Time:</strong> 75 minutes)</div>
+    <ul>
+      <li>Answer <strong>Question 01</strong> using all three ${isTudor ? 'extracts (Extracts A, B and C)' : 'primary sources (Sources A, B and C)'} and your understanding of the historical context.</li>
+      <li>Evaluate each ${isTudor ? 'extract' : 'source'} separately in turn — you do <strong>not</strong> need to compare them or write a separate introduction/conclusion.</li>
+      <li><em>Original copyright-free practice paper for Fine Arts College revision.</em></li>
+    </ul>
+  </div>
+  <div class="qbox">Question 01: ${escHtml(item.question)} &nbsp;[30 marks]</div>
+  <div>${item.sourcesHtml}</div>
+  </body></html>`);
+  w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
+}
+function renderSecAOverviewHtml(isTudor) {
+  const unitLabel = isTudor ? '1C: The Tudors (AO3 — Historian Extracts)' : '2O: Germany 1918–1945 (AO2 — Primary Sources)';
+  const itemWord = isTudor ? 'Extract' : 'Source';
+  const steps = isTudor ? [
+    ['[1] Main Interpretation', 'State the historian\'s overall argument clearly in your own words in 1–2 sentences, identifying the specific sub-claims made in the extract.'],
+    ['[2] Convincing Evidence', 'Test the extract against precise own knowledge (dates, statutes, rebellions, ministers, statistics) to explain why specific claims are convincing.'],
+    ['[3] Unconvincing / Limitations', 'Challenge overstatements, omissions, or one-sided emphasis using counter-evidence from the wider period specified in the question.'],
+    ['[4] Interim Judgement', 'End each extract paragraph with a direct judgement on how convincing the extract is overall (e.g. "partially convincing", "largely convincing but overstated on...").']
+  ] : [
+    ['[1] Provenance (NOP)', 'Evaluate Nature, Origin, Purpose, Audience, and Tone — explain how these specifically add value OR create limitations for a historian studying the question topic.'],
+    ['[2] Content & Argument', 'Pick out 2–3 key claims or attitudes in the source (short integrated quotes) and explain what they reveal about the period.'],
+    ['[3] Own Knowledge Context', 'Cross-check the source\'s claims against precise own knowledge (dates, policies, reactions, wider context) to test accuracy, typicality, and omissions.'],
+    ['[4] Value & Limitations Judgement', 'End each source with a clear verdict on how valuable the source is to a historian studying the exact enquiry in the question.']
+  ];
+  const starters = isTudor ? [
+    'Extract A argues that..., suggesting that...',
+    'This interpretation is convincing because own knowledge confirms that...',
+    'However, the extract is less convincing / overstated in its claim that..., since...',
+    'Overall, Extract A offers a partially convincing assessment because...'
+  ] : [
+    'Given that Source A is a [type] produced by [author] in [date] for [audience], its purpose is to..., which makes it valuable for showing...',
+    'However, its provenance limits its reliability as an objective record because...',
+    'The content of Source A is supported by contextual knowledge that...',
+    'Overall, Source A is highly valuable for revealing [attitudes/propaganda/tensions], though limited as evidence of...'
+  ];
+  return `
+    <div style="background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:10px;padding:12px 16px;margin-bottom:16px;">
+      <strong>🎯 AQA Section A Strategy — ${escHtml(unitLabel)} (30 Marks)</strong><br>
+      <span style="font-size:13.5px;">Treat <strong>${itemWord} A, ${itemWord} B, and ${itemWord} C separately</strong> — one thorough section per ${itemWord.toLowerCase()}. You do <strong>not</strong> need an introduction, a conclusion, or cross-comparison between the three ${itemWord.toLowerCase()}s.</span>
+    </div>
+
+    <h2 style="margin:0 0 8px;font-size:1.18em;">⏱️ Recommended Exam Pacing (Standard vs +25% Extra Time)</h2>
+    <div style="overflow-x:auto;margin-bottom:18px;">
+      <table style="width:100%;border-collapse:collapse;font-size:13.5px;">
+        <thead>
+          <tr style="background:var(--surface-2);text-align:left;">
+            <th style="padding:8px 10px;border:1px solid var(--border);">Stage</th>
+            <th style="padding:8px 10px;border:1px solid var(--border);">Standard (60 mins)</th>
+            <th style="padding:8px 10px;border:1px solid var(--border);">+25% Extra Time (75 mins)</th>
+            <th style="padding:8px 10px;border:1px solid var(--border);">What to Do</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:8px 10px;border:1px solid var(--border);"><strong>1. Read &amp; Annotate</strong></td><td style="padding:8px 10px;border:1px solid var(--border);">10–12 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">13–15 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">Underline the exact question focus &amp; dates; annotate each ${itemWord.toLowerCase()} with + / − own knowledge${isTudor ? ' and core argument' : ' and NOP value/limitations'}.</td></tr>
+          <tr><td style="padding:8px 10px;border:1px solid var(--border);"><strong>2. ${itemWord} A</strong></td><td style="padding:8px 10px;border:1px solid var(--border);">15 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">19 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">Complete steps [1]–[4] with balanced own knowledge and a clear interim judgement.</td></tr>
+          <tr><td style="padding:8px 10px;border:1px solid var(--border);"><strong>3. ${itemWord} B</strong></td><td style="padding:8px 10px;border:1px solid var(--border);">15 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">19 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">Complete steps [1]–[4]; keep focus tightly on the wording of Question 01.</td></tr>
+          <tr><td style="padding:8px 10px;border:1px solid var(--border);"><strong>4. ${itemWord} C</strong></td><td style="padding:8px 10px;border:1px solid var(--border);">15 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">19 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">Do not rush ${itemWord} C! A balanced evaluation of all three is essential for Level 4/5.</td></tr>
+          <tr><td style="padding:8px 10px;border:1px solid var(--border);"><strong>5. Final Check</strong></td><td style="padding:8px 10px;border:1px solid var(--border);">3–5 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">3–5 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">Check each ${itemWord.toLowerCase()} ends with an explicit ${isTudor ? '"convincing / less convincing"' : '"valuable / limited"'} verdict.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="margin:0 0 8px;font-size:1.18em;">🧭 The 4-Step [1]–[4] Structure (Used in Every Model Answer)</h2>
+    <div class="wl-steps-grid" style="margin-bottom:16px;">
+      ${steps.map(st => `<div class="wl-step-card"><h4>${st[0]}</h4><div>${st[1]}</div></div>`).join('')}
+    </div>
+
+    <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;">
+      <strong style="color:var(--accent);">📖 High-Level Sentence Starters (Reference):</strong>
+      <ul style="margin:6px 0 0;padding-left:20px;font-size:13.5px;line-height:1.6;">
+        ${starters.map(s => `<li>${escHtml(s)}</li>`).join('')}
+      </ul>
+    </div>`;
+}
+function renderSecABankHtml(bank) {
+  const isTudor = (STORE_KEY && STORE_KEY.indexOf('tudors') >= 0);
+  const isOv = (secABankIdx === 'overview');
+  if (!isOv && (typeof secABankIdx !== 'number' || secABankIdx >= bank.length || secABankIdx < 0)) secABankIdx = 0;
+  const cur = isOv ? null : bank[secABankIdx];
+  return `
+    <div class="prose-card" id="ttsTarget">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+        <div>
+          <span class="badge" style="background:var(--accent-soft);color:var(--accent);font-weight:800;margin-bottom:6px;display:inline-block;">${isOv ? (isTudor ? 'AQA 1C Section A · AO3 Guide' : 'AQA 2O Section A · AO2 Guide') : escHtml(cur.badge)}</span>
+          <h1 style="margin:0 0 4px;font-size:1.45em;">📜 Section A Practice Bank (${bank.length} Full Sets)</h1>
+          <div style="font-size:.92em;color:var(--text-muted);">${isOv ? 'Review the Section A structure and exam timings below, then choose any of the 4 practice sets to read, print, or draft in the Practice Studio.' : 'Read all three sources/extracts carefully, attempt your own response first (by hand or in the Practice Studio), then expand the mark scheme and annotated A* model answer.'}</div>
+        </div>
+        ${!isOv ? `
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="pill-btn" onclick="printSecAPaper(${secABankIdx})">🖨️ Print / Save Full Paper (.pdf)</button>
+            <button class="pill-btn primary" onclick="draftSecAInStudio(${secABankIdx})">✍️ Draft in Practice Studio →</button>
+          </div>` : ''}
+      </div>
+
+      <div class="ps-type-bar">
+        <button class="ps-type-btn ${isOv?'active':''}" onclick="setSecASet('overview')">📋 Overview &amp; Timing Guide</button>
+        ${bank.map((s, i) => `<button class="ps-type-btn ${(!isOv && i===secABankIdx)?'active':''}" onclick="setSecASet(${i})">${escHtml(s.tabLabel)}</button>`).join('')}
+      </div>
+
+      ${isOv ? renderSecAOverviewHtml(isTudor) : `
+        <div class="wl-q-banner" style="margin-bottom:16px;">Question 01: ${escHtml(cur.question)}</div>
+
+        <div class="sa-sources-wrap">${cur.sourcesHtml}</div>
+
+        <details class="sa-acc">
+          <summary>📋 Synthetic Level 1–5 Mark Scheme &amp; Indicative Content (Click to Reveal)</summary>
+          <div class="sa-acc-body">${cur.markSchemeHtml}</div>
+        </details>
+
+        <details class="sa-acc">
+          <summary>⭐ Annotated A* (Level 5) Model Answer with [1]–[4] Structure Tags (Click to Reveal)</summary>
+          <div class="sa-acc-body">${cur.exemplarHtml}</div>
+        </details>`}
+    </div>`;
+}
+
 function renderExams(filterYr = 'ALL') {
   pqState.filterYr = filterYr;
   document.getElementById('crumb').textContent = 'Exam Skills & Verified Past Questions';
   const hasPqCards = Array.isArray(APP_DATA.pastQuestionCards) && APP_DATA.pastQuestionCards.length > 0;
   const hasWl = !!APP_DATA.writingLab;
+  const hasSecABank = Array.isArray(APP_DATA.secAPracticeBank) && APP_DATA.secAPracticeBank.length > 0;
   const modeBar = `
     <div class="exam-mode-bar">
       <button class="exam-mode-btn ${pqState.mode==='toolkit'?'active':''}" onclick="setExamMode('toolkit')">📚 Exam Toolkit &amp; Past Papers</button>
       ${hasWl ? `<button class="exam-mode-btn ${pqState.mode==='writinglab'?'active':''}" onclick="setExamMode('writinglab')">🎓 A* Writing Lab (Models &amp; Section A)</button>` : ''}
+      ${hasSecABank ? `<button class="exam-mode-btn ${pqState.mode==='secabank'?'active':''}" onclick="setExamMode('secabank')">📜 Section A Practice Bank (${APP_DATA.secAPracticeBank.length} Sets)</button>` : ''}
       <button class="exam-mode-btn ${pqState.mode==='practice'?'active':''}" onclick="setExamMode('practice')">✍️ Practice Studio (.txt / .pdf)</button>
       ${hasPqCards ? `<button class="exam-mode-btn ${pqState.mode==='flashcards'?'active':''}" onclick="setExamMode('flashcards')">🃏 Past-Question Flashcards (${APP_DATA.pastQuestionCards.length})</button>` : ''}
     </div>`;
 
   if (pqState.mode === 'practice') {
     document.getElementById('app').innerHTML = modeBar + renderPracticeStudioHtml();
+    return;
+  }
+  if (hasSecABank && pqState.mode === 'secabank') {
+    document.getElementById('app').innerHTML = modeBar + renderSecABankHtml(APP_DATA.secAPracticeBank);
     return;
   }
   if (hasWl && pqState.mode === 'writinglab') {
@@ -2188,17 +2449,74 @@ function renderExams(filterYr = 'ALL') {
     </div>`;
 }
 
-/* IGCSE 0977 Tabbed Exam Skills Renderer (Paper 1, Paper 2 Sample, Paper 4 & Bank) */
+/* IGCSE 0977 Tabbed Exam Skills Renderer (Paper 1, Paper 2 Sample Papers, Paper 4, Studio & Bank) */
 let igExamTab = 'p1';
+let igP2SubTab = 'overview';
 
 function setIgExamTab(tab) {
   igExamTab = tab;
   renderExams('ALL');
 }
+function setIgP2SubTab(sub) {
+  igP2SubTab = sub;
+  renderExams('ALL');
+}
+
+function draftIgP2InStudio(pIdx, qIdx) {
+  const bank = APP_DATA.paper2Bank || [];
+  const paper = bank[pIdx];
+  const q = paper && paper.questions && paper.questions[qIdx];
+  if (!paper || !q) return;
+  const subOrder = ['ig_p2_comp', 'ig_p2_msg', 'ig_p2_purp', 'ig_p2_eval', 'ig_p2_all'];
+  const sIdx = Math.max(0, subOrder.indexOf(q.psType));
+  psState.typeIdx = 3; // Paper 2 tab in IGCSE Practice Studio
+  psState.subIdx = sIdx;
+  savePsField(q.psType, '_question', q.question);
+  savePsField(q.psType, '_paperRef', paper.tabLabel + ' — Question ' + q.num + ' [' + q.marks + 'm]');
+  savePsField(q.psType, '_refMeta', { kind: 'ig_p2', pIdx: pIdx, qIdx: qIdx });
+  igExamTab = 'practice';
+  renderExams('ALL');
+}
+
+function printIgP2Paper(pIdx) {
+  const bank = APP_DATA.paper2Bank || [];
+  const paper = bank[pIdx];
+  if (!paper) return;
+  const srcsHtml = (paper.sources || []).map(s => {
+    const media = (s.type === 'image' && s.image)
+      ? `<div style="margin:8px 0;text-align:center;"><img src="${s.image}" alt="${s.heading}" style="max-width:100%;max-height:340px;border:1px solid #cbd5e1;border-radius:6px;"><div style="font-size:11px;color:#475569;margin-top:4px;">${s.credit || ''}</div></div>`
+      : '';
+    return `<div style="border:1px solid #cbd5e1;border-radius:8px;padding:12px 14px;margin-bottom:12px;page-break-inside:avoid;">
+      <div style="font-weight:800;font-size:14px;margin-bottom:4px;">${s.heading} <span style="font-weight:600;font-size:11.5px;color:#475569;">(${s.badge})</span></div>
+      ${s.provenance ? `<div style="font-size:12.5px;font-style:italic;color:#334155;margin-bottom:6px;">${s.provenance}</div>` : ''}
+      ${media}
+      <div style="font-size:13.5px;line-height:1.55;">${s.textHtml || ''}</div>
+    </div>`;
+  }).join('');
+  const qsHtml = (paper.questions || []).map(q => `<li style="margin-bottom:12px;font-size:14px;line-height:1.5;"><strong>Question ${q.num}:</strong> ${q.question} <strong>[${q.marks} marks]</strong></li>`).join('');
+  const w = window.open('', '_blank', 'width=860,height=780');
+  if (!w) { window.print(); return; }
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${paper.tabLabel} — IGCSE 0977 Practice Paper 2</title></head><body style="font-family:Georgia,serif;max-width:760px;margin:24px auto;color:#111;line-height:1.55;">
+    <div style="border-bottom:3px solid #1e3a5f;padding-bottom:10px;margin-bottom:14px;font-family:system-ui,sans-serif;">
+      <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:#0d9488;">Fine Arts College · Cambridge IGCSE (9–1) History 0977 Practice Paper 2</div>
+      <h1 style="margin:4px 0;font-size:21px;">${paper.tabLabel} — ${paper.topic}</h1>
+      <div style="font-size:13px;color:#475569;"><strong>Time Allowed:</strong> 1 hour 45 minutes (+25% Extra Time: 2 hours 11 minutes) &nbsp;|&nbsp; <strong>Total Marks:</strong> 40</div>
+    </div>
+    <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-family:system-ui,sans-serif;font-size:12.5px;">${paper.frontCoverHtml}</div>
+    <div style="background:#fffbeb;border-left:4px solid #d97706;padding:10px 14px;margin-bottom:16px;font-size:13.5px;"><strong>Background Information</strong>${paper.backgroundHtml}</div>
+    <h2 style="font-family:system-ui,sans-serif;font-size:16px;border-bottom:1px solid #cbd5e1;padding-bottom:4px;">Sources A–F</h2>
+    ${srcsHtml}
+    <div style="page-break-before:always;"></div>
+    <h2 style="font-family:system-ui,sans-serif;font-size:16px;border-bottom:1px solid #cbd5e1;padding-bottom:4px;">Examination Questions (40 Marks Total)</h2>
+    <p style="font-family:system-ui,sans-serif;font-size:13px;color:#475569;">Answer <strong>all five questions</strong> (Questions 1–5).</p>
+    <ol style="padding-left:1.3em;">${qsHtml}</ol>
+  </body></html>`);
+  w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
+}
 
 function renderPaperSection(paperObj, badgeLabel, titleText) {
   if (!paperObj) return '<div class="prose-card">Loading paper guide...</div>';
-  const qtHtml = (paperObj.questionTypes || []).map((qt, qi) => `
+  const qtHtml = (paperObj.questionTypes || []).map((qt) => `
     <div class="prose-card" style="margin-bottom:18px;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
         <span class="badge">${qt.part}</span>
@@ -2206,7 +2524,7 @@ function renderPaperSection(paperObj, badgeLabel, titleText) {
       </div>
       <h2 style="margin:4px 0 8px;font-size:1.25em;">${qt.skill}</h2>
       <ul style="margin:0 0 12px;padding-left:1.35em;">${(qt.howTo || []).map(x => `<li>${x}</li>`).join('')}</ul>
-      ${(qt.models || []).map((m, mi) => `
+      ${(qt.models || []).map((m) => `
         <div class="ig-model-box">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
             <span class="badge">${m.topic}</span>
@@ -2229,74 +2547,203 @@ function renderPaperSection(paperObj, badgeLabel, titleText) {
     ${qtHtml}`;
 }
 
-function renderPaper2Sample(p2) {
-  if (!p2) return '<div class="prose-card">Loading Sample Paper 2...</div>';
-  const info = p2.paperInfo;
-  const srcsHtml = (p2.sources || []).map(s => {
-    const media = s.type === 'image' && s.image
-      ? `<figure class="p2-src-fig" onclick="openLightbox('${s.image}','${(s.heading + ': ' + s.provenance).replace(/'/g, '&#39;')}')">
+function renderPaper2OverviewHtml() {
+  return `
+    <div class="prose-card" style="margin-bottom:18px;" id="ttsTarget">
+      <span class="badge" style="margin-bottom:6px;">Cambridge IGCSE (9–1) History 0977/02 · Updated 2024–2028 Spec · 30% of GCSE</span>
+      <h1 style="margin:0 0 8px;font-size:1.5em;">📋 Paper 2 Overview, Question Stems &amp; Timing Guide</h1>
+      <p style="margin:0 0 12px;color:var(--text-muted);">Paper 2 tests your ability to analyse, cross-reference, and evaluate historical sources (<strong>Sources A–F</strong>) across <strong>5 compulsory questions (Questions 1–5 · 40 marks total)</strong>. Use the topic tabs above to practise full printable papers, mark schemes, and Grade 9 exemplars.</p>
+
+      <div style="background:linear-gradient(135deg,rgba(245,158,11,0.14),rgba(217,119,6,0.08));border:2px solid #d97706;border-left:6px solid #d97706;border-radius:10px;padding:12px 15px;margin:0 0 14px;">
+        <div style="font-weight:800;color:#b45309;font-size:14px;margin-bottom:4px;">⭐ MAY/JUNE 2027 PRESCRIBED PAPER 2 TOPIC: Soviet Control over Eastern Europe (1948–c.1989)</div>
+        <div style="font-size:13.2px;line-height:1.5;">Tabs highlighted in <strong>gold (⭐ 2027 EXAM)</strong> above are for your <strong>2027 Paper 2 examination</strong>. Real Cambridge Paper 2 exams always focus on <strong>one specific crisis of Soviet authority</strong> (e.g. Hungary 1956, Berlin Wall 1961, Czechoslovakia 1968, or Poland/Solidarity 1980–81). The other tabs (Versailles, Cold War, and 2028 Causes of WWII) are included for extra source-skills practice.</div>
+      </div>
+
+      <h2 style="margin:14px 0 8px;font-size:1.18em;">⏱️ Recommended Pacing (Standard vs. +25% Extra Time)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Stage / Question</th><th>Marks</th><th>Core Skill Tested</th><th>Standard Time (1h 45m / 105m)</th><th>+25% Extra Time (2h 11m / 131m)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Background Info &amp; Annotating Sources A–F</strong></td><td>—</td><td>Read context, circle provenance (Who/When/Why), note Big Messages</td><td>15 mins</td><td>18 mins</td></tr>
+            <tr><td><strong>Question 1</strong></td><td>7</td><td>Comparison (How far do Sources A &amp; B agree?)</td><td>15 mins</td><td>19 mins</td></tr>
+            <tr><td><strong>Question 2</strong></td><td>8</td><td>Cartoonist's Message OR Purpose (Why published?)</td><td>16 mins</td><td>20 mins</td></tr>
+            <tr><td><strong>Question 3</strong></td><td>8</td><td>Utility &amp; Reliability (How useful is Source D?)</td><td>16 mins</td><td>20 mins</td></tr>
+            <tr><td><strong>Question 4</strong></td><td>8</td><td>Surprise &amp; Cross-Referencing (Sources E &amp; F)</td><td>16 mins</td><td>20 mins</td></tr>
+            <tr><td><strong>Question 5</strong></td><td>9</td><td>Hypothesis Synthesis (All Sources A–F + up to 2m reliability evaluation)</td><td>22 mins</td><td>28 mins</td></tr>
+            <tr><td><strong>Final Proofread &amp; Source Letter Check</strong></td><td>—</td><td>Check every source letter, quote &amp; final judgement</td><td>5 mins</td><td>6 mins</td></tr>
+            <tr><td><strong>TOTAL</strong></td><td><strong>40</strong></td><td><strong>30% of full IGCSE History (0977)</strong></td><td><strong>105 mins (1h 45m)</strong></td><td><strong>131 mins (2h 11m)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 style="margin:18px 0 8px;font-size:1.18em;">🎯 Generic Question Stems &amp; Reference Sentence Starters</h2>
+      <div class="wl-starter-grid">
+        <div class="wl-starter-card">
+          <h3>1. Comparison (7m)</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 6px;"><em>"Study Sources A and B. How far do these two sources agree?"</em></p>
+          <ul>
+            <li>Overall, Sources A and B agree only to a limited / large extent because...</li>
+            <li>Both sources agree that..., shown by Source A ("...") and Source B ("...").</li>
+            <li>However, they disagree sharply over..., as Source A argues "...", whereas Source B insists "...".</li>
+          </ul>
+        </div>
+        <div class="wl-starter-card">
+          <h3>2. Cartoonist's Message (8m)</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 6px;"><em>"Study Source C. What is the cartoonist's message?"</em></p>
+          <ul>
+            <li>The main (big) message of Source C is to criticise / mock [target] for...</li>
+            <li>This is shown visually by [specific detail/irony], which represents...</li>
+            <li>This makes complete sense in the context of [month/year], when...</li>
+          </ul>
+        </div>
+        <div class="wl-starter-card">
+          <h3>3. Cartoon / Source Purpose (8m)</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 6px;"><em>"Study Source C. Why was this cartoon published in [date]?"</em></p>
+          <ul>
+            <li>Source C was published in [date] in order to persuade / warn [audience] to...</li>
+            <li>To achieve this, the cartoonist uses [visual detail/caption] to show...</li>
+            <li>The timing of [month/year] is crucial because at that exact moment...</li>
+          </ul>
+        </div>
+        <div class="wl-starter-card">
+          <h3>4. Utility / Reliability / Surprise (8m)</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 6px;"><em>"How useful is Source D?" / "Does Source E make you surprised by Source F?"</em></p>
+          <ul>
+            <li>Source D is very useful for showing..., but limited because... / At first glance Source E makes me surprised by Source F because...</li>
+            <li>However, comparing it with [other source / context] shows...</li>
+            <li>Given that it was produced by [author] in [date] for [audience], its purpose was to...</li>
+          </ul>
+        </div>
+        <div class="wl-starter-card">
+          <h3>5. Study All Sources — Hypothesis (9m)</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 6px;"><em>"Study all the sources (A–F). How far do these sources provide convincing evidence that...?"</em></p>
+          <ul>
+            <li>Overall, the sources provide [partial / strong] evidence that...</li>
+            <li>Sources [A, C, D] support the statement: Source [A] states "...", showing...</li>
+            <li>However, Sources [B, F] challenge this by showing...</li>
+            <li>Testing reliability weakens / strengthens the case because Source [E] was propaganda intended to...</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin-top:16px;">🏆 Golden Rules for Paper 2</h3>
+      <ul>
+        <li><strong>Answer the exact question in sentence 1</strong> — echo the command word (<em>agree, message, published, useful, surprised, convincing</em>).</li>
+        <li><strong>Never say "it is biased so it is useless"</strong> — biased propaganda is still highly useful evidence of an author's attitudes, fears, and official justifications.</li>
+        <li><strong>On Question 5 (9 marks)</strong>, cover <strong>both sides</strong>, cite sources explicitly by <strong>letter (A–F)</strong> with brief quotes/details, and <strong>evaluate the reliability/purpose of key sources</strong> to unlock the top 8–9/9 band.</li>
+      </ul>
+    </div>`;
+}
+
+function isIgP22027(p) {
+  return /2027|Eastern Europe|Hungary|Prague|Berlin Wall|Solidarity/i.test(((p && p.examSeries) || '') + ' ' + ((p && p.tabLabel) || ''));
+}
+
+function renderPaper2Bank(bank) {
+  const list = Array.isArray(bank) ? bank : [];
+  // Display 2027 Prescribed Exam papers first, preserving original indices for click handlers
+  const ordered = list.map((p, i) => ({ p, i, is27: isIgP22027(p) }))
+    .sort((a, b) => (b.is27 ? 1 : 0) - (a.is27 ? 1 : 0) || a.i - b.i);
+  const subBar = `
+    <div class="ps-type-bar" style="margin:0 0 14px;">
+      <button class="ps-type-btn ${igP2SubTab==='overview'?'active':''}" onclick="setIgP2SubTab('overview')">📋 Overview &amp; Timing Guide</button>
+      ${ordered.map(({ p, i, is27 }) => {
+        const active = (igP2SubTab === i);
+        const st27 = is27
+          ? (active
+              ? 'background:#d97706;border-color:#b45309;color:#ffffff;box-shadow:0 2px 8px rgba(217,119,6,0.35);'
+              : 'background:rgba(245,158,11,0.14);border:2px solid #d97706;color:#92400e;font-weight:800;')
+          : '';
+        const lbl = is27 ? `⭐ 2027 EXAM: ${escHtml(p.tabLabel)}` : `📄 ${escHtml(p.tabLabel)}`;
+        return `<button class="ps-type-btn ${active?'active':''}" style="${st27}" onclick="setIgP2SubTab(${i})">${lbl}</button>`;
+      }).join('')}
+    </div>`;
+
+  if (igP2SubTab === 'overview' || typeof igP2SubTab !== 'number' || !list[igP2SubTab]) {
+    return subBar + renderPaper2OverviewHtml();
+  }
+
+  const pIdx = igP2SubTab;
+  const paper = list[pIdx];
+  const is27Cur = isIgP22027(paper);
+  const srcsHtml = (paper.sources || []).map(s => {
+    const media = (s.type === 'image' && s.image)
+      ? `<figure class="p2-src-fig" onclick="openLightbox('${s.image}','${(s.heading + ': ' + s.badge).replace(/'/g, '&#39;')}')">
            <img src="${s.image}" alt="${s.heading}" loading="lazy">
-           <figcaption>${s.credit || 'Public Domain / Wikimedia Commons'} · Tap to zoom</figcaption>
+           <figcaption>${s.credit || 'Tap to zoom'} · Tap to zoom</figcaption>
          </figure>`
-      : `<div class="p2-src-quote">“${s.text}”</div>`;
+      : '';
     return `
       <div class="p2-src-card">
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
             <span class="badge">${s.heading}</span>
-            <span style="font-size:11.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;">${s.type === 'image' ? '🖼️ Visual Source' : '📜 Written Source'}</span>
+            <span style="font-size:11px;font-weight:700;color:var(--text-muted);">${s.badge}</span>
           </div>
-          <div style="font-size:.88em;color:var(--text-muted);margin-bottom:6px;"><strong>Provenance:</strong> ${s.provenance}</div>
+          ${s.provenance ? `<div style="font-size:.87em;color:var(--text-muted);margin-bottom:6px;font-style:italic;">${s.provenance}</div>` : ''}
           ${media}
-        </div>
-        <div>
-          <button class="pill-btn" style="width:100%;justify-content:center;" onclick="this.nextElementSibling.classList.toggle('show')">🔍 Toggle Source ${s.letter} Analysis (NOP, Message &amp; Context)</button>
-          <div class="p2-analysis">
-            <p style="margin:0 0 6px;"><strong>Key Details / Content:</strong> ${s.analysis.content}</p>
-            <p style="margin:0 0 6px;"><strong>Big Message:</strong> ${s.analysis.message}</p>
-            <p style="margin:0 0 6px;"><strong>Provenance &amp; Reliability:</strong> ${s.analysis.provenanceNote}</p>
-            <p style="margin:0 0 6px;"><strong>Historical Context:</strong> ${s.analysis.context}</p>
-            <p style="margin:0;"><strong>Hypothesis Link (Q(e)):</strong> ${s.analysis.supportsHypothesis}</p>
-          </div>
+          ${s.textHtml ? `<div style="font-size:.93em;line-height:1.55;">${s.textHtml}</div>` : ''}
         </div>
       </div>`;
   }).join('');
 
-  const qsHtml = (p2.questions || []).map(q => `
+  const qsHtml = (paper.questions || []).map((q, qIdx) => `
     <div class="p2-q-card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
-        <span class="badge">Question ${q.part} · ${q.marks} Marks</span>
-        <span style="font-size:12px;font-weight:800;color:var(--accent);">${q.skillType}</span>
+        <div>
+          <span class="badge">Question ${q.num} · ${q.marks} Marks</span>
+          <span style="font-size:12px;font-weight:800;color:var(--accent);margin-left:6px;">${q.skillType}</span>
+        </div>
+        <button class="pill-btn" style="font-size:12px;padding:4px 10px;" onclick="draftIgP2InStudio(${pIdx}, ${qIdx})">✍️ Draft in Practice Studio →</button>
       </div>
-      <h3 style="margin:4px 0 10px;color:var(--text);font-size:1.08em;">${q.question}</h3>
-      <div style="background:var(--surface-2);border-radius:10px;padding:11px 14px;margin-bottom:10px;font-size:.91em;">
-        <strong>🧭 How to Answer Question ${q.part} (Using These Sample Sources):</strong>
-        <ol style="margin:6px 0 0;padding-left:1.35em;">${(q.guidance || []).map(g => `<li style="margin-bottom:4px;">${g}</li>`).join('')}</ol>
-      </div>
-      <button class="pill-btn primary" onclick="this.nextElementSibling.classList.toggle('show')">🏆 Reveal / Hide Grade 9 Model Answer (${q.marks}/${q.marks})</button>
-      <div class="p2-model-wrap">
-        ${q.modelAnswerHtml}
-        <div class="ig-examiner-note"><strong>Examiner Commentary:</strong> ${q.examinerCommentary}</div>
-      </div>
+      <h3 style="margin:6px 0 10px;color:var(--text);font-size:1.06em;line-height:1.45;">${q.question}</h3>
+
+      <details class="sa-acc" style="margin-top:8px;">
+        <summary>📋 Show Mark Scheme &amp; Level Descriptors (Question ${q.num})</summary>
+        <div class="sa-acc-body">${q.markSchemeHtml}</div>
+      </details>
+
+      <details class="sa-acc" style="margin-top:8px;">
+        <summary>⭐ Show Grade 9 Model Answer &amp; Examiner Commentary (${q.marks}/${q.marks})</summary>
+        <div class="sa-acc-body">
+          ${q.modelAnswerHtml}
+          ${q.commentaryHtml ? `<div class="ig-examiner-note" style="margin-top:10px;"><strong>🧠 Examiner Commentary:</strong> ${q.commentaryHtml}</div>` : ''}
+        </div>
+      </details>
     </div>`).join('');
 
-  return `
-    <div class="prose-card" style="margin-bottom:18px;" id="ttsTarget">
-      <span class="badge" style="margin-bottom:6px;">${info.title}</span>
-      <h1 style="margin:0 0 6px;font-size:1.5em;">Paper 2: Document Questions (${info.duration} · ${info.totalMarks} Marks)</h1>
-      <p style="margin:0 0 12px;font-weight:700;color:var(--accent);">${info.topic}</p>
-      ${info.timingHtml}
-      <h3 style="margin-top:14px;">Golden Rules for New-Spec Paper 2</h3>
-      <ul>${(info.goldenRules || []).map(r => `<li>${r}</li>`).join('')}</ul>
+  return subBar + `
+    <div class="prose-card" style="margin-bottom:18px;${is27Cur ? 'border-top:4px solid #d97706;' : ''}" id="ttsTarget">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+        <div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+            ${is27Cur ? `<span class="badge" style="background:#d97706;color:#ffffff;font-weight:800;">⭐ MAY/JUNE 2027 PRESCRIBED EXAM TOPIC</span>` : ''}
+            <span class="badge">${escHtml(paper.examSeries)} · 1h 45m · 40 Marks</span>
+          </div>
+          <h1 style="margin:0 0 4px;font-size:1.45em;">${escHtml(paper.tabLabel)}</h1>
+          <div style="font-weight:700;color:var(--accent);">${escHtml(paper.topic)}</div>
+        </div>
+        <button class="pill-btn primary" onclick="printIgP2Paper(${pIdx})">🖨️ Print / Save Full Exam Paper (.pdf)</button>
+      </div>
+      <details class="sa-acc" style="margin-top:10px;">
+        <summary>📄 Exam Paper Front-Cover Instructions (Click to View)</summary>
+        <div class="sa-acc-body">${paper.frontCoverHtml}</div>
+      </details>
+      <div style="background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:9px;padding:11px 14px;margin-top:12px;">
+        <strong style="display:block;margin-bottom:4px;">📖 Background Information</strong>
+        ${paper.backgroundHtml}
+      </div>
     </div>
+
     <div class="prose-card" style="margin-bottom:18px;">
-      <h2 style="margin-top:0;">📂 Complete Sample Source Booklet (Sources A–F)</h2>
-      <p style="color:var(--text-muted);font-size:.92em;margin-top:0;">Study all six sources below—tap any photograph to zoom, and click <strong>Toggle Source Analysis</strong> beneath each source to practise provenance, message, and reliability.</p>
+      <h2 style="margin-top:0;">📂 Source Booklet (Sources A–F)</h2>
+      <p style="color:var(--text-muted);font-size:.91em;margin-top:0;">Read all six sources carefully — tap any cartoon or photograph to zoom in.</p>
       <div class="p2-src-grid">${srcsHtml}</div>
     </div>
+
     <div class="prose-card">
-      <h2 style="margin-top:0;">✍️ All 5 Sample Paper 2 Questions (a)–(e) · Guidance &amp; Grade 9 Models</h2>
-      <p style="color:var(--text-muted);font-size:.92em;margin-top:0;">Total: <strong>7 + 8 + 8 + 8 + 9 = 40 marks</strong>. Try planning each answer using the step-by-step guidance before revealing the Grade 9 model answer.</p>
+      <h2 style="margin-top:0;">✍️ Questions 1–5 (40 Marks Total)</h2>
+      <p style="color:var(--text-muted);font-size:.91em;margin-top:0;">Attempt each question first (by hand or via <strong>Draft in Practice Studio →</strong>), then reveal the Mark Scheme and Grade 9 Model Answer with Examiner Commentary.</p>
       ${qsHtml}
     </div>`;
 }
@@ -2306,7 +2753,7 @@ function renderExams(filterYr = 'ALL') {
   const tabsBar = `
     <div class="ig-exam-tabs" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr));">
       <button class="ig-exam-tab ${igExamTab==='p1'?'active':''}" onclick="setIgExamTab('p1')">📄 Paper 1 (4, 6 &amp; 10m)</button>
-      <button class="ig-exam-tab ${igExamTab==='p2'?'active':''}" onclick="setIgExamTab('p2')">🗂️ Paper 2 (Sample Paper)</button>
+      <button class="ig-exam-tab ${igExamTab==='p2'?'active':''}" onclick="setIgExamTab('p2')">🗂️ Paper 2 (Sample Papers)</button>
       <button class="ig-exam-tab ${igExamTab==='p4'?'active':''}" onclick="setIgExamTab('p4')">📝 Paper 4 (15 &amp; 25m)</button>
       <button class="ig-exam-tab ${igExamTab==='practice'?'active':''}" onclick="setIgExamTab('practice')">✍️ Practice Studio (.txt / .pdf)</button>
       <button class="ig-exam-tab ${igExamTab==='bank'?'active':''}" onclick="setIgExamTab('bank')">📋 Past Question Bank</button>
@@ -2316,13 +2763,12 @@ function renderExams(filterYr = 'ALL') {
     document.getElementById('app').innerHTML = tabsBar + renderPracticeStudioHtml();
     return;
   }
-
   if (igExamTab === 'p1') {
     document.getElementById('app').innerHTML = tabsBar + renderPaperSection(APP_DATA.igcseSkills && APP_DATA.igcseSkills.paper1, 'Cambridge IGCSE 0977/01 · 2 Hours · 60 Marks (40%)', 'Paper 1: Structured Questions (4, 6 &amp; 10 Marks)');
     return;
   }
   if (igExamTab === 'p2') {
-    document.getElementById('app').innerHTML = tabsBar + renderPaper2Sample(APP_DATA.paper2Sample);
+    document.getElementById('app').innerHTML = tabsBar + renderPaper2Bank(APP_DATA.paper2Bank);
     return;
   }
   if (igExamTab === 'p4') {
@@ -2330,7 +2776,16 @@ function renderExams(filterYr = 'ALL') {
     return;
   }
 
-  const qs = APP_DATA.pastQuestions.filter(q => filterYr === 'ALL' || q.yr === filterYr);
+  const paperOf = q => (q.year && q.year.indexOf('Paper 2') >= 0) ? 'P2' : ((q.year && q.year.indexOf('Paper 4') >= 0) ? 'P4' : 'P1');
+  const p1Cnt = APP_DATA.pastQuestions.filter(q => paperOf(q) === 'P1').length;
+  const p2Cnt = APP_DATA.pastQuestions.filter(q => paperOf(q) === 'P2').length;
+  const p4Cnt = APP_DATA.pastQuestions.filter(q => paperOf(q) === 'P4').length;
+  const activePaper = pqState.paperTab || 'P1';
+  const qs = APP_DATA.pastQuestions.filter(q => {
+    if (paperOf(q) !== activePaper) return false;
+    return filterYr === 'ALL' || q.yr === filterYr;
+  });
+
   document.getElementById('app').innerHTML = tabsBar + `
     <div class="prose-card" style="margin-bottom:20px;" id="ttsTarget">
       <h2 style="margin-top:0;">High-Yield Exam Structures &amp; Quick Plans</h2>
@@ -2346,16 +2801,21 @@ function renderExams(filterYr = 'ALL') {
         </div>`).join('')}
     </div>
     <div class="prose-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
         <h2 style="margin:0;">IGCSE 0977 Exam Question Bank (Papers 1, 2 &amp; 4)</h2>
-        <div style="display:flex;gap:6px;">
+        ${activePaper === 'P1' ? `<div style="display:flex;gap:6px;">
           <button class="pill-btn ${filterYr==='ALL'?'primary':''}" onclick="renderExams('ALL')">All</button>
           <button class="pill-btn ${filterYr==='GER'?'primary':''}" onclick="renderExams('GER')">Germany (Depth)</button>
           <button class="pill-btn ${filterYr==='IR'?'primary':''}" onclick="renderExams('IR')">Int. Relations</button>
-        </div>
+        </div>` : ''}
+      </div>
+      <div class="ps-type-bar" style="margin:0 0 12px;">
+        <button class="ps-type-btn ${activePaper==='P1'?'active':''}" onclick="setExamPaperTab('P1')">📄 Paper 1: 4m / 6m / 10m (${p1Cnt})</button>
+        <button class="ps-type-btn ${activePaper==='P2'?'active':''}" onclick="setExamPaperTab('P2')">🔍 Paper 2: Source Stems (${p2Cnt})</button>
+        <button class="ps-type-btn ${activePaper==='P4'?'active':''}" onclick="setExamPaperTab('P4')">📝 Paper 4: 15m Account &amp; 25m Essay (${p4Cnt})</button>
       </div>
       <table>
-        <thead><tr><th>Series</th><th>Q</th><th>Theme</th><th>Exact Essay Question</th></tr></thead>
+        <thead><tr><th>Series</th><th>Q</th><th>Theme</th><th>Question / Stem</th></tr></thead>
         <tbody>${qs.map(q => `<tr><td><strong>${q.year}</strong></td><td>${q.q}</td><td><span class="badge">${q.theme}</span></td><td>${q.prompt}</td></tr>`).join('')}</tbody>
       </table>
     </div>`;
