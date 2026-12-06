@@ -607,7 +607,7 @@ body {
 }
 .ig-examiner-note {
   margin-top:10px; padding:10px 13px; border-radius:9px;
-  background:var(--surface); border-left:4px solid #059669; font-size:.9em;
+  background:var(--surface); border-left:4px solid #2d6152; font-size:.9em;
 }
 .p2-src-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; margin:14px 0 20px; }
 @media (max-width:820px) { .p2-src-grid { grid-template-columns:1fr; } }
@@ -2332,10 +2332,10 @@ function renderDashboard(ragOnly = 'ALL') {
     </div>
     ${renderDashRankBanner()}
     <div class="stats-grid">
-      <div class="stat-card">${ringSVG(overall, '#4f46e5')}<div class="stat-meta"><h3>Overall Mastery</h3><div class="big">${overall}%</div></div></div>
-      <div class="stat-card">${ringSVG(Math.round(greenCnt/total*100), '#10b981')}<div class="stat-meta"><h3>Rated Green (RAG)</h3><div class="big">${greenCnt} / ${subs.length}</div></div></div>
-      <div class="stat-card">${ringSVG(Math.round(quizDone/total*100), '#f59e0b')}<div class="stat-meta"><h3>Quizzes Mastered (75%+)</h3><div class="big">${quizDone} / ${subs.length}</div></div></div>
-      <div class="stat-card">${ringSVG(Math.round(fcDone/total*100), '#7c3aed')}<div class="stat-meta"><h3>Flashcard Decks Cleared</h3><div class="big">${fcDone} / ${subs.length}</div></div></div>
+      <div class="stat-card">${ringSVG(overall, '#2d6152')}<div class="stat-meta"><h3>Overall Mastery</h3><div class="big">${overall}%</div></div></div>
+      <div class="stat-card">${ringSVG(Math.round(greenCnt/total*100), '#365375')}<div class="stat-meta"><h3>Rated Green (RAG)</h3><div class="big">${greenCnt} / ${subs.length}</div></div></div>
+      <div class="stat-card">${ringSVG(Math.round(quizDone/total*100), '#8c6229')}<div class="stat-meta"><h3>Quizzes Mastered (75%+)</h3><div class="big">${quizDone} / ${subs.length}</div></div></div>
+      <div class="stat-card">${ringSVG(Math.round(fcDone/total*100), '#5c466e')}<div class="stat-meta"><h3>Flashcard Decks Cleared</h3><div class="big">${fcDone} / ${subs.length}</div></div></div>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
       <h2 style="margin:0;font-size:19px;">Course Chapters (1918&ndash;1989)</h2>
@@ -4443,12 +4443,12 @@ function printIgP2Paper(pIdx) {
   if (!w) { window.print(); return; }
   w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${paper.tabLabel} — IGCSE 0977 Practice Paper 2</title></head><body style="font-family:Georgia,serif;max-width:760px;margin:24px auto;color:#111;line-height:1.55;">
     <div style="border-bottom:3px solid #1e3a5f;padding-bottom:10px;margin-bottom:14px;font-family:system-ui,sans-serif;">
-      <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:#0d9488;">Full Stop History · Cambridge IGCSE (9–1) History 0977 Practice Paper 2</div>
+      <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:#2d6152;">Full Stop History · Cambridge IGCSE (9–1) History 0977 Practice Paper 2</div>
       <h1 style="margin:4px 0;font-size:21px;">${paper.tabLabel} — ${paper.topic}</h1>
       <div style="font-size:13px;color:#475569;"><strong>Time Allowed:</strong> 1 hour 45 minutes (+25% Extra Time: 2 hours 11 minutes) &nbsp;|&nbsp; <strong>Total Marks:</strong> 40</div>
     </div>
     <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-family:system-ui,sans-serif;font-size:12.5px;">${paper.frontCoverHtml}</div>
-    <div style="background:#fffbeb;border-left:4px solid #d97706;padding:10px 14px;margin-bottom:16px;font-size:13.5px;"><strong>Background Information</strong>${paper.backgroundHtml}</div>
+    <div style="background:#fffbeb;border-left:4px solid #8c6229;padding:10px 14px;margin-bottom:16px;font-size:13.5px;"><strong>Background Information</strong>${paper.backgroundHtml}</div>
     <h2 style="font-family:system-ui,sans-serif;font-size:16px;border-bottom:1px solid #cbd5e1;padding-bottom:4px;">Sources A–F</h2>
     ${srcsHtml}
     <div style="page-break-before:always;"></div>
@@ -4499,8 +4499,8 @@ function renderPaper2OverviewHtml() {
       <h1 style="margin:0 0 8px;font-size:1.5em;"> Paper 2 Overview, Question Stems &amp; Timing Guide</h1>
       <p style="margin:0 0 12px;color:var(--text-muted);">Paper 2 tests your ability to analyse, cross-reference, and evaluate historical sources (<strong>Sources A–F</strong>) across <strong>5 compulsory questions (Questions 1–5 · 40 marks total)</strong>. Use the topic tabs above to practise full printable papers, mark schemes, and Grade 9 exemplars.</p>
 
-      <div style="background:linear-gradient(135deg,rgba(245,158,11,0.14),rgba(217,119,6,0.08));border:2px solid #d97706;border-left:6px solid #d97706;border-radius:10px;padding:12px 15px;margin:0 0 14px;">
-        <div style="font-weight:800;color:#b45309;font-size:14px;margin-bottom:4px;">★ MAY/JUNE 2027 PRESCRIBED PAPER 2 TOPIC: Soviet Control over Eastern Europe (1948–c.1989)</div>
+      <div style="background:linear-gradient(135deg,rgba(140,98,41,0.12),rgba(140,98,41,0.07));border:2px solid #8c6229;border-left:6px solid #8c6229;border-radius:10px;padding:12px 15px;margin:0 0 14px;">
+        <div style="font-weight:800;color:#75501e;font-size:14px;margin-bottom:4px;">★ MAY/JUNE 2027 PRESCRIBED PAPER 2 TOPIC: Soviet Control over Eastern Europe (1948–c.1989)</div>
         <div style="font-size:13.2px;line-height:1.5;">Tabs highlighted in <strong>gold (★ 2027 EXAM)</strong> above are for your <strong>2027 Paper 2 examination</strong>. Real Cambridge Paper 2 exams always focus on <strong>one specific crisis of Soviet authority</strong> (e.g. Hungary 1956, Berlin Wall 1961, Czechoslovakia 1968, or Poland/Solidarity 1980–81). The other tabs (Versailles, Cold War, and 2028 Causes of WWII) are included for extra source-skills practice.</div>
       </div>
 
@@ -4596,8 +4596,8 @@ function renderPaper2Bank(bank) {
         const active = (igP2SubTab === i);
         const st27 = is27
           ? (active
-              ? 'background:#d97706;border-color:#b45309;color:#ffffff;box-shadow:0 2px 8px rgba(217,119,6,0.35);'
-              : 'background:rgba(245,158,11,0.14);border:2px solid #d97706;color:#92400e;font-weight:800;')
+              ? 'background:#8c6229;border-color:#75501e;color:#ffffff;box-shadow:0 2px 8px rgba(140,98,41,0.30);'
+              : 'background:rgba(140,98,41,0.12);border:2px solid #8c6229;color:#6e4b1c;font-weight:800;')
           : '';
         const lbl = is27 ? `★ 2027 EXAM: ${escHtml(p.tabLabel)}` : ` ${escHtml(p.tabLabel)}`;
         return `<button class="ps-type-btn ${active?'active':''}" style="${st27}" onclick="setIgP2SubTab(${i})">${lbl}</button>`;
@@ -4658,11 +4658,11 @@ function renderPaper2Bank(bank) {
     </div>`).join('');
 
   return subBar + `
-    <div class="prose-card" style="margin-bottom:18px;${is27Cur ? 'border-top:4px solid #d97706;' : ''}" id="ttsTarget">
+    <div class="prose-card" style="margin-bottom:18px;${is27Cur ? 'border-top:4px solid #8c6229;' : ''}" id="ttsTarget">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
         <div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-            ${is27Cur ? `<span class="badge" style="background:#d97706;color:#ffffff;font-weight:800;">★ MAY/JUNE 2027 PRESCRIBED EXAM TOPIC</span>` : ''}
+            ${is27Cur ? `<span class="badge" style="background:#8c6229;color:#ffffff;font-weight:800;">★ MAY/JUNE 2027 PRESCRIBED EXAM TOPIC</span>` : ''}
             <span class="badge">${escHtml(paper.examSeries)} · 1h 45m · 40 Marks</span>
           </div>
           <h1 style="margin:0 0 4px;font-size:1.45em;">${escHtml(paper.tabLabel)}</h1>
@@ -4831,18 +4831,18 @@ function renderWw2Map() {
     const dx = occ === 0 ? 0 : (occ === 1 ? 16 : -16);
     const dy = occ === 0 ? 0 : (occ === 1 ? -12 : 12);
     const cx = base.x + dx, cy = base.y + dy;
-    const th = themeById[n.theme] || { color: '#1d4ed8', icon: '•' };
+    const th = themeById[n.theme] || { color: '#365375', icon: '•' };
     const active = selNode && selNode.id === n.id;
     const r = active ? 17 : 13.5;
     return `<g class="ww2-pin" onclick="selectWw2Node('${n.id}')">
       <title>${n.date} — ${n.title} (${n.location})</title>
-      <circle cx="${cx}" cy="${cy}" r="${r}" fill="${th.color}" stroke="${active?'#fde68a':'#ffffff'}" stroke-width="${active?3.5:2.2}"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="${th.color}" stroke="${active?'#e2c785':'#ffffff'}" stroke-width="${active?3.5:2.2}"/>
       <text x="${cx}" y="${cy+4.5}" text-anchor="middle" fill="#ffffff" font-size="${active?12:10.5}" font-weight="800">${idx+1}</text>
     </g>`;
   }).join('');
 
   const detailCard = selNode ? `
-    <div class="prose-card" id="ttsTarget" style="border-top:5px solid ${(themeById[selNode.theme]||{}).color||'#1d4ed8'};">
+    <div class="prose-card" id="ttsTarget" style="border-top:5px solid ${(themeById[selNode.theme]||{}).color||'#365375'};">
       <div class="ww2-below-grid">
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
@@ -4981,18 +4981,18 @@ function renderCwMap() {
     cityCounts[n.cityKey] = occ + 1;
     const off = offsets[occ % offsets.length];
     const cx = base.x + off[0], cy = base.y + off[1];
-    const th = themeById[n.theme] || { color: '#1d4ed8', icon: '•' };
+    const th = themeById[n.theme] || { color: '#365375', icon: '•' };
     const active = selNode && selNode.id === n.id;
     const r = active ? 17 : 13.5;
     return `<g class="ww2-pin" onclick="selectCwNode('${n.id}')">
       <title>${n.date} — ${n.title} (${n.location})</title>
-      <circle cx="${cx}" cy="${cy}" r="${r}" fill="${th.color}" stroke="${active?'#fde68a':'#ffffff'}" stroke-width="${active?3.5:2.2}"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="${th.color}" stroke="${active?'#e2c785':'#ffffff'}" stroke-width="${active?3.5:2.2}"/>
       <text x="${cx}" y="${cy+4.5}" text-anchor="middle" fill="#ffffff" font-size="${active?12:10.5}" font-weight="800">${idx+1}</text>
     </g>`;
   }).join('');
 
   const detailCard = selNode ? `
-    <div class="prose-card" id="ttsTarget" style="border-top:5px solid ${(themeById[selNode.theme]||{}).color||'#1d4ed8'};">
+    <div class="prose-card" id="ttsTarget" style="border-top:5px solid ${(themeById[selNode.theme]||{}).color||'#365375'};">
       <div class="ww2-below-grid">
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
