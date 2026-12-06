@@ -648,16 +648,25 @@ body {
 .kq-signpost-q { font-family:var(--font-display); font-size:1.15em; font-weight:700; color:var(--text); }
 
 .kq-hero-head {
-  background:var(--surface); border:1.5px solid var(--border); border-top:4px solid #1d4d3e;
-  border-left:5px solid #8c6229; border-radius:14px; padding:18px 22px; margin-bottom:16px;
+  text-align:center;
+  background:var(--surface); border:1.5px solid var(--border); border-top:5px solid #1d4d3e;
+  border-radius:14px; padding:24px 26px 20px; margin-bottom:16px;
   box-shadow:var(--shadow);
 }
 .kq-hero-kicker {
-  font-size:11px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:#8c6229; margin-bottom:4px;
+  font-size:11.5px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:#8c6229; margin-bottom:6px;
 }
 [data-theme="dark"] .kq-hero-kicker { color:#e2c785; }
 .kq-hero-title {
-  margin:0; font-family:var(--font-display); font-size:1.78em; line-height:1.2; color:var(--text);
+  margin:0 auto; max-width:780px; font-family:var(--font-display); font-size:2.18em; line-height:1.16; color:var(--text);
+}
+@media (max-width:600px) { .kq-hero-title { font-size:1.65em; } }
+.kq-hero-rule {
+  width:72px; height:2px; background:#c5a45c; margin:12px auto 10px; border-radius:999px;
+}
+.kq-hero-prompt {
+  max-width:740px; margin:12px auto 0 !important; text-align:center;
+  border-left:1.5px solid var(--border) !important; border-top:3px solid #7f323e;
 }
 
 .sub-btn.kq-nav-btn {
@@ -704,6 +713,30 @@ body {
   font-family:inherit; font-size:13px; font-weight:800; padding:9px 16px; border-radius:9px; cursor:pointer;
 }
 .kq-debate-cta:hover { background:#2d6152; border-color:#2d6152; }
+
+/* ===== Bottom-of-Notes "Questions This Unit Helps You Answer" Panel ===== */
+.kq-subq-panel {
+  background:var(--surface-2); border:1.5px solid var(--border); border-left:5px solid #1d4d3e;
+  border-radius:12px; padding:18px 20px; margin-top:26px;
+}
+.kq-subq-kicker {
+  font-size:11px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:#1d4d3e; margin-bottom:4px;
+}
+[data-theme="dark"] .kq-subq-kicker { color:#8cd1ba; }
+.kq-subq-title {
+  margin:0 0 4px; font-family:var(--font-display); font-size:1.38em; line-height:1.25; color:var(--text);
+}
+.kq-subq-sub { font-size:.9em; color:var(--text-muted); margin-bottom:12px; }
+.kq-subq-list { display:flex; flex-direction:column; gap:10px; }
+.kq-subq-item {
+  background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px 14px;
+  display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+}
+.kq-subq-main { flex:1; min-width:240px; }
+.kq-subq-top { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px; }
+.kq-subq-q { font-weight:800; font-size:.98em; color:var(--text); line-height:1.35; }
+.kq-subq-guide { font-size:.9em; color:var(--text-muted); line-height:1.5; margin-top:4px; }
+.kq-subq-btn { flex-shrink:0; white-space:nowrap; font-size:12.5px; padding:7px 13px; }
 
 /* ===== Layer 2: Comprehension 3-Rung CIE Skill Badges & Filters ===== */
 .skill-filter-bar {
@@ -782,12 +815,107 @@ body {
 @media (max-width:820px) {
   .dl-cards-grid > .dl-card { flex:1 1 100%; min-width:0; }
 }
+.dl-step-head {
+  display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:10px;
+}
+.dl-step-top { display:flex; align-items:center; flex-wrap:wrap; gap:9px; }
+.dl-step-badge {
+  display:inline-block; background:#1d4d3e; color:#f8f5ec; font-family:'Plus Jakarta Sans', var(--font-family);
+  font-size:11px; font-weight:800; letter-spacing:.07em; padding:3px 9px; border-radius:6px; text-transform:uppercase;
+}
+.prose-card .dl-step-title,
+.dl-step-title {
+  margin:0; font-family:'Plus Jakarta Sans', var(--font-family); font-size:1.18em; font-weight:800;
+  letter-spacing:-.01em; color:var(--text);
+}
+.dl-step-dir { font-size:.9em; color:var(--text-muted); margin-top:4px; line-height:1.45; }
+.dl-step-count {
+  font-size:12px; font-weight:800; color:var(--text); padding:5px 10px; border-radius:999px;
+  background:var(--surface-2); border:1px solid var(--border);
+}
+
+/* ===== Animated Brass Weighing Scale ===== */
+.ws-wrap {
+  background:var(--surface-2); border:1.5px solid var(--border); border-radius:13px; padding:14px 14px 12px;
+}
+.ws-stage {
+  display:grid; grid-template-columns:minmax(180px, 1fr) minmax(240px, 320px) minmax(180px, 1fr);
+  align-items:center; gap:12px;
+}
+@media (max-width:860px) {
+  .ws-stage { grid-template-columns:1fr; gap:10px; }
+  .ws-tray-a, .ws-tray-b { transform:none !important; }
+}
+.ws-svg-col { text-align:center; }
+.ws-svg { width:100%; max-width:320px; height:auto; display:block; margin:0 auto; overflow:visible; }
+.ws-beam, .ws-pan-left, .ws-pan-right {
+  transition:transform 0.65s cubic-bezier(0.34, 1.48, 0.64, 1);
+}
+.ws-status {
+  font-size:11.5px; font-weight:700; color:var(--text-muted); margin-top:4px; line-height:1.35;
+}
+.ws-tray {
+  background:var(--surface); border:1.5px solid var(--border); border-radius:10px; padding:10px 11px;
+  min-height:92px; transition:transform 0.65s cubic-bezier(0.34, 1.48, 0.64, 1);
+}
+.ws-tray-a { border-top:4px solid #1d4d3e; }
+.ws-tray-b { border-top:4px solid #7f323e; }
+.ws-tray-head {
+  display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px;
+  font-size:11.5px; font-weight:800; line-height:1.25;
+}
+.ws-tray-head.side-a { color:#1d4d3e; }
+.ws-tray-head.side-b { color:#7f323e; }
+[data-theme="dark"] .ws-tray-head.side-a { color:#8cd1ba; }
+[data-theme="dark"] .ws-tray-head.side-b { color:#e8a4ae; }
+.ws-tray-cnt {
+  padding:2px 7px; border-radius:999px; font-size:11px; font-weight:800; background:var(--surface-2);
+  border:1px solid var(--border); flex-shrink:0;
+}
+.ws-chips { display:flex; flex-wrap:wrap; gap:5px; }
+.ws-chips-center { justify-content:center; }
+.ws-empty { font-size:11.5px; color:var(--text-muted); font-style:italic; }
+.ws-chip {
+  display:inline-block; font-size:11.5px; font-weight:700; padding:4px 8px; border-radius:6px; line-height:1.25;
+}
+.ws-chip-a { background:rgba(29,77,62,.14); color:#13362b; border:1px solid rgba(29,77,62,.35); }
+.ws-chip-b { background:rgba(127,50,62,.14); color:#5b222b; border:1px solid rgba(127,50,62,.35); }
+.ws-chip-both { background:rgba(90,99,95,.15); color:#353b38; border:1px solid rgba(90,99,95,.36); }
+[data-theme="dark"] .ws-chip-a { background:rgba(140,209,186,.16); color:#d8efe7; border-color:rgba(140,209,186,.35); }
+[data-theme="dark"] .ws-chip-b { background:rgba(232,164,174,.16); color:#f7dce0; border-color:rgba(232,164,174,.35); }
+[data-theme="dark"] .ws-chip-both { background:rgba(190,198,194,.16); color:#e4e7e5; border-color:rgba(190,198,194,.35); }
+
+.ws-base-tray {
+  margin-top:10px; padding:9px 12px; border-radius:10px;
+  background:rgba(90,99,95,.09); border:1px dashed rgba(90,99,95,.42); text-align:center;
+}
+.ws-base-head {
+  display:inline-flex; align-items:center; gap:7px; font-size:11px; font-weight:800;
+  text-transform:uppercase; letter-spacing:.05em; color:#5a635f; margin-bottom:6px;
+}
+[data-theme="dark"] .ws-base-head { color:#b9c2be; }
+.ws-base-cnt {
+  padding:1px 7px; border-radius:999px; background:var(--surface); border:1px solid var(--border);
+}
+
 .dl-card {
   background:var(--surface); border:1.5px solid var(--border); border-radius:11px; padding:13px 14px;
-  display:flex; flex-direction:column; gap:9px;
+  display:flex; flex-direction:column; gap:9px; transition:background .2s ease, border-color .2s ease;
 }
-.dl-card.is-matched { border-color:#2d6152; }
-.dl-card.is-nuance { border-color:#8c6229; }
+.dl-card.assigned-a {
+  background:rgba(29,77,62,.08); border-color:#1d4d3e; border-left:5px solid #1d4d3e;
+}
+.dl-card.assigned-b {
+  background:rgba(127,50,62,.08); border-color:#7f323e; border-left:5px solid #7f323e;
+}
+.dl-card.assigned-both {
+  background:rgba(90,99,95,.10); border-color:#68726d; border-left:5px solid #68726d;
+}
+[data-theme="dark"] .dl-card.assigned-a { background:rgba(45,97,82,.22); border-color:#4b937d; }
+[data-theme="dark"] .dl-card.assigned-b { background:rgba(127,50,62,.24); border-color:#c26a77; }
+[data-theme="dark"] .dl-card.assigned-both { background:rgba(90,99,95,.22); border-color:#939c98; }
+.dl-card.is-matched { box-shadow:0 2px 10px rgba(29,77,62,.08); }
+.dl-card.is-nuance { box-shadow:0 2px 10px rgba(140,98,41,.08); }
 .dl-card-head { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:11.5px; font-weight:800; }
 .dl-card-num { color:var(--text-muted); text-transform:uppercase; letter-spacing:.04em; }
 .dl-card-status.match { color:#2d6152; }
@@ -804,7 +932,7 @@ body {
   font-family:inherit; font-size:11.5px; font-weight:700; padding:7px 6px; border-radius:7px; cursor:pointer; line-height:1.25;
 }
 .dl-sort-btn.selected.side-a { background:#1d4d3e; color:#f8f5ec; border-color:#1d4d3e; }
-.dl-sort-btn.selected.side-both { background:#8c6229; color:#f8f5ec; border-color:#8c6229; }
+.dl-sort-btn.selected.side-both { background:#5a635f; color:#f8f5ec; border-color:#5a635f; }
 .dl-sort-btn.selected.side-b { background:#7f323e; color:#f8f5ec; border-color:#7f323e; }
 
 .dl-feedback {
@@ -877,17 +1005,51 @@ body {
 }
 .sq-4m-score { padding:3px 9px; border-radius:999px; background:var(--surface-2); border:1px solid var(--border); }
 .sq-4m-score.full { background:#1d4d3e; color:#f8f5ec; border-color:#1d4d3e; }
-.sq-4m-list { display:flex; flex-direction:column; gap:6px; margin-bottom:10px; }
-.sq-4m-pt {
-  display:flex; align-items:flex-start; gap:10px; text-align:left; font-family:inherit; font-size:.9em; line-height:1.45;
-  padding:8px 11px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); cursor:pointer;
+.sq-ev-bank {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:10px;
 }
-.sq-4m-pt.checked { border-color:#2d6152; background:rgba(45,97,82,.09); }
-.sq-4m-box {
-  width:18px; height:18px; border-radius:4px; border:1.5px solid var(--border); flex-shrink:0; margin-top:1px;
-  display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:900; background:var(--surface);
+.sq-ev-chip {
+  flex:0 1 calc(50% - 4px); min-width:260px; box-sizing:border-box; text-align:left;
+  display:flex; flex-direction:column; gap:4px; padding:10px 12px; border-radius:9px;
+  border:1.5px solid var(--border); background:var(--surface-2); color:var(--text);
+  font-family:inherit; font-size:.88em; line-height:1.42; cursor:pointer;
 }
-.sq-4m-pt.checked .sq-4m-box { background:#1d4d3e; border-color:#1d4d3e; color:#f8f5ec; }
+@media (max-width:760px) { .sq-ev-chip { flex:1 1 100%; min-width:0; } }
+.sq-ev-chip.selected { border-color:#8c6229; background:rgba(140,98,41,.13); box-shadow:0 0 0 2px rgba(140,98,41,.22); }
+.sq-ev-chip.matched { opacity:.55; cursor:default; border-style:dashed; }
+.sq-ev-tag {
+  font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:#8c6229;
+}
+[data-theme="dark"] .sq-ev-tag { color:#e2c785; }
+.sq-ev-chip.matched .sq-ev-tag { color:#2d6152; }
+
+.sq-match-hint {
+  font-size:.88em; font-weight:700; padding:8px 12px; border-radius:8px; margin:8px 0;
+}
+.sq-match-hint.ok { background:rgba(29,77,62,.12); color:#1d4d3e; border-left:4px solid #1d4d3e; }
+.sq-match-hint.warn { background:rgba(140,98,41,.13); color:#8c6229; border-left:4px solid #8c6229; }
+[data-theme="dark"] .sq-match-hint.ok { color:#8cd1ba; }
+[data-theme="dark"] .sq-match-hint.warn { color:#e2c785; }
+
+.sq-pt-grid {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:10px;
+}
+.sq-pt-card {
+  flex:0 1 calc(33.333% - 7px); min-width:220px; box-sizing:border-box;
+  background:var(--surface-2); border:1.5px solid var(--border); border-radius:10px; padding:11px 12px;
+  cursor:pointer; display:flex; flex-direction:column; gap:6px;
+}
+@media (max-width:860px) { .sq-pt-card { flex:1 1 100%; min-width:0; } }
+.sq-pt-card.awaiting { border-color:#8c6229; border-style:dashed; }
+.sq-pt-card.matched { border-color:#1d4d3e; background:rgba(29,77,62,.09); cursor:default; border-left:4px solid #1d4d3e; }
+.sq-pt-top { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+.sq-pt-title { font-family:'Plus Jakarta Sans', var(--font-family); font-weight:800; font-size:.96em; color:var(--text); }
+.sq-pt-status { font-size:10.5px; font-weight:800; text-transform:uppercase; color:var(--text-muted); white-space:nowrap; }
+.sq-pt-card.matched .sq-pt-status { color:#1d4d3e; }
+.sq-pt-card.awaiting .sq-pt-status { color:#8c6229; }
+[data-theme="dark"] .sq-pt-card.matched .sq-pt-status { color:#8cd1ba; }
+.sq-pt-ev { font-size:.86em; line-height:1.42; color:var(--text); }
+.sq-pt-placeholder { font-size:.83em; font-style:italic; color:var(--text-muted); line-height:1.4; }
 
 .sq-chains-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:12px; }
 .sq-chain-card {
@@ -2513,7 +2675,7 @@ input[type="range"]::-moz-range-thumb {
   </div>
 </div>
 
-<script src="igcse_data.js?v=20261206b"></script>
+<script src="igcse_data.js?v=20261206f"></script>
 <script>
 const APP_DATA = window.APP_DATA;
 
@@ -5638,7 +5800,8 @@ function renderVietnamMap() {
 }
 
 
-/* IGCSE 0977 End-of-Topic Key Questions Pages (10 Topics + 43 Subsidiary 4m/6m/10m Activities) + 3-Rung Comprehension Ladder */
+/* IGCSE 0977 End-of-Topic Key Questions Pages (Prominent Centred Hero, Animated Brass Weighing Scale,
+   Colour-Matched Evidence Cards, Analytical 4m Point-Evidence Matching & 3-Rung Comprehension Ladder) */
 (function () {
   const DL_STORE = 'fac_igcse_debates_v1';
   let dlState = {
@@ -5650,10 +5813,14 @@ function renderVietnamMap() {
     completed: {},
     sqOpen: {},
     sqChecked: {},
+    sqMatches: {},
     sqDrafts: {},
     sqSorted: {},
     sqShowModel: {}
   };
+  let ephemSelectedEv = {}; // { [kqId:sqId]: pairId }
+  let ephemMatchHint = {};  // { [kqId:sqId]: { text, ok } }
+
   try {
     const raw = localStorage.getItem(DL_STORE);
     if (raw) {
@@ -5661,6 +5828,7 @@ function renderVietnamMap() {
       dlState = Object.assign(dlState, parsed || {});
       dlState.sqOpen = dlState.sqOpen || {};
       dlState.sqChecked = dlState.sqChecked || {};
+      dlState.sqMatches = dlState.sqMatches || {};
       dlState.sqDrafts = dlState.sqDrafts || {};
       dlState.sqSorted = dlState.sqSorted || {};
       dlState.sqShowModel = dlState.sqShowModel || {};
@@ -5695,6 +5863,173 @@ function renderVietnamMap() {
     return kq.id + ' · Key Questions';
   }
 
+  function shortCardLabel(card) {
+    if (card && card.shortLabel) return card.shortLabel;
+    const raw = (card && card.fact) || '';
+    const words = raw.split(/\s+/).slice(0, 5).join(' ');
+    return words + (raw.split(/\s+/).length > 5 ? '…' : '');
+  }
+
+  /* Deterministic non-sequential order for 4m evidence bank */
+  function shuffledPairs(pairs, seedStr) {
+    const arr = (pairs || []).slice();
+    let h = 0;
+    for (let i = 0; i < seedStr.length; i++) h = ((h * 31) + seedStr.charCodeAt(i)) >>> 0;
+    for (let i = arr.length - 1; i > 0; i--) {
+      h = (h * 1664525 + 1013904223) >>> 0;
+      const j = h % (i + 1);
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    if (arr.length > 1 && arr.every((x, idx) => x.id === pairs[idx].id)) {
+      arr.push(arr.shift());
+    }
+    return arr;
+  }
+
+  /* Animated Brass Weighing Scale Builder & In-Place Updater */
+  function computeScaleStats(cards, sortedMap) {
+    const aItems = [], bItems = [], bothItems = [];
+    (cards || []).forEach(c => {
+      const pick = (sortedMap || {})[c.id];
+      const lbl = shortCardLabel(c);
+      if (pick === 'A') aItems.push(lbl);
+      else if (pick === 'B') bItems.push(lbl);
+      else if (pick === 'both') bothItems.push(lbl);
+    });
+    const diff = aItems.length - bItems.length; // positive -> A heavier (left drops -> negative SVG rotate around centre)
+    const angle = Math.max(-15, Math.min(15, -diff * 3.8));
+    const shiftA = Math.max(-14, Math.min(14, diff * 4.5));
+    const shiftB = -shiftA;
+    let status = 'Scale balanced — place evidence cards below to weigh both sides.';
+    if (aItems.length > bItems.length) {
+      status = 'Tipping left (' + aItems.length + ' vs ' + bItems.length + ') — Side A currently carries more weight.';
+    } else if (bItems.length > aItems.length) {
+      status = 'Tipping right (' + aItems.length + ' vs ' + bItems.length + ') — Side B currently carries more weight.';
+    } else if (aItems.length > 0 && aItems.length === bItems.length) {
+      status = 'Evenly balanced (' + aItems.length + ' vs ' + bItems.length + ') — look closely at which side has stronger weight.';
+    }
+    return { aItems, bItems, bothItems, angle, shiftA, shiftB, status };
+  }
+
+  function renderChipsHtml(items, cls, emptyMsg) {
+    if (!items.length) return `<span class="ws-empty">${escDl(emptyMsg)}</span>`;
+    return items.map(txt => `<span class="ws-chip ${cls}">${escDl(txt)}</span>`).join('');
+  }
+
+  function renderWeighingScaleHtml(scaleId, sideALabel, sideBLabel, bothLabel, hasBoth, cards, sortedMap) {
+    const st = computeScaleStats(cards, sortedMap);
+    return `
+      <div class="ws-wrap" id="${escDl(scaleId)}">
+        <div class="ws-stage">
+          <div class="ws-tray ws-tray-a" style="transform:translateY(${st.shiftA}px);">
+            <div class="ws-tray-head side-a">
+              <span class="ws-tray-title">${escDl(sideALabel || 'Side A')}</span>
+              <span class="ws-tray-cnt">${st.aItems.length}</span>
+            </div>
+            <div class="ws-chips">${renderChipsHtml(st.aItems, 'ws-chip-a', 'No cards placed')}</div>
+          </div>
+
+          <div class="ws-svg-col">
+            <svg class="ws-svg" viewBox="0 0 360 154" aria-hidden="true">
+              <!-- Pedestal & Base -->
+              <path d="M124 142 L236 142 L224 130 L136 130 Z" fill="#8c6229" />
+              <rect x="108" y="142" width="144" height="8" rx="3" fill="#6e4b1c" />
+              <rect x="174" y="36" width="12" height="95" rx="3" fill="#9c7232" />
+              <circle cx="180" cy="34" r="9" fill="#c5a45c" stroke="#6e4b1c" stroke-width="2.5" />
+
+              <!-- Tilting Beam + Level-Hanging Pans -->
+              <g class="ws-beam" style="transform:rotate(${st.angle}deg);transform-origin:180px 34px;">
+                <rect x="50" y="30" width="260" height="8" rx="4" fill="#c5a45c" stroke="#6e4b1c" stroke-width="1.5" />
+                <circle cx="58" cy="34" r="5" fill="#6e4b1c" />
+                <circle cx="302" cy="34" r="5" fill="#6e4b1c" />
+
+                <!-- Left Pan (Side A: Heritage Forest Green) -->
+                <g class="ws-pan-left" style="transform:rotate(${-st.angle}deg);transform-origin:58px 34px;">
+                  <line x1="58" y1="34" x2="26" y2="90" stroke="#8c6229" stroke-width="2" />
+                  <line x1="58" y1="34" x2="90" y2="90" stroke="#8c6229" stroke-width="2" />
+                  <path d="M18 90 Q58 106 98 90 Z" fill="#1d4d3e" stroke="#13362b" stroke-width="1.5" />
+                  <text class="ws-pan-num-a" x="58" y="84" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" fill="#1d4d3e">${st.aItems.length}</text>
+                </g>
+
+                <!-- Right Pan (Side B: Archival Burgundy) -->
+                <g class="ws-pan-right" style="transform:rotate(${-st.angle}deg);transform-origin:302px 34px;">
+                  <line x1="302" y1="34" x2="270" y2="90" stroke="#8c6229" stroke-width="2" />
+                  <line x1="302" y1="34" x2="334" y2="90" stroke="#8c6229" stroke-width="2" />
+                  <path d="M262 90 Q302 106 342 90 Z" fill="#7f323e" stroke="#5b222b" stroke-width="1.5" />
+                  <text class="ws-pan-num-b" x="302" y="84" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" fill="#7f323e">${st.bItems.length}</text>
+                </g>
+              </g>
+            </svg>
+            <div class="ws-status">${escDl(st.status)}</div>
+          </div>
+
+          <div class="ws-tray ws-tray-b" style="transform:translateY(${st.shiftB}px);">
+            <div class="ws-tray-head side-b">
+              <span class="ws-tray-title">${escDl(sideBLabel || 'Side B')}</span>
+              <span class="ws-tray-cnt">${st.bItems.length}</span>
+            </div>
+            <div class="ws-chips">${renderChipsHtml(st.bItems, 'ws-chip-b', 'No cards placed')}</div>
+          </div>
+        </div>
+
+        ${hasBoth ? `
+          <div class="ws-base-tray">
+            <div class="ws-base-head">
+              <span class="ws-base-title">${escDl(bothLabel || 'Cuts Both Ways / Fulcrum Base')}</span>
+              <span class="ws-base-cnt">${st.bothItems.length}</span>
+            </div>
+            <div class="ws-chips ws-chips-center">${renderChipsHtml(st.bothItems, 'ws-chip-both', 'Nuanced evidence supporting both sides settles beneath the fulcrum')}</div>
+          </div>` : ''}
+      </div>`;
+  }
+
+  function updateWeighingScaleDom(scaleId, cards, sortedMap) {
+    const root = document.getElementById(scaleId);
+    if (!root) return false;
+    const st = computeScaleStats(cards, sortedMap);
+
+    const beam = root.querySelector('.ws-beam');
+    const panL = root.querySelector('.ws-pan-left');
+    const panR = root.querySelector('.ws-pan-right');
+    if (beam) beam.style.transform = `rotate(${st.angle}deg)`;
+    if (panL) panL.style.transform = `rotate(${-st.angle}deg)`;
+    if (panR) panR.style.transform = `rotate(${-st.angle}deg)`;
+
+    const numA = root.querySelector('.ws-pan-num-a');
+    const numB = root.querySelector('.ws-pan-num-b');
+    if (numA) numA.textContent = String(st.aItems.length);
+    if (numB) numB.textContent = String(st.bItems.length);
+
+    const trayA = root.querySelector('.ws-tray-a');
+    const trayB = root.querySelector('.ws-tray-b');
+    if (trayA) {
+      trayA.style.transform = `translateY(${st.shiftA}px)`;
+      const cntA = trayA.querySelector('.ws-tray-cnt');
+      const chipsA = trayA.querySelector('.ws-chips');
+      if (cntA) cntA.textContent = String(st.aItems.length);
+      if (chipsA) chipsA.innerHTML = renderChipsHtml(st.aItems, 'ws-chip-a', 'No cards placed');
+    }
+    if (trayB) {
+      trayB.style.transform = `translateY(${st.shiftB}px)`;
+      const cntB = trayB.querySelector('.ws-tray-cnt');
+      const chipsB = trayB.querySelector('.ws-chips');
+      if (cntB) cntB.textContent = String(st.bItems.length);
+      if (chipsB) chipsB.innerHTML = renderChipsHtml(st.bItems, 'ws-chip-b', 'No cards placed');
+    }
+
+    const baseTray = root.querySelector('.ws-base-tray');
+    if (baseTray) {
+      const cntBoth = baseTray.querySelector('.ws-base-cnt');
+      const chipsBoth = baseTray.querySelector('.ws-chips');
+      if (cntBoth) cntBoth.textContent = String(st.bothItems.length);
+      if (chipsBoth) chipsBoth.innerHTML = renderChipsHtml(st.bothItems, 'ws-chip-both', 'Nuanced evidence supporting both sides settles beneath the fulcrum');
+    }
+
+    const statusEl = root.querySelector('.ws-status');
+    if (statusEl) statusEl.textContent = st.status;
+    return true;
+  }
+
   window.openKeyQuestions = function (kqId) {
     const kq = findKq(kqId);
     if (!kq) return;
@@ -5711,6 +6046,27 @@ function renderVietnamMap() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  window.openKeyQuestionFocus = function (kqId, sqId) {
+    const kq = findKq(kqId);
+    if (!kq) return;
+    dlState.activeKq = kq.id;
+    if (sqId) dlState.sqOpen[kq.id + ':' + sqId] = true;
+    saveDl();
+    if (typeof stopTTS === 'function') stopTTS();
+    const appEl = document.getElementById('app');
+    if (appEl) appEl.classList.remove('wide-view');
+    if (typeof currentView !== 'undefined') currentView = { type: 'kq', id: kq.id };
+    const sb = document.getElementById('sidebar');
+    if (sb) sb.classList.remove('open');
+    if (typeof renderNav === 'function') renderNav();
+    window.renderKeyQuestionsPage(kq.id);
+    setTimeout(function () {
+      const target = sqId ? document.getElementById('sqCard_' + kq.id + '_' + sqId) : null;
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 60);
+  };
+
   window.openDebateLab = function (kqId) {
     window.openKeyQuestions(kqId);
   };
@@ -5720,15 +6076,56 @@ function renderVietnamMap() {
     if (typeof renderNav === 'function') renderNav();
   }
 
+  /* In-place card update so the weighing scale SVG animates smoothly */
   window.sortDebateCard = function (kqId, cardId, choice) {
     if (!dlState.sorted[kqId]) dlState.sorted[kqId] = {};
     dlState.sorted[kqId][cardId] = choice;
     const kq = findKq(kqId);
-    if (kq && kq.debateLab && Array.isArray(kq.debateLab.cards)) {
-      const allSorted = kq.debateLab.cards.every(c => dlState.sorted[kqId][c.id]);
-      if (allSorted) dlState.completed[kqId] = true;
-    }
+    const lab = kq && kq.debateLab;
+    const cards = (lab && lab.cards) || [];
+    const wasDone = !!dlState.completed[kqId];
+    const nowDone = cards.length > 0 && cards.every(c => dlState.sorted[kqId][c.id]);
+    if (nowDone) dlState.completed[kqId] = true;
     saveDl();
+
+    const cardEl = document.getElementById('dlCard_main_' + cardId);
+    const card = cards.find(c => c.id === cardId);
+    if (cardEl && card && updateWeighingScaleDom('ws_main_' + kqId, cards, dlState.sorted[kqId])) {
+      const isMatch = choice === card.best;
+      const sideText = card.best === 'A' ? lab.sideALabel : (card.best === 'B' ? lab.sideBLabel : (lab.bothLabel || 'Cuts Both Ways'));
+      cardEl.className = 'dl-card assigned-' + choice + (isMatch ? ' is-matched' : ' is-nuance');
+      const statusEl = cardEl.querySelector('.dl-card-status');
+      if (statusEl) {
+        statusEl.className = 'dl-card-status ' + (isMatch ? 'match' : 'alt');
+        statusEl.textContent = isMatch ? '✓ Examiner Match' : '◆ Alternative Angle';
+      }
+      cardEl.querySelectorAll('.dl-sort-btn').forEach(btn => {
+        const bChoice = btn.dataset.choice;
+        btn.classList.remove('selected', 'side-a', 'side-b', 'side-both');
+        if (bChoice === choice) {
+          btn.classList.add('selected', choice === 'A' ? 'side-a' : (choice === 'B' ? 'side-b' : 'side-both'));
+        }
+      });
+      let fb = cardEl.querySelector('.dl-feedback');
+      if (!fb) {
+        fb = document.createElement('div');
+        cardEl.appendChild(fb);
+      }
+      fb.className = 'dl-feedback ' + (isMatch ? 'match' : 'alt');
+      fb.innerHTML = `<div><strong>Best Fit:</strong> ${escDl(sideText)}</div><div style="margin-top:3px;">${escDl(card.explain)}</div>`;
+
+      const sortedMap = dlState.sorted[kqId];
+      const sortedCount = cards.filter(c => sortedMap[c.id]).length;
+      const matchedCount = cards.filter(c => sortedMap[c.id] === c.best).length;
+      const titleEl = document.getElementById('dlMainStep1Count');
+      if (titleEl) {
+        titleEl.textContent = `${sortedCount}/${cards.length} weighed` + (sortedCount ? ` · ${matchedCount} exact ${matchedCount === 1 ? 'match' : 'matches'}` : '');
+      }
+      const barEl = document.getElementById('dlMainBarFill');
+      if (barEl && cards.length) barEl.style.width = Math.round((sortedCount / cards.length) * 100) + '%';
+      if (wasDone !== nowDone && typeof renderNav === 'function') renderNav();
+      return;
+    }
     rerenderActiveKq(kqId);
   };
 
@@ -5782,10 +6179,43 @@ function renderVietnamMap() {
     rerenderActiveKq(kqId);
   };
 
-  window.toggleSqPoint = function (kqId, sqId, ptIdx) {
+  /* 4m Analytical Point <-> Supporting Evidence Matching handlers */
+  window.selectSqEvidence = function (kqId, sqId, pairId) {
     const key = kqId + ':' + sqId;
-    if (!dlState.sqChecked[key]) dlState.sqChecked[key] = {};
-    dlState.sqChecked[key][ptIdx] = !dlState.sqChecked[key][ptIdx];
+    const matches = dlState.sqMatches[key] || {};
+    const alreadyMatched = Object.values(matches).includes(pairId);
+    if (alreadyMatched) return;
+    ephemSelectedEv[key] = (ephemSelectedEv[key] === pairId) ? null : pairId;
+    delete ephemMatchHint[key];
+    rerenderActiveKq(kqId);
+  };
+
+  window.matchSqPoint = function (kqId, sqId, targetPairId) {
+    const key = kqId + ':' + sqId;
+    if (!dlState.sqMatches[key]) dlState.sqMatches[key] = {};
+    if (dlState.sqMatches[key][targetPairId]) return;
+    const selEvId = ephemSelectedEv[key];
+    if (!selEvId) {
+      ephemMatchHint[key] = { ok: false, text: 'First pick a piece of historical evidence above, then click the analytical point it supports.' };
+      rerenderActiveKq(kqId);
+      return;
+    }
+    if (selEvId === targetPairId) {
+      dlState.sqMatches[key][targetPairId] = selEvId;
+      ephemSelectedEv[key] = null;
+      ephemMatchHint[key] = { ok: true, text: '✓ Exact match — you linked the analytical point to its supporting historical evidence.' };
+      saveDl();
+    } else {
+      ephemMatchHint[key] = { ok: false, text: 'Not quite — check which historical problem or policy that piece of evidence directly proves.' };
+    }
+    rerenderActiveKq(kqId);
+  };
+
+  window.resetSqMatches = function (kqId, sqId) {
+    const key = kqId + ':' + sqId;
+    delete dlState.sqMatches[key];
+    delete ephemSelectedEv[key];
+    delete ephemMatchHint[key];
     saveDl();
     rerenderActiveKq(kqId);
   };
@@ -5795,6 +6225,42 @@ function renderVietnamMap() {
     if (!dlState.sqSorted[key]) dlState.sqSorted[key] = {};
     dlState.sqSorted[key][cardId] = choice;
     saveDl();
+
+    const kq = findKq(kqId);
+    const sq = (kq && kq.subsidiaryQuestions || []).find(x => x.id === sqId);
+    const cards = (sq && sq.cards) || [];
+    const scaleId = 'ws_sub_' + kqId + '_' + sqId;
+    const cardEl = document.getElementById('dlCard_sub_' + sqId + '_' + cardId);
+    const card = cards.find(c => c.id === cardId);
+
+    if (cardEl && card && updateWeighingScaleDom(scaleId, cards, dlState.sqSorted[key])) {
+      const match = choice === card.best;
+      const bestText = choice === 'A' ? sq.sideALabel : sq.sideBLabel;
+      const actualText = card.best === 'A' ? sq.sideALabel : sq.sideBLabel;
+      cardEl.className = 'dl-card assigned-' + choice + (match ? ' is-matched' : ' is-nuance');
+      const statusEl = cardEl.querySelector('.dl-card-status');
+      if (statusEl) {
+        statusEl.className = 'dl-card-status ' + (match ? 'match' : 'alt');
+        statusEl.textContent = match ? '✓ Best Fit' : '◆ Alternative';
+      }
+      cardEl.querySelectorAll('.dl-sort-btn').forEach(btn => {
+        const bChoice = btn.dataset.choice;
+        btn.classList.remove('selected', 'side-a', 'side-b');
+        if (bChoice === choice) btn.classList.add('selected', choice === 'A' ? 'side-a' : 'side-b');
+      });
+      let fb = cardEl.querySelector('.dl-feedback');
+      if (!fb) {
+        fb = document.createElement('div');
+        cardEl.appendChild(fb);
+      }
+      fb.className = 'dl-feedback ' + (match ? 'match' : 'alt');
+      fb.innerHTML = `<div><strong>Best Fit:</strong> ${escDl(actualText)}</div><div style="margin-top:3px;">${escDl(card.explain)}</div>`;
+
+      const sDone = cards.filter(c => dlState.sqSorted[key][c.id]).length;
+      const cntEl = document.getElementById('sqSortCnt_' + sqId);
+      if (cntEl) cntEl.textContent = `Weigh the Evidence (${sDone}/${cards.length} placed)`;
+      return;
+    }
     rerenderActiveKq(kqId);
   };
 
@@ -5836,29 +6302,68 @@ function renderVietnamMap() {
     const modelOpen = !!dlState.sqShowModel[key];
 
     if (sq.marks === '4m') {
-      const pts = Array.isArray(sq.points) ? sq.points : [];
-      const chk = dlState.sqChecked[key] || {};
-      const tickedCnt = pts.filter((_, i) => chk[i]).length;
+      const pairs = Array.isArray(sq.pairs) ? sq.pairs : [];
+      const matches = dlState.sqMatches[key] || {};
+      const matchedCount = pairs.filter(p => matches[p.id]).length;
+      const selEv = ephemSelectedEv[key] || null;
+      const hint = ephemMatchHint[key] || null;
+      const evDeck = shuffledPairs(pairs, kq.id + '_' + sq.id);
+      const matchedEvIds = new Set(Object.values(matches));
+
       return `
         <div class="sq-body">
-          <p class="sq-tip"><strong>4-Mark Strategy:</strong> ${escDl(sq.examTip || 'Recall 4 crisp, specific facts cleanly. Tick off the mark-scheme points you covered below.')}</p>
-          <textarea id="sqTa_${escDl(sq.id)}" class="dl-textarea" rows="3" placeholder="Jot 4 crisp factual points here before checking the bank..." oninput="saveSqDraft('${escDl(kq.id)}','${escDl(sq.id)}', this.value)">${escDl(draftVal)}</textarea>
+          <p class="sq-tip"><strong>4-Mark Analytical Method:</strong> ${escDl(sq.examTip || 'Pair each sharp analytical point with one concrete piece of supporting evidence (4 matched pairs = 4/4).')}</p>
+
           <div class="sq-subhead">
-            <span>Verified Mark-Scheme Bank (${pts.length} valid points exist)</span>
-            <span class="sq-4m-score ${tickedCnt >= 4 ? 'full' : ''}">${Math.min(4, tickedCnt)} / 4 marks ticked${tickedCnt >= 4 ? ' ✓' : ''}</span>
+            <span>Step 1 · Select Supporting Evidence (${matchedCount}/${pairs.length} matched)</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="sq-4m-score ${matchedCount >= 4 ? 'full' : ''}">${Math.min(4, matchedCount)} / 4 marks ready${matchedCount >= 4 ? ' ✓' : ''}</span>
+              <button type="button" class="pill-btn" style="font-size:11.5px;padding:3px 9px;" onclick="resetSqMatches('${escDl(kq.id)}','${escDl(sq.id)}')">Reset</button>
+            </div>
           </div>
-          <div class="sq-4m-list">
-            ${pts.map((pt, i) => `
-              <button type="button" class="sq-4m-pt ${chk[i] ? 'checked' : ''}" onclick="toggleSqPoint('${escDl(kq.id)}','${escDl(sq.id)}',${i})">
-                <span class="sq-4m-box">${chk[i] ? '✓' : ''}</span>
-                <span>${escDl(pt)}</span>
-              </button>`).join('')}
+
+          <div class="sq-ev-bank">
+            ${evDeck.map(ev => {
+              const isMatched = matchedEvIds.has(ev.id);
+              const isSel = selEv === ev.id;
+              return `<button type="button" class="sq-ev-chip ${isSel ? 'selected' : ''} ${isMatched ? 'matched' : ''}" onclick="selectSqEvidence('${escDl(kq.id)}','${escDl(sq.id)}','${escDl(ev.id)}')" ${isMatched ? 'disabled' : ''}>
+                <span class="sq-ev-tag">${isMatched ? '✓ Matched' : (isSel ? 'Selected — Now Click a Point Below' : 'Evidence')}</span>
+                <span>${escDl(ev.evidence)}</span>
+              </button>`;
+            }).join('')}
           </div>
+
+          ${hint ? `<div class="sq-match-hint ${hint.ok ? 'ok' : 'warn'}">${escDl(hint.text)}</div>` : ''}
+
+          <div class="sq-subhead" style="margin-top:14px;">
+            <span>Step 2 · Click the Analytical Point Each Evidence Proves</span>
+          </div>
+
+          <div class="sq-pt-grid">
+            ${pairs.map(p => {
+              const matchedId = matches[p.id];
+              const matchedObj = matchedId ? pairs.find(x => x.id === matchedId) : null;
+              return `<div class="sq-pt-card ${matchedObj ? 'matched' : (selEv ? 'awaiting' : '')}" onclick="matchSqPoint('${escDl(kq.id)}','${escDl(sq.id)}','${escDl(p.id)}')">
+                <div class="sq-pt-top">
+                  <span class="sq-pt-title">${escDl(p.point)}</span>
+                  <span class="sq-pt-status">${matchedObj ? '✓ Verified Pair' : (selEv ? 'Match Here →' : 'Needs Evidence')}</span>
+                </div>
+                ${matchedObj
+                  ? `<div class="sq-pt-ev">${escDl(matchedObj.evidence)}</div>`
+                  : `<div class="sq-pt-placeholder">Select an evidence card above and click here to prove this point.</div>`}
+              </div>`;
+            }).join('')}
+          </div>
+
+          <div class="sq-subhead" style="margin-top:14px;">
+            <span>Step 3 · Write Your Own 4-Mark Paragraph (4 Points + 4 Evidence)</span>
+          </div>
+          <textarea id="sqTa_${escDl(sq.id)}" class="dl-textarea" rows="3" placeholder="Combine 4 matched Point + Evidence pairs into a crisp 4-mark answer..." oninput="saveSqDraft('${escDl(kq.id)}','${escDl(sq.id)}', this.value)">${escDl(draftVal)}</textarea>
           <div class="dl-draft-foot">
             <span id="sqWc_${escDl(sq.id)}" style="font-size:12px;color:var(--text-muted);">${draftWords} words · Saved automatically</span>
-            <button type="button" class="pill-btn primary" onclick="toggleSqModel('${escDl(kq.id)}','${escDl(sq.id)}')">${modelOpen ? 'Hide' : 'Show'} 4/4 Model Answer</button>
+            <button type="button" class="pill-btn primary" onclick="toggleSqModel('${escDl(kq.id)}','${escDl(sq.id)}')">${modelOpen ? 'Hide' : 'Show'} 4/4 Analytical Model</button>
           </div>
-          ${modelOpen ? `<div class="dl-model-box"><div class="dl-model-tag">Level 4/4 Model Answer</div><p style="margin:6px 0 0;line-height:1.6;">${escDl(sq.modelAnswer || '')}</p></div>` : ''}
+          ${modelOpen ? `<div class="dl-model-box"><div class="dl-model-tag">4/4 Analytical Model Answer (Point + Evidence)</div><p style="margin:6px 0 0;line-height:1.6;">${escDl(sq.modelAnswer || '')}</p></div>` : ''}
         </div>`;
     }
 
@@ -5884,38 +6389,41 @@ function renderVietnamMap() {
         </div>`;
     }
 
-    /* 10m subsidiary question */
+    /* 10m subsidiary question with live animated weighing scale */
     const cards = Array.isArray(sq.cards) ? sq.cards : [];
     const sMap = dlState.sqSorted[key] || {};
     const sDone = cards.filter(c => sMap[c.id]).length;
     const stemsHtml = (sq.stems || []).map((st, idx) =>
       `<button type="button" class="dl-stem-chip" onclick="appendSqStem('${escDl(kq.id)}','${escDl(sq.id)}',${idx})">+ ${escDl(st)}</button>`
     ).join('');
+    const scaleId = 'ws_sub_' + kq.id + '_' + sq.id;
 
     return `
       <div class="sq-body">
-        ${sq.examPrompt ? `<div class="dl-prompt-box" style="margin:0 0 12px;"><div class="dl-prompt-label">10-Mark Exam Framing</div><div class="dl-prompt-text">${escDl(sq.examPrompt)}</div></div>` : ''}
-        <div class="sq-subhead">
-          <span>Sort Evidence (${sDone}/${cards.length} sorted)</span>
-          <span>${escDl(sq.sideALabel)} vs. ${escDl(sq.sideBLabel)}</span>
+        ${sq.examPrompt ? `<div class="dl-prompt-box" style="margin:0 0 14px;"><div class="dl-prompt-label">10-Mark Exam Framing</div><div class="dl-prompt-text">${escDl(sq.examPrompt)}</div></div>` : ''}
+        ${renderWeighingScaleHtml(scaleId, sq.sideALabel, sq.sideBLabel, '', false, cards, sMap)}
+        <div class="sq-subhead" style="margin-top:14px;">
+          <span id="sqSortCnt_${escDl(sq.id)}">Weigh the Evidence (${sDone}/${cards.length} placed)</span>
+          <span>Place each card on one side of the scale</span>
         </div>
         <div class="dl-cards-grid sq-cards-grid">
           ${cards.map((card, i) => {
             const picked = sMap[card.id] || '';
             const match = picked && picked === card.best;
-            const bestText = card.best === 'A' ? sq.sideALabel : sq.sideBLabel;
+            const actualText = card.best === 'A' ? sq.sideALabel : sq.sideBLabel;
+            const assignedCls = picked ? ('assigned-' + picked + (match ? ' is-matched' : ' is-nuance')) : '';
             return `
-              <div class="dl-card ${picked ? (match ? 'is-matched' : 'is-nuance') : ''}">
+              <div id="dlCard_sub_${escDl(sq.id)}_${escDl(card.id)}" class="dl-card ${assignedCls}">
                 <div class="dl-card-head">
                   <span class="dl-card-num">Evidence ${i + 1} of ${cards.length}</span>
-                  ${picked ? `<span class="dl-card-status ${match ? 'match' : 'alt'}">${match ? '✓ Best Fit' : '◆ Alternative'}</span>` : '<span class="dl-card-status idle">Sort card</span>'}
+                  ${picked ? `<span class="dl-card-status ${match ? 'match' : 'alt'}">${match ? '✓ Best Fit' : '◆ Alternative'}</span>` : '<span class="dl-card-status idle">Place on scale</span>'}
                 </div>
                 <div class="dl-card-fact">${escDl(card.fact)}</div>
                 <div class="dl-sort-btns cols-2">
-                  <button type="button" class="dl-sort-btn ${picked === 'A' ? 'selected side-a' : ''}" onclick="sortSqCard('${escDl(kq.id)}','${escDl(sq.id)}','${escDl(card.id)}','A')">${escDl(sq.sideALabel)}</button>
-                  <button type="button" class="dl-sort-btn ${picked === 'B' ? 'selected side-b' : ''}" onclick="sortSqCard('${escDl(kq.id)}','${escDl(sq.id)}','${escDl(card.id)}','B')">${escDl(sq.sideBLabel)}</button>
+                  <button type="button" data-choice="A" class="dl-sort-btn ${picked === 'A' ? 'selected side-a' : ''}" onclick="sortSqCard('${escDl(kq.id)}','${escDl(sq.id)}','${escDl(card.id)}','A')">${escDl(sq.sideALabel)}</button>
+                  <button type="button" data-choice="B" class="dl-sort-btn ${picked === 'B' ? 'selected side-b' : ''}" onclick="sortSqCard('${escDl(kq.id)}','${escDl(sq.id)}','${escDl(card.id)}','B')">${escDl(sq.sideBLabel)}</button>
                 </div>
-                ${picked ? `<div class="dl-feedback ${match ? 'match' : 'alt'}"><div><strong>Best Fit:</strong> ${escDl(bestText)}</div><div style="margin-top:3px;">${escDl(card.explain)}</div></div>` : ''}
+                ${picked ? `<div class="dl-feedback ${match ? 'match' : 'alt'}"><div><strong>Best Fit:</strong> ${escDl(actualText)}</div><div style="margin-top:3px;">${escDl(card.explain)}</div></div>` : ''}
               </div>`;
           }).join('')}
         </div>
@@ -5947,18 +6455,19 @@ function renderVietnamMap() {
     const cardsHtml = cards.map((card, idx) => {
       const picked = sortedMap[card.id] || '';
       const isMatch = picked && picked === card.best;
-      const sideText = card.best === 'A' ? lab.sideALabel : (card.best === 'B' ? lab.sideBLabel : (lab.bothLabel || 'Nuance / Both Sides'));
+      const sideText = card.best === 'A' ? lab.sideALabel : (card.best === 'B' ? lab.sideBLabel : (lab.bothLabel || 'Cuts Both Ways'));
+      const assignedCls = picked ? ('assigned-' + picked + (isMatch ? ' is-matched' : ' is-nuance')) : '';
       return `
-        <div class="dl-card ${picked ? (isMatch ? 'is-matched' : 'is-nuance') : ''}">
+        <div id="dlCard_main_${escDl(card.id)}" class="dl-card ${assignedCls}">
           <div class="dl-card-head">
             <span class="dl-card-num">Evidence ${idx + 1} of ${cards.length}</span>
-            ${picked ? `<span class="dl-card-status ${isMatch ? 'match' : 'alt'}">${isMatch ? '✓ Examiner Match' : '◆ Alternative Angle'}</span>` : '<span class="dl-card-status idle">Sort into argument</span>'}
+            ${picked ? `<span class="dl-card-status ${isMatch ? 'match' : 'alt'}">${isMatch ? '✓ Examiner Match' : '◆ Alternative Angle'}</span>` : '<span class="dl-card-status idle">Place on scale</span>'}
           </div>
           <div class="dl-card-fact">${escDl(card.fact)}</div>
           <div class="dl-sort-btns">
-            <button type="button" class="dl-sort-btn ${picked === 'A' ? 'selected side-a' : ''}" onclick="sortDebateCard('${escDl(kq.id)}','${escDl(card.id)}','A')">${escDl(lab.sideALabel || 'Side A')}</button>
-            <button type="button" class="dl-sort-btn ${picked === 'both' ? 'selected side-both' : ''}" onclick="sortDebateCard('${escDl(kq.id)}','${escDl(card.id)}','both')">${escDl(lab.bothLabel || 'Cuts Both Ways')}</button>
-            <button type="button" class="dl-sort-btn ${picked === 'B' ? 'selected side-b' : ''}" onclick="sortDebateCard('${escDl(kq.id)}','${escDl(card.id)}','B')">${escDl(lab.sideBLabel || 'Side B')}</button>
+            <button type="button" data-choice="A" class="dl-sort-btn ${picked === 'A' ? 'selected side-a' : ''}" onclick="sortDebateCard('${escDl(kq.id)}','${escDl(card.id)}','A')">${escDl(lab.sideALabel || 'Side A')}</button>
+            <button type="button" data-choice="both" class="dl-sort-btn ${picked === 'both' ? 'selected side-both' : ''}" onclick="sortDebateCard('${escDl(kq.id)}','${escDl(card.id)}','both')">${escDl(lab.bothLabel || 'Cuts Both Ways')}</button>
+            <button type="button" data-choice="B" class="dl-sort-btn ${picked === 'B' ? 'selected side-b' : ''}" onclick="sortDebateCard('${escDl(kq.id)}','${escDl(card.id)}','B')">${escDl(lab.sideBLabel || 'Side B')}</button>
           </div>
           ${picked ? `
             <div class="dl-feedback ${isMatch ? 'match' : 'alt'}">
@@ -5996,7 +6505,7 @@ function renderVietnamMap() {
       const badgeCls = sq.marks === '10m' ? 'skill-10m' : (sq.marks === '6m' ? 'skill-6m' : 'skill-4m');
       const badgeLbl = sq.marks === '10m' ? '10m · Evaluate' : (sq.marks === '6m' ? '6m · Explain' : '4m · Describe');
       return `
-        <div class="sq-card ${isOpen ? 'open' : ''}">
+        <div id="sqCard_${escDl(kq.id)}_${escDl(sq.id)}" class="sq-card ${isOpen ? 'open' : ''}">
           <div class="sq-card-head">
             <div class="sq-card-meta">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
@@ -6012,7 +6521,6 @@ function renderVietnamMap() {
         </div>`;
     }).join('');
 
-    /* Bottom navigation flow: Back to capstone unit -> Next topic unit */
     const subs = (window.APP_DATA && window.APP_DATA.subtopics) || [];
     const capSub = subs.find(s => s.id === kq.capstoneSubtopic);
     const capIdx = capSub ? subs.indexOf(capSub) : -1;
@@ -6022,36 +6530,58 @@ function renderVietnamMap() {
       <div class="kq-hero-head">
         <div class="kq-hero-kicker">${escDl(kq.codeLabel)} · 10-MARK OVERVIEW &amp; FOCUS POINTS</div>
         <h1 class="kq-hero-title">${escDl(kq.question)}</h1>
-        ${kq.altWording ? `<div class="kq-alt" style="margin-top:4px;">${escDl(kq.altWording)}</div>` : ''}
-      </div>
-
-      <div class="prose-card dl-shell" id="ttsTarget">
-        <div class="dl-prompt-box" style="margin-top:0;">
+        <div class="kq-hero-rule"></div>
+        ${kq.altWording ? `<div class="kq-alt" style="margin-top:6px;">${escDl(kq.altWording)}</div>` : ''}
+        <div class="dl-prompt-box kq-hero-prompt">
           <div class="dl-prompt-label">Main Key Question (10-Mark Exam Framing)</div>
           <div class="dl-prompt-text">${escDl(lab.examPrompt || kq.question)}</div>
         </div>
+      </div>
 
-        <div class="dl-stage" style="border-top:none;padding-top:6px;margin-top:12px;">
-          <div class="dl-stage-head">
+      <div class="prose-card dl-shell" id="ttsTarget">
+        <div class="dl-stage" style="border-top:none;padding-top:0;margin-top:0;">
+          <div class="dl-step-head">
             <div>
-              <h3 style="margin:0;">Step 1 · Sort the Evidence (${sortedCount}/${cards.length} sorted${sortedCount ? ` · ${matchedCount} exact ${matchedCount === 1 ? 'match' : 'matches'}` : ''})</h3>
-              <div style="font-size:.86em;color:var(--text-muted);margin-top:2px;">Assign each historical fact to the side it supports — or flag facts that cut both ways.</div>
+              <div class="dl-step-top">
+                <span class="dl-step-badge">STEP 1</span>
+                <h2 class="dl-step-title">Weigh the Evidence — Place Each Card on the Scale</h2>
+              </div>
+              <div class="dl-step-dir">Decide which argument each fact supports. Facts that cut both ways settle beneath the scale base.</div>
             </div>
-            <button type="button" class="pill-btn" style="font-size:12px;padding:5px 11px;" onclick="resetDebateSort('${escDl(kq.id)}')">Reset</button>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span id="dlMainStep1Count" class="dl-step-count">${sortedCount}/${cards.length} weighed${sortedCount ? ` · ${matchedCount} exact ${matchedCount === 1 ? 'match' : 'matches'}` : ''}</span>
+              <button type="button" class="pill-btn" style="font-size:12px;padding:5px 11px;" onclick="resetDebateSort('${escDl(kq.id)}')">Reset</button>
+            </div>
           </div>
-          <div class="dl-bar-track"><div class="dl-bar-fill" style="width:${pct}%"></div></div>
-          <div class="dl-cards-grid">${cardsHtml}</div>
+
+          <div class="dl-bar-track"><div id="dlMainBarFill" class="dl-bar-fill" style="width:${pct}%"></div></div>
+          ${renderWeighingScaleHtml('ws_main_' + kq.id, lab.sideALabel, lab.sideBLabel, lab.bothLabel || 'Cuts Both Ways / Balanced', true, cards, sortedMap)}
+          <div class="dl-cards-grid" style="margin-top:16px;">${cardsHtml}</div>
         </div>
 
         <div class="dl-stage">
-          <h3 style="margin:0 0 4px;">Step 2 · Pick the Clincher Judgement</h3>
-          <p style="margin:0 0 10px;font-size:.88em;color:var(--text-muted);">${escDl(lab.clincherPrompt || 'Select the conclusion that weighs BOTH sides using a clear historical criterion.')}</p>
+          <div class="dl-step-head">
+            <div>
+              <div class="dl-step-top">
+                <span class="dl-step-badge">STEP 2</span>
+                <h2 class="dl-step-title">Choose the Decisive Clincher Judgement</h2>
+              </div>
+              <div class="dl-step-dir">${escDl(lab.clincherPrompt || 'Select the conclusion that weighs BOTH sides using a clear historical criterion.')}</div>
+            </div>
+          </div>
           <div class="dl-clincher-list">${clinchersHtml}</div>
         </div>
 
         <div class="dl-stage">
-          <h3 style="margin:0 0 4px;">Step 3 · Write Your Own 10-Mark Conclusion</h3>
-          <p style="margin:0 0 8px;font-size:.88em;color:var(--text-muted);">Tap a Grade 9 stem to start, weigh the strongest evidence from both sides, and explain which argument carries greater weight.</p>
+          <div class="dl-step-head">
+            <div>
+              <div class="dl-step-top">
+                <span class="dl-step-badge">STEP 3</span>
+                <h2 class="dl-step-title">Write Your Own 10-Mark Conclusion</h2>
+              </div>
+              <div class="dl-step-dir">Tap a Grade 9 stem, weigh both pans of the scale, and explain why one side carries greater weight.</div>
+            </div>
+          </div>
           <div class="dl-stems-wrap">${stemsHtml}</div>
           <textarea id="dlDraftArea" class="dl-textarea" rows="5" placeholder="Draft your balanced judgement here..." oninput="saveDebateDraft('${escDl(kq.id)}', this.value)">${escDl(draftVal)}</textarea>
           <div class="dl-draft-foot">
@@ -6070,7 +6600,7 @@ function renderVietnamMap() {
         <div style="margin-bottom:14px;">
           <div class="dl-kicker">OFFICIAL CIE 0977 SUBSIDIARY QUESTIONS</div>
           <h2 style="margin:4px 0 4px;font-size:1.35em;">Subsidiary Focus Point Questions (${subQs.length})</h2>
-          <p style="margin:0;color:var(--text-muted);font-size:.91em;">Explore each focus point beneath the main Key Question at its natural exam mark tariff (4m Describe, 6m Explain, or 10m Evaluate).</p>
+          <p style="margin:0;color:var(--text-muted);font-size:.91em;">Explore each focus point beneath the main Key Question at its natural exam mark tariff (4m Analytical Matching, 6m Causal Chains, or 10m Scale Debate).</p>
         </div>
         <div class="sq-list">${subQsHtml}</div>
       </div>
