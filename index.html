@@ -634,6 +634,220 @@ body {
 .p2-model-wrap { display:none; margin-top:12px; padding:14px 16px; border-radius:11px; background:var(--surface-2); border:1px solid var(--border); }
 .p2-model-wrap.show { display:block; }
 
+/* ===== Layer 1: Official Key Question Banner & Thinking Like a CIE Examiner Box ===== */
+.kq-banner {
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-top:4px solid #1d4d3e;
+  border-left:5px solid #8c6229;
+  border-radius:12px;
+  padding:14px 18px;
+  margin-bottom:18px;
+}
+.kq-banner-top {
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;
+}
+.kq-badge {
+  display:inline-block; padding:3px 9px; border-radius:6px;
+  background:#1d4d3e; color:#f8f5ec; font-size:11px; font-weight:800; letter-spacing:.04em; text-transform:uppercase;
+}
+.kq-title {
+  margin:2px 0 4px; font-family:var(--font-display); font-size:1.38em; line-height:1.25; color:var(--text);
+}
+.kq-alt {
+  font-size:.84em; color:var(--text-muted); font-style:italic; margin-bottom:6px;
+}
+.kq-fp-list {
+  margin:4px 0 0; padding-left:1.25em; font-size:.91em; line-height:1.5;
+}
+.kq-fp-list li { margin-bottom:4px; }
+
+.kq-examiner-box {
+  background:var(--surface-2);
+  border:1.5px solid var(--border);
+  border-left:5px solid #8c6229;
+  border-radius:12px;
+  padding:16px 18px;
+  margin-top:24px;
+}
+.kq-ex-kicker {
+  font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#8c6229; margin-bottom:4px;
+}
+[data-theme="dark"] .kq-ex-kicker { color:#e2c785; }
+.kq-ex-head {
+  margin:0 0 10px; font-family:var(--font-display); font-size:1.26em; color:var(--text);
+}
+.kq-ex-grid {
+  display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px;
+}
+@media (max-width:700px) { .kq-ex-grid { grid-template-columns:1fr; } }
+.kq-ex-cell {
+  background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:10px 12px; font-size:.9em; line-height:1.5;
+}
+.kq-ex-cell-tag {
+  display:inline-block; font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.04em;
+  padding:2px 7px; border-radius:5px; margin-bottom:5px;
+}
+.kq-ex-cell-tag.m6 { background:rgba(140,98,41,.14); color:#8c6229; border:1px solid rgba(140,98,41,.32); }
+.kq-ex-cell-tag.m10 { background:rgba(127,50,62,.14); color:#7f323e; border:1px solid rgba(127,50,62,.32); }
+[data-theme="dark"] .kq-ex-cell-tag.m6 { color:#e2c785; border-color:rgba(226,199,133,.35); }
+[data-theme="dark"] .kq-ex-cell-tag.m10 { color:#e8a4ae; border-color:rgba(232,164,174,.35); }
+.kq-debate-cta-row {
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+  margin-top:12px; padding-top:12px; border-top:1px solid var(--border);
+}
+.kq-debate-cta {
+  background:#1d4d3e; color:#f8f5ec; border:1.5px solid #1d4d3e;
+  font-family:inherit; font-size:13px; font-weight:800; padding:9px 16px; border-radius:9px; cursor:pointer;
+}
+.kq-debate-cta:hover { background:#2d6152; border-color:#2d6152; }
+
+/* ===== Layer 2: Comprehension 3-Rung CIE Skill Badges & Filters ===== */
+.skill-filter-bar {
+  display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:12px;
+  padding:9px 12px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px;
+}
+.skill-filter-lbl { font-size:12px; font-weight:800; color:var(--text-muted); margin-right:4px; }
+.skill-filter-btn {
+  border:1px solid var(--border); background:var(--surface); color:var(--text);
+  font-family:inherit; font-size:12px; font-weight:700; padding:5px 10px; border-radius:7px; cursor:pointer;
+}
+.skill-filter-btn.active { background:#1d4d3e; color:#f8f5ec; border-color:#1d4d3e; }
+.skill-vis-count { margin-left:auto; font-size:12px; font-weight:700; color:var(--text-muted); }
+
+.skill-pill {
+  display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.03em;
+  padding:2px 7px; border-radius:5px; margin-right:7px; vertical-align:1px; text-transform:uppercase;
+}
+.skill-pill.skill-4m { background:rgba(54,83,117,.14); color:#365375; border:1px solid rgba(54,83,117,.35); }
+.skill-pill.skill-6m { background:rgba(140,98,41,.15); color:#8c6229; border:1px solid rgba(140,98,41,.38); }
+.skill-pill.skill-10m { background:rgba(127,50,62,.15); color:#7f323e; border:1px solid rgba(127,50,62,.38); }
+[data-theme="dark"] .skill-pill.skill-4m { color:#a8c5e5; }
+[data-theme="dark"] .skill-pill.skill-6m { color:#e2c785; }
+[data-theme="dark"] .skill-pill.skill-10m { color:#e8a4ae; }
+
+/* ===== Layer 3: Key Question Debate Lab UI ===== */
+.dl-shell { padding:20px 22px; }
+@media (max-width:600px) { .dl-shell { padding:14px 12px; } }
+.dl-top-meta { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:14px; }
+.dl-kicker { font-size:11px; font-weight:800; letter-spacing:.08em; color:#8c6229; text-transform:uppercase; }
+[data-theme="dark"] .dl-kicker { color:#e2c785; }
+.dl-progress-pill {
+  background:#1d4d3e; color:#f8f5ec; font-size:12px; font-weight:800; padding:6px 12px; border-radius:999px;
+  border:1px solid rgba(197,164,92,.45);
+}
+.dl-selector-section {
+  background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:12px 14px;
+}
+.dl-group-label {
+  font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); margin-bottom:6px;
+}
+.dl-kq-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(175px, 1fr)); gap:7px; }
+.dl-kq-pill {
+  display:flex; align-items:center; gap:6px; text-align:left; font-family:inherit; font-size:12px; font-weight:700;
+  padding:8px 10px; border-radius:9px; border:1.5px solid var(--border); background:var(--surface); color:var(--text); cursor:pointer;
+}
+.dl-kq-pill.active { background:#1d4d3e; color:#f8f5ec; border-color:#1d4d3e; }
+.dl-kq-pill.done:not(.active) { border-color:#2d6152; }
+.dl-kq-code {
+  font-size:10.5px; font-weight:800; padding:2px 6px; border-radius:5px;
+  background:rgba(140,98,41,.16); color:#8c6229; flex-shrink:0;
+}
+.dl-kq-pill.active .dl-kq-code { background:rgba(226,199,133,.22); color:#e2c785; }
+.dl-kq-name { flex:1; line-height:1.25; }
+.dl-kq-check { color:#2d6152; font-weight:900; }
+.dl-kq-pill.active .dl-kq-check { color:#e2c785; }
+
+.dl-prompt-box {
+  background:var(--surface-2); border-left:5px solid #7f323e; border-radius:10px; padding:12px 15px; margin:14px 0;
+}
+.dl-prompt-label { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:#7f323e; }
+[data-theme="dark"] .dl-prompt-label { color:#e8a4ae; }
+.dl-prompt-text { font-weight:800; font-size:1.06em; margin-top:3px; line-height:1.4; }
+
+.dl-stage { margin-top:20px; padding-top:16px; border-top:1px solid var(--border); }
+.dl-stage-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+.dl-bar-track { height:7px; background:var(--surface-2); border-radius:999px; overflow:hidden; margin-bottom:14px; border:1px solid var(--border); }
+.dl-bar-fill { height:100%; background:#2d6152; transition:width .2s ease; }
+
+.dl-cards-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; }
+@media (max-width:820px) { .dl-cards-grid { grid-template-columns:1fr; } }
+.dl-card {
+  background:var(--surface); border:1.5px solid var(--border); border-radius:11px; padding:13px 14px;
+  display:flex; flex-direction:column; gap:9px;
+}
+.dl-card.is-matched { border-color:#2d6152; }
+.dl-card.is-nuance { border-color:#8c6229; }
+.dl-card-head { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:11.5px; font-weight:800; }
+.dl-card-num { color:var(--text-muted); text-transform:uppercase; letter-spacing:.04em; }
+.dl-card-status.match { color:#2d6152; }
+.dl-card-status.alt { color:#8c6229; }
+.dl-card-status.idle { color:var(--text-muted); }
+[data-theme="dark"] .dl-card-status.match { color:#8cd1ba; }
+[data-theme="dark"] .dl-card-status.alt { color:#e2c785; }
+.dl-card-fact { font-size:.93em; line-height:1.5; }
+.dl-sort-btns { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; margin-top:auto; }
+@media (max-width:480px) { .dl-sort-btns { grid-template-columns:1fr; } }
+.dl-sort-btn {
+  border:1px solid var(--border); background:var(--surface-2); color:var(--text);
+  font-family:inherit; font-size:11.5px; font-weight:700; padding:7px 6px; border-radius:7px; cursor:pointer; line-height:1.25;
+}
+.dl-sort-btn.selected.side-a { background:#1d4d3e; color:#f8f5ec; border-color:#1d4d3e; }
+.dl-sort-btn.selected.side-both { background:#8c6229; color:#f8f5ec; border-color:#8c6229; }
+.dl-sort-btn.selected.side-b { background:#7f323e; color:#f8f5ec; border-color:#7f323e; }
+
+.dl-feedback {
+  font-size:.86em; line-height:1.45; padding:8px 10px; border-radius:8px; background:var(--surface-2);
+  border-left:3.5px solid #2d6152;
+}
+.dl-feedback.alt { border-left-color:#8c6229; }
+
+.dl-clincher-list { display:flex; flex-direction:column; gap:8px; }
+.dl-clincher-card {
+  background:var(--surface); border:1.5px solid var(--border); border-radius:10px; padding:11px 14px; cursor:pointer;
+}
+.dl-clincher-card.selected.best { border-color:#2d6152; background:var(--surface-2); }
+.dl-clincher-card.selected.trap { border-color:#8c6229; background:var(--surface-2); }
+.dl-clincher-top { display:flex; align-items:flex-start; gap:8px; }
+.dl-clincher-radio { font-weight:900; color:var(--accent); }
+.dl-clincher-label { flex:1; font-size:.93em; font-weight:700; line-height:1.45; }
+.dl-clincher-tag {
+  font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:5px; white-space:nowrap;
+}
+.dl-clincher-tag.best { background:rgba(45,97,82,.16); color:#1d4d3e; }
+.dl-clincher-tag.trap { background:rgba(140,98,41,.16); color:#8c6229; }
+[data-theme="dark"] .dl-clincher-tag.best { color:#8cd1ba; }
+[data-theme="dark"] .dl-clincher-tag.trap { color:#e2c785; }
+.dl-clincher-fb { margin-top:6px; padding-left:18px; font-size:.87em; color:var(--text-muted); line-height:1.45; }
+
+.dl-stems-wrap { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+.dl-stem-chip {
+  border:1px solid var(--border); background:var(--surface-2); color:var(--text);
+  font-family:inherit; font-size:12px; font-weight:600; padding:5px 10px; border-radius:999px; cursor:pointer; text-align:left;
+}
+.dl-stem-chip:hover { border-color:#1d4d3e; }
+.dl-textarea {
+  width:100%; box-sizing:border-box; padding:11px 13px; border-radius:10px; border:1.5px solid var(--border);
+  background:var(--surface); color:var(--text); font-family:inherit; font-size:.94em; line-height:1.55; resize:vertical;
+}
+.dl-draft-foot {
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:8px;
+}
+.dl-model-box {
+  margin-top:12px; padding:14px 16px; border-radius:11px; background:var(--surface-2);
+  border:1.5px solid var(--border); border-left:5px solid #1d4d3e; font-size:.93em;
+}
+.dl-model-tag { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:#1d4d3e; }
+[data-theme="dark"] .dl-model-tag { color:#8cd1ba; }
+
+@media (max-width:600px) {
+  .kq-banner, .kq-examiner-box, .dl-shell, .flow-box, .flow-root {
+    max-width:100%; box-sizing:border-box; overflow-wrap:break-word;
+  }
+  .kq-banner-top { gap:6px; }
+  .kq-banner { padding:12px 13px; }
+}
+
 /* IGCSE Interactive 4-Stage WWII & Holocaust Europe Map */
 .ww2-stage-bar { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin:14px 0 12px; }
 @media (max-width:720px) { .ww2-stage-bar { grid-template-columns:repeat(2, 1fr); } }
@@ -2240,7 +2454,7 @@ input[type="range"]::-moz-range-thumb {
   </div>
 </div>
 
-<script src="igcse_data.js?v=20261204"></script>
+<script src="igcse_data.js?v=20261206"></script>
 <script>
 const APP_DATA = window.APP_DATA;
 
@@ -4732,9 +4946,15 @@ function renderExams(filterYr = 'ALL') {
       <button class="ig-exam-tab ${igExamTab==='p1'?'active':''}" onclick="setIgExamTab('p1')"> Paper 1 (4, 6 &amp; 10m)</button>
       <button class="ig-exam-tab ${igExamTab==='p2'?'active':''}" onclick="setIgExamTab('p2')"> Paper 2 (Sample Papers)</button>
       <button class="ig-exam-tab ${igExamTab==='p4'?'active':''}" onclick="setIgExamTab('p4')"> Paper 4 (15 &amp; 25m)</button>
+      <button class="ig-exam-tab ${igExamTab==='debates'?'active':''}" onclick="setIgExamTab('debates')">◆ Key Question Debates (10)</button>
       <button class="ig-exam-tab ${igExamTab==='practice'?'active':''}" onclick="setIgExamTab('practice')"> Practice Studio (.txt / .pdf)</button>
       <button class="ig-exam-tab ${igExamTab==='bank'?'active':''}" onclick="setIgExamTab('bank')"> Past Question Bank</button>
     </div>`;
+
+  if (igExamTab === 'debates') {
+    document.getElementById('app').innerHTML = tabsBar + (typeof renderDebateLabView === 'function' ? renderDebateLabView() : '<div class="prose-card">Debate Labs loading...</div>');
+    return;
+  }
 
   if (igExamTab === 'practice') {
     document.getElementById('app').innerHTML = tabsBar + renderPracticeStudioHtml();
@@ -5363,6 +5583,359 @@ function renderVietnamMap() {
     selectNodeFn: 'selectVietnamNode'
   });
 }
+
+
+/* IGCSE 0977 Interactive Key Question Debate Labs (10 Labs) + 3-Rung Comprehension Ladder */
+(function () {
+  const DL_STORE = 'fac_igcse_debates_v1';
+  let dlState = { activeKq: 'IR1', sorted: {}, clincher: {}, drafts: {}, showModel: {}, completed: {} };
+  try {
+    const raw = localStorage.getItem(DL_STORE);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      dlState = Object.assign(dlState, parsed || {});
+    }
+  } catch (e) {}
+
+  function saveDl() {
+    try { localStorage.setItem(DL_STORE, JSON.stringify(dlState)); } catch (e) {}
+  }
+
+  function escDl(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function getKqs() {
+    return Array.isArray(window.APP_DATA && window.APP_DATA.keyQuestions) ? window.APP_DATA.keyQuestions : [];
+  }
+
+  function getActiveKqObj() {
+    const kqs = getKqs();
+    return kqs.find(k => k.id === dlState.activeKq) || kqs[0] || null;
+  }
+
+  window.openDebateLab = function (kqId) {
+    if (kqId) {
+      dlState.activeKq = kqId;
+      saveDl();
+    }
+    if (typeof igExamTab !== 'undefined') igExamTab = 'debates';
+    if (typeof openView === 'function') {
+      openView('exams');
+    }
+  };
+
+  window.selectDebateKq = function (kqId) {
+    dlState.activeKq = kqId;
+    saveDl();
+    if (typeof renderExams === 'function') renderExams('ALL');
+  };
+
+  window.sortDebateCard = function (kqId, cardId, choice) {
+    if (!dlState.sorted[kqId]) dlState.sorted[kqId] = {};
+    dlState.sorted[kqId][cardId] = choice;
+    const kq = getKqs().find(k => k.id === kqId);
+    if (kq && kq.debateLab && Array.isArray(kq.debateLab.cards)) {
+      const allSorted = kq.debateLab.cards.every(c => dlState.sorted[kqId][c.id]);
+      if (allSorted) dlState.completed[kqId] = true;
+    }
+    saveDl();
+    if (typeof renderExams === 'function') renderExams('ALL');
+  };
+
+  window.resetDebateSort = function (kqId) {
+    delete dlState.sorted[kqId];
+    delete dlState.clincher[kqId];
+    delete dlState.completed[kqId];
+    saveDl();
+    if (typeof renderExams === 'function') renderExams('ALL');
+  };
+
+  window.pickDebateClincher = function (kqId, clId) {
+    dlState.clincher[kqId] = clId;
+    saveDl();
+    if (typeof renderExams === 'function') renderExams('ALL');
+  };
+
+  window.saveDebateDraft = function (kqId, val) {
+    dlState.drafts[kqId] = val;
+    saveDl();
+    const wcEl = document.getElementById('dlDraftWc');
+    if (wcEl) {
+      const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+      wcEl.textContent = words + ' words · Saved automatically';
+    }
+  };
+
+  window.appendDebateStem = function (kqId, stemIdx) {
+    const kq = getKqs().find(k => k.id === kqId);
+    const ta = document.getElementById('dlDraftArea');
+    if (!kq || !kq.debateLab || !ta) return;
+    const stem = (kq.debateLab.stems || [])[stemIdx] || '';
+    if (!stem) return;
+    const cur = ta.value;
+    ta.value = cur ? (cur.replace(/\s+$/, '') + ' ' + stem) : stem;
+    ta.focus();
+    window.saveDebateDraft(kqId, ta.value);
+  };
+
+  window.toggleDebateModel = function (kqId) {
+    dlState.showModel[kqId] = !dlState.showModel[kqId];
+    saveDl();
+    if (typeof renderExams === 'function') renderExams('ALL');
+  };
+
+  window.renderDebateLabView = function () {
+    const kqs = getKqs();
+    if (!kqs.length) {
+      return '<div class="prose-card"><p>Key Question Debate Labs are loading...</p></div>';
+    }
+    const kq = getActiveKqObj();
+    const lab = kq.debateLab || {};
+    const cards = Array.isArray(lab.cards) ? lab.cards : [];
+    const sortedMap = dlState.sorted[kq.id] || {};
+    const sortedCount = cards.filter(c => sortedMap[c.id]).length;
+    const matchedCount = cards.filter(c => sortedMap[c.id] === c.best).length;
+    const pct = cards.length ? Math.round((sortedCount / cards.length) * 100) : 0;
+
+    const irKqs = kqs.filter(k => k.group === 'IR');
+    const gerKqs = kqs.filter(k => k.group === 'GER');
+    const doneTotal = kqs.filter(k => dlState.completed[k.id]).length;
+
+    function renderGroupPills(list) {
+      return list.map(item => {
+        const active = item.id === kq.id;
+        const done = !!dlState.completed[item.id];
+        return `<button type="button" class="dl-kq-pill ${active ? 'active' : ''} ${done ? 'done' : ''}" onclick="selectDebateKq('${escDl(item.id)}')">
+          <span class="dl-kq-code">${escDl(item.id)}</span>
+          <span class="dl-kq-name">${escDl(item.shortTitle)}</span>
+          ${done ? '<span class="dl-kq-check" title="Evidence sorted">✓</span>' : ''}
+        </button>`;
+      }).join('');
+    }
+
+    const cardsHtml = cards.map((card, idx) => {
+      const picked = sortedMap[card.id] || '';
+      const isMatch = picked && picked === card.best;
+      const sideText = card.best === 'A' ? lab.sideALabel : (card.best === 'B' ? lab.sideBLabel : (lab.bothLabel || 'Nuance / Both Sides'));
+      return `
+        <div class="dl-card ${picked ? (isMatch ? 'is-matched' : 'is-nuance') : ''}">
+          <div class="dl-card-head">
+            <span class="dl-card-num">Evidence ${idx + 1} of ${cards.length}</span>
+            ${picked ? `<span class="dl-card-status ${isMatch ? 'match' : 'alt'}">${isMatch ? '✓ Examiner Match' : '◆ Alternative Angle'}</span>` : '<span class="dl-card-status idle">Sort into argument</span>'}
+          </div>
+          <div class="dl-card-fact">${escDl(card.fact)}</div>
+          <div class="dl-sort-btns">
+            <button type="button" class="dl-sort-btn ${picked === 'A' ? 'selected side-a' : ''}" onclick="sortDebateCard('${escDl(kq.id)}','${escDl(card.id)}','A')">${escDl(lab.sideALabel || 'Side A')}</button>
+            <button type="button" class="dl-sort-btn ${picked === 'both' ? 'selected side-both' : ''}" onclick="sortDebateCard('${escDl(kq.id)}','${escDl(card.id)}','both')">${escDl(lab.bothLabel || 'Cuts Both Ways')}</button>
+            <button type="button" class="dl-sort-btn ${picked === 'B' ? 'selected side-b' : ''}" onclick="sortDebateCard('${escDl(kq.id)}','${escDl(card.id)}','B')">${escDl(lab.sideBLabel || 'Side B')}</button>
+          </div>
+          ${picked ? `
+            <div class="dl-feedback ${isMatch ? 'match' : 'alt'}">
+              <div><strong>Best Fit:</strong> ${escDl(sideText)}</div>
+              <div style="margin-top:3px;">${escDl(card.explain)}</div>
+            </div>` : ''}
+        </div>`;
+    }).join('');
+
+    const pickedClincher = dlState.clincher[kq.id] || '';
+    const clinchersHtml = (lab.clinchers || []).map(cl => {
+      const sel = pickedClincher === cl.id;
+      const cls = sel ? (cl.isBest ? 'selected best' : 'selected trap') : '';
+      return `
+        <div class="dl-clincher-card ${cls}" onclick="pickDebateClincher('${escDl(kq.id)}','${escDl(cl.id)}')">
+          <div class="dl-clincher-top">
+            <span class="dl-clincher-radio">${sel ? '●' : '○'}</span>
+            <span class="dl-clincher-label">${escDl(cl.label)}</span>
+            ${sel ? `<span class="dl-clincher-tag ${cl.isBest ? 'best' : 'trap'}">${cl.isBest ? 'Level 5 Judgement' : 'Grade 5–6 Trap'}</span>` : ''}
+          </div>
+          ${sel ? `<div class="dl-clincher-fb">${escDl(cl.feedback)}</div>` : ''}
+        </div>`;
+    }).join('');
+
+    const draftVal = dlState.drafts[kq.id] || '';
+    const draftWords = draftVal.trim() ? draftVal.trim().split(/\s+/).length : 0;
+    const stemsHtml = (lab.stems || []).map((st, sIdx) =>
+      `<button type="button" class="dl-stem-chip" onclick="appendDebateStem('${escDl(kq.id)}',${sIdx})">+ ${escDl(st)}</button>`
+    ).join('');
+
+    const subtopicChips = (kq.subtopics || []).map(sid =>
+      `<button type="button" class="pill-btn" style="padding:5px 10px;font-size:12px;" onclick="openSubtopic('${escDl(sid)}','notes')">Review ${escDl(sid)} Notes →</button>`
+    ).join('');
+
+    const modelOpen = !!dlState.showModel[kq.id];
+
+    return `
+      <div class="prose-card dl-shell" id="ttsTarget">
+        <div class="dl-top-meta">
+          <div>
+            <div class="dl-kicker">CAMBRIDGE IGCSE 0977 · EVALUATIVE EXAM THINKING LAB</div>
+            <h1 style="margin:4px 0 4px;font-size:1.45em;">Key Question Debates &amp; Evidence Sorter</h1>
+            <p style="margin:0;color:var(--text-muted);font-size:.92em;">Sort core syllabus evidence into competing arguments, choose the comparative clincher, and write your own Level 5 conclusion across all 10 official Key Questions.</p>
+          </div>
+          <div class="dl-progress-pill">${doneTotal} / ${kqs.length} Key Questions Completed</div>
+        </div>
+
+        <div class="dl-selector-section">
+          <div class="dl-group-label">International Relations Core (1919–1989)</div>
+          <div class="dl-kq-grid">${renderGroupPills(irKqs)}</div>
+          <div class="dl-group-label" style="margin-top:10px;">Depth Study B: Germany (1918–1945)</div>
+          <div class="dl-kq-grid">${renderGroupPills(gerKqs)}</div>
+        </div>
+
+        <div class="kq-banner" style="margin-top:16px;">
+          <div class="kq-banner-top">
+            <span class="kq-badge">${escDl(kq.codeLabel)}</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">${subtopicChips}</div>
+          </div>
+          <h2 class="kq-title">${escDl(kq.question)}</h2>
+          ${kq.altWording ? `<div class="kq-alt">${escDl(kq.altWording)}</div>` : ''}
+          <details class="sa-acc" style="margin-top:10px;" open>
+            <summary>Official CIE 0977 Focus Points (${(kq.focusPoints || []).length})</summary>
+            <div class="sa-acc-body">
+              <ul class="kq-fp-list">${(kq.focusPoints || []).map(fp => `<li>${escDl(fp)}</li>`).join('')}</ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="dl-prompt-box">
+          <div class="dl-prompt-label">10-Mark Evaluative Question</div>
+          <div class="dl-prompt-text">${escDl(lab.examPrompt || kq.question)}</div>
+        </div>
+
+        <div class="dl-stage">
+          <div class="dl-stage-head">
+            <div>
+              <h3 style="margin:0;">Step 1 · Sort the Evidence (${sortedCount}/${cards.length} sorted${sortedCount ? ` · ${matchedCount} exact ${matchedCount === 1 ? 'match' : 'matches'}` : ''})</h3>
+              <div style="font-size:.86em;color:var(--text-muted);margin-top:2px;">Assign each historical fact to the side it supports — or flag facts that cut both ways.</div>
+            </div>
+            <button type="button" class="pill-btn" style="font-size:12px;padding:5px 11px;" onclick="resetDebateSort('${escDl(kq.id)}')">Reset Lab</button>
+          </div>
+          <div class="dl-bar-track"><div class="dl-bar-fill" style="width:${pct}%"></div></div>
+          <div class="dl-cards-grid">${cardsHtml}</div>
+        </div>
+
+        <div class="dl-stage">
+          <h3 style="margin:0 0 4px;">Step 2 · Pick the Clincher Judgement</h3>
+          <p style="margin:0 0 10px;font-size:.88em;color:var(--text-muted);">${escDl(lab.clincherPrompt || 'Select the conclusion that weighs BOTH sides using a clear historical criterion.')}</p>
+          <div class="dl-clincher-list">${clinchersHtml}</div>
+        </div>
+
+        <div class="dl-stage">
+          <h3 style="margin:0 0 4px;">Step 3 · Write Your Own 10-Mark Conclusion</h3>
+          <p style="margin:0 0 8px;font-size:.88em;color:var(--text-muted);">Tap a Grade 9 stem to start, weigh the strongest evidence from both columns, and state why one factor/side matters most.</p>
+          <div class="dl-stems-wrap">${stemsHtml}</div>
+          <textarea id="dlDraftArea" class="dl-textarea" rows="5" placeholder="Draft your balanced judgement here..." oninput="saveDebateDraft('${escDl(kq.id)}', this.value)">${escDl(draftVal)}</textarea>
+          <div class="dl-draft-foot">
+            <span id="dlDraftWc" style="font-size:12px;color:var(--text-muted);">${draftWords} words · Saved automatically</span>
+            <button type="button" class="pill-btn primary" onclick="toggleDebateModel('${escDl(kq.id)}')">${modelOpen ? 'Hide' : 'Reveal'} Level 5 (9–10/10) Model Conclusion</button>
+          </div>
+          ${modelOpen ? `
+            <div class="dl-model-box">
+              <div class="dl-model-tag">Level 5 Model Conclusion (9–10 / 10)</div>
+              <p style="margin:6px 0 0;line-height:1.6;">${escDl(lab.modelConclusion || '')}</p>
+            </div>` : ''}
+        </div>
+      </div>`;
+  };
+
+  /* 3-Rung CIE Thinking Ladder (4m / 6m / 10m) in Comprehension tab */
+  window._igRecallSkill = window._igRecallSkill || 'ALL';
+
+  window.setRecallSkill = function (skill) {
+    window._igRecallSkill = skill;
+    document.querySelectorAll('.skill-filter-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.skill === skill);
+    });
+    const input = document.getElementById('recallSearchInput');
+    window.filterRecall(input ? input.value : '');
+  };
+
+  const _origFilterRecall = window.filterRecall;
+  window.filterRecall = function (q) {
+    const term = (q || '').trim().toLowerCase();
+    const skill = window._igRecallSkill || 'ALL';
+    let shown = 0;
+    document.querySelectorAll('#recallList .qa-card').forEach(c => {
+      const textMatch = !term || (c.dataset.qtext || '').includes(term);
+      const skillMatch = skill === 'ALL' || (c.dataset.skill || '4m') === skill;
+      const vis = textMatch && skillMatch;
+      c.style.display = vis ? '' : 'none';
+      if (vis) shown++;
+    });
+    const cntEl = document.getElementById('recallVisibleCount');
+    if (cntEl) cntEl.textContent = shown + ' shown';
+  };
+
+  function inferSkill(item) {
+    if (item && item.skill) return item.skill;
+    const q = ((item && item.q) || '').toLowerCase();
+    if (/how far|to what extent|more to blame|do you agree|was the .* (fair|doomed|justified|effective|success)/.test(q)) return '10m';
+    if (/^why\b|^how did\b|^how far did\b|consequence|impact|significance|enabled|prevented|explain/.test(q)) return '6m';
+    return '4m';
+  }
+
+  function enhanceComprehensionUi(subtopicId) {
+    const list = document.getElementById('recallList');
+    if (!list || !window.APP_DATA || !Array.isArray(window.APP_DATA.subtopics)) return;
+    const sub = window.APP_DATA.subtopics.find(x => x.id === subtopicId);
+    if (!sub || !Array.isArray(sub.comprehension)) return;
+
+    const searchEl = document.querySelector('#app input[type="search"]');
+    if (searchEl && !searchEl.id) searchEl.id = 'recallSearchInput';
+
+    const counts = { '4m': 0, '6m': 0, '10m': 0 };
+    const cards = list.querySelectorAll('.qa-card');
+    cards.forEach((card, idx) => {
+      const item = sub.comprehension[idx];
+      const sk = inferSkill(item);
+      counts[sk] = (counts[sk] || 0) + 1;
+      card.dataset.skill = sk;
+      const qEl = card.querySelector('.qa-q');
+      if (qEl && !qEl.querySelector('.skill-pill')) {
+        const label = sk === '10m' ? '10m · Evaluate' : (sk === '6m' ? '6m · Explain' : '4m · Describe');
+        const pill = document.createElement('span');
+        pill.className = 'skill-pill skill-' + sk;
+        pill.textContent = label;
+        qEl.prepend(pill);
+      }
+    });
+
+    if (!document.getElementById('recallSkillBar')) {
+      const bar = document.createElement('div');
+      bar.id = 'recallSkillBar';
+      bar.className = 'skill-filter-bar';
+      const cur = window._igRecallSkill || 'ALL';
+      bar.innerHTML = `
+        <span class="skill-filter-lbl">CIE Skill Rung:</span>
+        <button type="button" class="skill-filter-btn ${cur === 'ALL' ? 'active' : ''}" data-skill="ALL" onclick="setRecallSkill('ALL')">All (${cards.length})</button>
+        <button type="button" class="skill-filter-btn ${cur === '4m' ? 'active' : ''}" data-skill="4m" onclick="setRecallSkill('4m')">4m Describe (${counts['4m']})</button>
+        <button type="button" class="skill-filter-btn ${cur === '6m' ? 'active' : ''}" data-skill="6m" onclick="setRecallSkill('6m')">6m Explain (${counts['6m']})</button>
+        <button type="button" class="skill-filter-btn ${cur === '10m' ? 'active' : ''}" data-skill="10m" onclick="setRecallSkill('10m')">10m Evaluate (${counts['10m']})</button>
+        <span id="recallVisibleCount" class="skill-vis-count">${cards.length} shown</span>`;
+      list.parentNode.insertBefore(bar, list);
+    }
+    window.filterRecall(searchEl ? searchEl.value : '');
+  }
+
+  window.attachIgcseDebateHooks = function () {
+    if (typeof window.renderSubtopic === 'function' && !window.renderSubtopic._igDebateWrapped) {
+      const prevRenderSubtopic = window.renderSubtopic;
+      const wrapped = function (id) {
+        prevRenderSubtopic.apply(this, arguments);
+        if (typeof currentTab !== 'undefined' && currentTab === 'recall') {
+          enhanceComprehensionUi(id);
+        }
+      };
+      wrapped._igDebateWrapped = true;
+      window.renderSubtopic = wrapped;
+    }
+  };
+})();
 
 
 /* Text-to-Speech */
@@ -7913,6 +8486,7 @@ if (typeof setRag === 'function') {
 })();
 
 
+if (typeof attachIgcseDebateHooks === 'function') attachIgcseDebateHooks();
 applyPrefs();
 renderNav();
 window.addEventListener('hashchange', () => { if (location.hash.startsWith('#arena')) handleArenaDeepLink(); });
