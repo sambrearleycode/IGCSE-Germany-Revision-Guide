@@ -634,33 +634,36 @@ body {
 .p2-model-wrap { display:none; margin-top:12px; padding:14px 16px; border-radius:11px; background:var(--surface-2); border:1px solid var(--border); }
 .p2-model-wrap.show { display:block; }
 
-/* ===== Layer 1: Official Key Question Banner & Thinking Like a CIE Examiner Box ===== */
-.kq-banner {
-  background:var(--surface-2);
-  border:1px solid var(--border);
-  border-top:4px solid #1d4d3e;
-  border-left:5px solid #8c6229;
-  border-radius:12px;
-  padding:14px 18px;
-  margin-bottom:18px;
+/* ===== Layer 1: Quiet Top-of-Notes Signpost & Thinking Like a CIE Examiner Box ===== */
+.kq-signpost {
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+  background:var(--surface-2); border:1px solid var(--border); border-left:4px solid #8c6229;
+  border-radius:10px; padding:10px 14px; margin-bottom:16px; font-size:.93em;
 }
-.kq-banner-top {
-  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;
+.kq-signpost-kicker {
+  font-size:10.5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase;
+  color:#1d4d3e; margin-right:8px;
 }
-.kq-badge {
-  display:inline-block; padding:3px 9px; border-radius:6px;
-  background:#1d4d3e; color:#f8f5ec; font-size:11px; font-weight:800; letter-spacing:.04em; text-transform:uppercase;
+[data-theme="dark"] .kq-signpost-kicker { color:#e2c785; }
+.kq-signpost-q { font-family:var(--font-display); font-size:1.15em; font-weight:700; color:var(--text); }
+
+.kq-hero-head {
+  background:var(--surface); border:1.5px solid var(--border); border-top:4px solid #1d4d3e;
+  border-left:5px solid #8c6229; border-radius:14px; padding:18px 22px; margin-bottom:16px;
+  box-shadow:var(--shadow);
 }
-.kq-title {
-  margin:2px 0 4px; font-family:var(--font-display); font-size:1.38em; line-height:1.25; color:var(--text);
+.kq-hero-kicker {
+  font-size:11px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:#8c6229; margin-bottom:4px;
 }
-.kq-alt {
-  font-size:.84em; color:var(--text-muted); font-style:italic; margin-bottom:6px;
+[data-theme="dark"] .kq-hero-kicker { color:#e2c785; }
+.kq-hero-title {
+  margin:0; font-family:var(--font-display); font-size:1.78em; line-height:1.2; color:var(--text);
 }
-.kq-fp-list {
-  margin:4px 0 0; padding-left:1.25em; font-size:.91em; line-height:1.5;
+
+.sub-btn.kq-nav-btn {
+  margin-top:4px; font-weight:700; color:#e2c785; border-left:2px solid rgba(226,199,133,.45); padding-left:10px;
 }
-.kq-fp-list li { margin-bottom:4px; }
+.sub-btn.kq-nav-btn.active { background:rgba(226,199,133,.16); color:#f8f5ec; }
 
 .kq-examiner-box {
   background:var(--surface-2);
@@ -770,8 +773,15 @@ body {
 .dl-bar-track { height:7px; background:var(--surface-2); border-radius:999px; overflow:hidden; margin-bottom:14px; border:1px solid var(--border); }
 .dl-bar-fill { height:100%; background:#2d6152; transition:width .2s ease; }
 
-.dl-cards-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; }
-@media (max-width:820px) { .dl-cards-grid { grid-template-columns:1fr; } }
+.dl-cards-grid {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:12px;
+}
+.dl-cards-grid > .dl-card {
+  flex:0 1 calc(50% - 6px); min-width:280px; box-sizing:border-box;
+}
+@media (max-width:820px) {
+  .dl-cards-grid > .dl-card { flex:1 1 100%; min-width:0; }
+}
 .dl-card {
   background:var(--surface); border:1.5px solid var(--border); border-radius:11px; padding:13px 14px;
   display:flex; flex-direction:column; gap:9px;
@@ -787,7 +797,8 @@ body {
 [data-theme="dark"] .dl-card-status.alt { color:#e2c785; }
 .dl-card-fact { font-size:.93em; line-height:1.5; }
 .dl-sort-btns { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; margin-top:auto; }
-@media (max-width:480px) { .dl-sort-btns { grid-template-columns:1fr; } }
+.dl-sort-btns.cols-2 { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+@media (max-width:480px) { .dl-sort-btns, .dl-sort-btns.cols-2 { grid-template-columns:1fr; } }
 .dl-sort-btn {
   border:1px solid var(--border); background:var(--surface-2); color:var(--text);
   font-family:inherit; font-size:11.5px; font-weight:700; padding:7px 6px; border-radius:7px; cursor:pointer; line-height:1.25;
@@ -840,12 +851,60 @@ body {
 .dl-model-tag { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:#1d4d3e; }
 [data-theme="dark"] .dl-model-tag { color:#8cd1ba; }
 
+.kq-alt { font-size:.86em; color:var(--text-muted); font-style:italic; }
+
+/* ===== Subsidiary Focus Point Questions ===== */
+.sq-list { display:flex; flex-direction:column; gap:12px; }
+.sq-card {
+  background:var(--surface-2); border:1.5px solid var(--border); border-radius:12px; padding:14px 16px;
+}
+.sq-card.open { border-color:#1d4d3e; background:var(--surface); }
+.sq-card-head {
+  display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+}
+.sq-card-meta { flex:1; min-width:230px; }
+.sq-focus-num {
+  font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--text-muted);
+}
+.sq-q-title { margin:0; font-family:var(--font-display); font-size:1.25em; line-height:1.28; color:var(--text); }
+.sq-q-angle { font-size:.86em; color:var(--text-muted); margin-top:3px; }
+.sq-explore-btn { flex-shrink:0; white-space:nowrap; }
+.sq-body { margin-top:14px; padding-top:14px; border-top:1px solid var(--border); }
+.sq-tip { font-size:.9em; color:var(--text-muted); margin:0 0 10px; line-height:1.5; }
+.sq-subhead {
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+  margin:12px 0 8px; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:var(--text-muted);
+}
+.sq-4m-score { padding:3px 9px; border-radius:999px; background:var(--surface-2); border:1px solid var(--border); }
+.sq-4m-score.full { background:#1d4d3e; color:#f8f5ec; border-color:#1d4d3e; }
+.sq-4m-list { display:flex; flex-direction:column; gap:6px; margin-bottom:10px; }
+.sq-4m-pt {
+  display:flex; align-items:flex-start; gap:10px; text-align:left; font-family:inherit; font-size:.9em; line-height:1.45;
+  padding:8px 11px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); cursor:pointer;
+}
+.sq-4m-pt.checked { border-color:#2d6152; background:rgba(45,97,82,.09); }
+.sq-4m-box {
+  width:18px; height:18px; border-radius:4px; border:1.5px solid var(--border); flex-shrink:0; margin-top:1px;
+  display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:900; background:var(--surface);
+}
+.sq-4m-pt.checked .sq-4m-box { background:#1d4d3e; border-color:#1d4d3e; color:#f8f5ec; }
+
+.sq-chains-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:12px; }
+.sq-chain-card {
+  flex:0 1 calc(33.333% - 7px); min-width:220px; box-sizing:border-box;
+  background:var(--surface-2); border:1px solid var(--border); border-left:4px solid #8c6229;
+  border-radius:9px; padding:10px 12px; font-size:.89em; line-height:1.48; display:flex; flex-direction:column; gap:5px;
+}
+@media (max-width:860px) { .sq-chain-card { flex:1 1 100%; min-width:0; } }
+.sq-chain-num { font-weight:800; color:#8c6229; font-size:.94em; }
+[data-theme="dark"] .sq-chain-num { color:#e2c785; }
+.sq-chain-link { color:var(--text-muted); }
+
 @media (max-width:600px) {
-  .kq-banner, .kq-examiner-box, .dl-shell, .flow-box, .flow-root {
+  .kq-hero-head, .kq-examiner-box, .dl-shell, .flow-box, .flow-root {
     max-width:100%; box-sizing:border-box; overflow-wrap:break-word;
   }
-  .kq-banner-top { gap:6px; }
-  .kq-banner { padding:12px 13px; }
+  .kq-hero-head { padding:14px 14px; }
 }
 
 /* IGCSE Interactive 4-Stage WWII & Holocaust Europe Map */
@@ -2454,7 +2513,7 @@ input[type="range"]::-moz-range-thumb {
   </div>
 </div>
 
-<script src="igcse_data.js?v=20261206"></script>
+<script src="igcse_data.js?v=20261206b"></script>
 <script>
 const APP_DATA = window.APP_DATA;
 
@@ -4946,15 +5005,9 @@ function renderExams(filterYr = 'ALL') {
       <button class="ig-exam-tab ${igExamTab==='p1'?'active':''}" onclick="setIgExamTab('p1')"> Paper 1 (4, 6 &amp; 10m)</button>
       <button class="ig-exam-tab ${igExamTab==='p2'?'active':''}" onclick="setIgExamTab('p2')"> Paper 2 (Sample Papers)</button>
       <button class="ig-exam-tab ${igExamTab==='p4'?'active':''}" onclick="setIgExamTab('p4')"> Paper 4 (15 &amp; 25m)</button>
-      <button class="ig-exam-tab ${igExamTab==='debates'?'active':''}" onclick="setIgExamTab('debates')">◆ Key Question Debates (10)</button>
       <button class="ig-exam-tab ${igExamTab==='practice'?'active':''}" onclick="setIgExamTab('practice')"> Practice Studio (.txt / .pdf)</button>
       <button class="ig-exam-tab ${igExamTab==='bank'?'active':''}" onclick="setIgExamTab('bank')"> Past Question Bank</button>
     </div>`;
-
-  if (igExamTab === 'debates') {
-    document.getElementById('app').innerHTML = tabsBar + (typeof renderDebateLabView === 'function' ? renderDebateLabView() : '<div class="prose-card">Debate Labs loading...</div>');
-    return;
-  }
 
   if (igExamTab === 'practice') {
     document.getElementById('app').innerHTML = tabsBar + renderPracticeStudioHtml();
@@ -5585,15 +5638,32 @@ function renderVietnamMap() {
 }
 
 
-/* IGCSE 0977 Interactive Key Question Debate Labs (10 Labs) + 3-Rung Comprehension Ladder */
+/* IGCSE 0977 End-of-Topic Key Questions Pages (10 Topics + 43 Subsidiary 4m/6m/10m Activities) + 3-Rung Comprehension Ladder */
 (function () {
   const DL_STORE = 'fac_igcse_debates_v1';
-  let dlState = { activeKq: 'IR1', sorted: {}, clincher: {}, drafts: {}, showModel: {}, completed: {} };
+  let dlState = {
+    activeKq: 'IR1',
+    sorted: {},
+    clincher: {},
+    drafts: {},
+    showModel: {},
+    completed: {},
+    sqOpen: {},
+    sqChecked: {},
+    sqDrafts: {},
+    sqSorted: {},
+    sqShowModel: {}
+  };
   try {
     const raw = localStorage.getItem(DL_STORE);
     if (raw) {
       const parsed = JSON.parse(raw);
       dlState = Object.assign(dlState, parsed || {});
+      dlState.sqOpen = dlState.sqOpen || {};
+      dlState.sqChecked = dlState.sqChecked || {};
+      dlState.sqDrafts = dlState.sqDrafts || {};
+      dlState.sqSorted = dlState.sqSorted || {};
+      dlState.sqShowModel = dlState.sqShowModel || {};
     }
   } catch (e) {}
 
@@ -5613,38 +5683,53 @@ function renderVietnamMap() {
     return Array.isArray(window.APP_DATA && window.APP_DATA.keyQuestions) ? window.APP_DATA.keyQuestions : [];
   }
 
-  function getActiveKqObj() {
+  function findKq(kqId) {
     const kqs = getKqs();
-    return kqs.find(k => k.id === dlState.activeKq) || kqs[0] || null;
+    return kqs.find(k => k.id === kqId) || kqs[0] || null;
   }
 
-  window.openDebateLab = function (kqId) {
-    if (kqId) {
-      dlState.activeKq = kqId;
-      saveDl();
-    }
-    if (typeof igExamTab !== 'undefined') igExamTab = 'debates';
-    if (typeof openView === 'function') {
-      openView('exams');
-    }
+  function getKqNavLabel(kq) {
+    if (!kq) return 'Key Questions';
+    if (kq.id === 'G3A') return 'G3(a) · Key Questions';
+    if (kq.id === 'G3B') return 'G3(b) · Key Questions';
+    return kq.id + ' · Key Questions';
+  }
+
+  window.openKeyQuestions = function (kqId) {
+    const kq = findKq(kqId);
+    if (!kq) return;
+    dlState.activeKq = kq.id;
+    saveDl();
+    if (typeof stopTTS === 'function') stopTTS();
+    const appEl = document.getElementById('app');
+    if (appEl) appEl.classList.remove('wide-view');
+    if (typeof currentView !== 'undefined') currentView = { type: 'kq', id: kq.id };
+    const sb = document.getElementById('sidebar');
+    if (sb) sb.classList.remove('open');
+    if (typeof renderNav === 'function') renderNav();
+    window.renderKeyQuestionsPage(kq.id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  window.selectDebateKq = function (kqId) {
-    dlState.activeKq = kqId;
-    saveDl();
-    if (typeof renderExams === 'function') renderExams('ALL');
+  window.openDebateLab = function (kqId) {
+    window.openKeyQuestions(kqId);
   };
+
+  function rerenderActiveKq(kqId) {
+    window.renderKeyQuestionsPage(kqId);
+    if (typeof renderNav === 'function') renderNav();
+  }
 
   window.sortDebateCard = function (kqId, cardId, choice) {
     if (!dlState.sorted[kqId]) dlState.sorted[kqId] = {};
     dlState.sorted[kqId][cardId] = choice;
-    const kq = getKqs().find(k => k.id === kqId);
+    const kq = findKq(kqId);
     if (kq && kq.debateLab && Array.isArray(kq.debateLab.cards)) {
       const allSorted = kq.debateLab.cards.every(c => dlState.sorted[kqId][c.id]);
       if (allSorted) dlState.completed[kqId] = true;
     }
     saveDl();
-    if (typeof renderExams === 'function') renderExams('ALL');
+    rerenderActiveKq(kqId);
   };
 
   window.resetDebateSort = function (kqId) {
@@ -5652,13 +5737,13 @@ function renderVietnamMap() {
     delete dlState.clincher[kqId];
     delete dlState.completed[kqId];
     saveDl();
-    if (typeof renderExams === 'function') renderExams('ALL');
+    rerenderActiveKq(kqId);
   };
 
   window.pickDebateClincher = function (kqId, clId) {
     dlState.clincher[kqId] = clId;
     saveDl();
-    if (typeof renderExams === 'function') renderExams('ALL');
+    rerenderActiveKq(kqId);
   };
 
   window.saveDebateDraft = function (kqId, val) {
@@ -5672,7 +5757,7 @@ function renderVietnamMap() {
   };
 
   window.appendDebateStem = function (kqId, stemIdx) {
-    const kq = getKqs().find(k => k.id === kqId);
+    const kq = findKq(kqId);
     const ta = document.getElementById('dlDraftArea');
     if (!kq || !kq.debateLab || !ta) return;
     const stem = (kq.debateLab.stems || [])[stemIdx] || '';
@@ -5686,37 +5771,178 @@ function renderVietnamMap() {
   window.toggleDebateModel = function (kqId) {
     dlState.showModel[kqId] = !dlState.showModel[kqId];
     saveDl();
-    if (typeof renderExams === 'function') renderExams('ALL');
+    rerenderActiveKq(kqId);
   };
 
-  window.renderDebateLabView = function () {
-    const kqs = getKqs();
-    if (!kqs.length) {
-      return '<div class="prose-card"><p>Key Question Debate Labs are loading...</p></div>';
+  /* Subsidiary Focus Point handlers */
+  window.toggleSubQ = function (kqId, sqId) {
+    const key = kqId + ':' + sqId;
+    dlState.sqOpen[key] = !dlState.sqOpen[key];
+    saveDl();
+    rerenderActiveKq(kqId);
+  };
+
+  window.toggleSqPoint = function (kqId, sqId, ptIdx) {
+    const key = kqId + ':' + sqId;
+    if (!dlState.sqChecked[key]) dlState.sqChecked[key] = {};
+    dlState.sqChecked[key][ptIdx] = !dlState.sqChecked[key][ptIdx];
+    saveDl();
+    rerenderActiveKq(kqId);
+  };
+
+  window.sortSqCard = function (kqId, sqId, cardId, choice) {
+    const key = kqId + ':' + sqId;
+    if (!dlState.sqSorted[key]) dlState.sqSorted[key] = {};
+    dlState.sqSorted[key][cardId] = choice;
+    saveDl();
+    rerenderActiveKq(kqId);
+  };
+
+  window.saveSqDraft = function (kqId, sqId, val) {
+    const key = kqId + ':' + sqId;
+    dlState.sqDrafts[key] = val;
+    saveDl();
+    const wc = document.getElementById('sqWc_' + sqId);
+    if (wc) {
+      const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+      wc.textContent = words + ' words · Saved automatically';
     }
-    const kq = getActiveKqObj();
+  };
+
+  window.appendSqStem = function (kqId, sqId, stemIdx) {
+    const kq = findKq(kqId);
+    const sq = (kq && kq.subsidiaryQuestions || []).find(x => x.id === sqId);
+    const ta = document.getElementById('sqTa_' + sqId);
+    if (!sq || !ta) return;
+    const stem = (sq.stems || [])[stemIdx] || '';
+    if (!stem) return;
+    const cur = ta.value;
+    ta.value = cur ? (cur.replace(/\s+$/, '') + ' ' + stem) : stem;
+    ta.focus();
+    window.saveSqDraft(kqId, sqId, ta.value);
+  };
+
+  window.toggleSqModel = function (kqId, sqId) {
+    const key = kqId + ':' + sqId;
+    dlState.sqShowModel[key] = !dlState.sqShowModel[key];
+    saveDl();
+    rerenderActiveKq(kqId);
+  };
+
+  function renderSubQBody(kq, sq) {
+    const key = kq.id + ':' + sq.id;
+    const draftVal = dlState.sqDrafts[key] || '';
+    const draftWords = draftVal.trim() ? draftVal.trim().split(/\s+/).length : 0;
+    const modelOpen = !!dlState.sqShowModel[key];
+
+    if (sq.marks === '4m') {
+      const pts = Array.isArray(sq.points) ? sq.points : [];
+      const chk = dlState.sqChecked[key] || {};
+      const tickedCnt = pts.filter((_, i) => chk[i]).length;
+      return `
+        <div class="sq-body">
+          <p class="sq-tip"><strong>4-Mark Strategy:</strong> ${escDl(sq.examTip || 'Recall 4 crisp, specific facts cleanly. Tick off the mark-scheme points you covered below.')}</p>
+          <textarea id="sqTa_${escDl(sq.id)}" class="dl-textarea" rows="3" placeholder="Jot 4 crisp factual points here before checking the bank..." oninput="saveSqDraft('${escDl(kq.id)}','${escDl(sq.id)}', this.value)">${escDl(draftVal)}</textarea>
+          <div class="sq-subhead">
+            <span>Verified Mark-Scheme Bank (${pts.length} valid points exist)</span>
+            <span class="sq-4m-score ${tickedCnt >= 4 ? 'full' : ''}">${Math.min(4, tickedCnt)} / 4 marks ticked${tickedCnt >= 4 ? ' ✓' : ''}</span>
+          </div>
+          <div class="sq-4m-list">
+            ${pts.map((pt, i) => `
+              <button type="button" class="sq-4m-pt ${chk[i] ? 'checked' : ''}" onclick="toggleSqPoint('${escDl(kq.id)}','${escDl(sq.id)}',${i})">
+                <span class="sq-4m-box">${chk[i] ? '✓' : ''}</span>
+                <span>${escDl(pt)}</span>
+              </button>`).join('')}
+          </div>
+          <div class="dl-draft-foot">
+            <span id="sqWc_${escDl(sq.id)}" style="font-size:12px;color:var(--text-muted);">${draftWords} words · Saved automatically</span>
+            <button type="button" class="pill-btn primary" onclick="toggleSqModel('${escDl(kq.id)}','${escDl(sq.id)}')">${modelOpen ? 'Hide' : 'Show'} 4/4 Model Answer</button>
+          </div>
+          ${modelOpen ? `<div class="dl-model-box"><div class="dl-model-tag">Level 4/4 Model Answer</div><p style="margin:6px 0 0;line-height:1.6;">${escDl(sq.modelAnswer || '')}</p></div>` : ''}
+        </div>`;
+    }
+
+    if (sq.marks === '6m') {
+      const chains = Array.isArray(sq.chains) ? sq.chains : [];
+      return `
+        <div class="sq-body">
+          <p class="sq-tip"><strong>6-Mark Strategy:</strong> ${escDl(sq.examTip || 'Explain 2–3 distinct causes fully using Cause → Evidence → Consequence.')}</p>
+          <div class="sq-chains-grid">
+            ${chains.map((ch, idx) => `
+              <div class="sq-chain-card">
+                <div class="sq-chain-num">Reason ${idx + 1}: ${escDl(ch.cause)}</div>
+                <div><strong>Evidence:</strong> ${escDl(ch.evidence)}</div>
+                <div class="sq-chain-link"><strong>Exam Link:</strong> ${escDl(ch.link)}</div>
+              </div>`).join('')}
+          </div>
+          <textarea id="sqTa_${escDl(sq.id)}" class="dl-textarea" rows="4" placeholder="Write 2 explained paragraphs linking Cause -> Evidence -> Outcome..." oninput="saveSqDraft('${escDl(kq.id)}','${escDl(sq.id)}', this.value)">${escDl(draftVal)}</textarea>
+          <div class="dl-draft-foot">
+            <span id="sqWc_${escDl(sq.id)}" style="font-size:12px;color:var(--text-muted);">${draftWords} words · Saved automatically</span>
+            <button type="button" class="pill-btn primary" onclick="toggleSqModel('${escDl(kq.id)}','${escDl(sq.id)}')">${modelOpen ? 'Hide' : 'Show'} 6/6 Model Answer</button>
+          </div>
+          ${modelOpen ? `<div class="dl-model-box"><div class="dl-model-tag">6/6 Explained Model Answer</div><p style="margin:6px 0 0;line-height:1.6;">${escDl(sq.modelAnswer || '')}</p></div>` : ''}
+        </div>`;
+    }
+
+    /* 10m subsidiary question */
+    const cards = Array.isArray(sq.cards) ? sq.cards : [];
+    const sMap = dlState.sqSorted[key] || {};
+    const sDone = cards.filter(c => sMap[c.id]).length;
+    const stemsHtml = (sq.stems || []).map((st, idx) =>
+      `<button type="button" class="dl-stem-chip" onclick="appendSqStem('${escDl(kq.id)}','${escDl(sq.id)}',${idx})">+ ${escDl(st)}</button>`
+    ).join('');
+
+    return `
+      <div class="sq-body">
+        ${sq.examPrompt ? `<div class="dl-prompt-box" style="margin:0 0 12px;"><div class="dl-prompt-label">10-Mark Exam Framing</div><div class="dl-prompt-text">${escDl(sq.examPrompt)}</div></div>` : ''}
+        <div class="sq-subhead">
+          <span>Sort Evidence (${sDone}/${cards.length} sorted)</span>
+          <span>${escDl(sq.sideALabel)} vs. ${escDl(sq.sideBLabel)}</span>
+        </div>
+        <div class="dl-cards-grid sq-cards-grid">
+          ${cards.map((card, i) => {
+            const picked = sMap[card.id] || '';
+            const match = picked && picked === card.best;
+            const bestText = card.best === 'A' ? sq.sideALabel : sq.sideBLabel;
+            return `
+              <div class="dl-card ${picked ? (match ? 'is-matched' : 'is-nuance') : ''}">
+                <div class="dl-card-head">
+                  <span class="dl-card-num">Evidence ${i + 1} of ${cards.length}</span>
+                  ${picked ? `<span class="dl-card-status ${match ? 'match' : 'alt'}">${match ? '✓ Best Fit' : '◆ Alternative'}</span>` : '<span class="dl-card-status idle">Sort card</span>'}
+                </div>
+                <div class="dl-card-fact">${escDl(card.fact)}</div>
+                <div class="dl-sort-btns cols-2">
+                  <button type="button" class="dl-sort-btn ${picked === 'A' ? 'selected side-a' : ''}" onclick="sortSqCard('${escDl(kq.id)}','${escDl(sq.id)}','${escDl(card.id)}','A')">${escDl(sq.sideALabel)}</button>
+                  <button type="button" class="dl-sort-btn ${picked === 'B' ? 'selected side-b' : ''}" onclick="sortSqCard('${escDl(kq.id)}','${escDl(sq.id)}','${escDl(card.id)}','B')">${escDl(sq.sideBLabel)}</button>
+                </div>
+                ${picked ? `<div class="dl-feedback ${match ? 'match' : 'alt'}"><div><strong>Best Fit:</strong> ${escDl(bestText)}</div><div style="margin-top:3px;">${escDl(card.explain)}</div></div>` : ''}
+              </div>`;
+          }).join('')}
+        </div>
+        <div class="dl-stems-wrap" style="margin-top:12px;">${stemsHtml}</div>
+        <textarea id="sqTa_${escDl(sq.id)}" class="dl-textarea" rows="4" placeholder="Draft your balanced judgement weighing both sides..." oninput="saveSqDraft('${escDl(kq.id)}','${escDl(sq.id)}', this.value)">${escDl(draftVal)}</textarea>
+        <div class="dl-draft-foot">
+          <span id="sqWc_${escDl(sq.id)}" style="font-size:12px;color:var(--text-muted);">${draftWords} words · Saved automatically</span>
+          <button type="button" class="pill-btn primary" onclick="toggleSqModel('${escDl(kq.id)}','${escDl(sq.id)}')">${modelOpen ? 'Hide' : 'Reveal'} Level 5 Model Conclusion</button>
+        </div>
+        ${modelOpen ? `<div class="dl-model-box"><div class="dl-model-tag">Level 5 Model Conclusion</div><p style="margin:6px 0 0;line-height:1.6;">${escDl(sq.modelConclusion || '')}</p></div>` : ''}
+      </div>`;
+  }
+
+  window.renderKeyQuestionsPage = function (kqId) {
+    const kq = findKq(kqId);
+    const appEl = document.getElementById('app');
+    if (!kq || !appEl) return;
+
+    const crumbEl = document.getElementById('crumb');
+    if (crumbEl) crumbEl.textContent = getKqNavLabel(kq);
+
     const lab = kq.debateLab || {};
     const cards = Array.isArray(lab.cards) ? lab.cards : [];
     const sortedMap = dlState.sorted[kq.id] || {};
     const sortedCount = cards.filter(c => sortedMap[c.id]).length;
     const matchedCount = cards.filter(c => sortedMap[c.id] === c.best).length;
     const pct = cards.length ? Math.round((sortedCount / cards.length) * 100) : 0;
-
-    const irKqs = kqs.filter(k => k.group === 'IR');
-    const gerKqs = kqs.filter(k => k.group === 'GER');
-    const doneTotal = kqs.filter(k => dlState.completed[k.id]).length;
-
-    function renderGroupPills(list) {
-      return list.map(item => {
-        const active = item.id === kq.id;
-        const done = !!dlState.completed[item.id];
-        return `<button type="button" class="dl-kq-pill ${active ? 'active' : ''} ${done ? 'done' : ''}" onclick="selectDebateKq('${escDl(item.id)}')">
-          <span class="dl-kq-code">${escDl(item.id)}</span>
-          <span class="dl-kq-name">${escDl(item.shortTitle)}</span>
-          ${done ? '<span class="dl-kq-check" title="Evidence sorted">✓</span>' : ''}
-        </button>`;
-      }).join('');
-    }
 
     const cardsHtml = cards.map((card, idx) => {
       const picked = sortedMap[card.id] || '';
@@ -5762,58 +5988,56 @@ function renderVietnamMap() {
     const stemsHtml = (lab.stems || []).map((st, sIdx) =>
       `<button type="button" class="dl-stem-chip" onclick="appendDebateStem('${escDl(kq.id)}',${sIdx})">+ ${escDl(st)}</button>`
     ).join('');
-
-    const subtopicChips = (kq.subtopics || []).map(sid =>
-      `<button type="button" class="pill-btn" style="padding:5px 10px;font-size:12px;" onclick="openSubtopic('${escDl(sid)}','notes')">Review ${escDl(sid)} Notes →</button>`
-    ).join('');
-
     const modelOpen = !!dlState.showModel[kq.id];
 
-    return `
-      <div class="prose-card dl-shell" id="ttsTarget">
-        <div class="dl-top-meta">
-          <div>
-            <div class="dl-kicker">CAMBRIDGE IGCSE 0977 · EVALUATIVE EXAM THINKING LAB</div>
-            <h1 style="margin:4px 0 4px;font-size:1.45em;">Key Question Debates &amp; Evidence Sorter</h1>
-            <p style="margin:0;color:var(--text-muted);font-size:.92em;">Sort core syllabus evidence into competing arguments, choose the comparative clincher, and write your own Level 5 conclusion across all 10 official Key Questions.</p>
-          </div>
-          <div class="dl-progress-pill">${doneTotal} / ${kqs.length} Key Questions Completed</div>
-        </div>
-
-        <div class="dl-selector-section">
-          <div class="dl-group-label">International Relations Core (1919–1989)</div>
-          <div class="dl-kq-grid">${renderGroupPills(irKqs)}</div>
-          <div class="dl-group-label" style="margin-top:10px;">Depth Study B: Germany (1918–1945)</div>
-          <div class="dl-kq-grid">${renderGroupPills(gerKqs)}</div>
-        </div>
-
-        <div class="kq-banner" style="margin-top:16px;">
-          <div class="kq-banner-top">
-            <span class="kq-badge">${escDl(kq.codeLabel)}</span>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">${subtopicChips}</div>
-          </div>
-          <h2 class="kq-title">${escDl(kq.question)}</h2>
-          ${kq.altWording ? `<div class="kq-alt">${escDl(kq.altWording)}</div>` : ''}
-          <details class="sa-acc" style="margin-top:10px;" open>
-            <summary>Official CIE 0977 Focus Points (${(kq.focusPoints || []).length})</summary>
-            <div class="sa-acc-body">
-              <ul class="kq-fp-list">${(kq.focusPoints || []).map(fp => `<li>${escDl(fp)}</li>`).join('')}</ul>
+    const subQs = Array.isArray(kq.subsidiaryQuestions) ? kq.subsidiaryQuestions : [];
+    const subQsHtml = subQs.map((sq, idx) => {
+      const isOpen = !!dlState.sqOpen[kq.id + ':' + sq.id];
+      const badgeCls = sq.marks === '10m' ? 'skill-10m' : (sq.marks === '6m' ? 'skill-6m' : 'skill-4m');
+      const badgeLbl = sq.marks === '10m' ? '10m · Evaluate' : (sq.marks === '6m' ? '6m · Explain' : '4m · Describe');
+      return `
+        <div class="sq-card ${isOpen ? 'open' : ''}">
+          <div class="sq-card-head">
+            <div class="sq-card-meta">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                <span class="skill-pill ${badgeCls}">${badgeLbl}</span>
+                <span class="sq-focus-num">Focus Point ${idx + 1}</span>
+              </div>
+              <h3 class="sq-q-title">${escDl(sq.question)}</h3>
+              ${sq.angle ? `<div class="sq-q-angle">${escDl(sq.angle)}</div>` : ''}
             </div>
-          </details>
-        </div>
+            <button type="button" class="pill-btn ${isOpen ? '' : 'primary'} sq-explore-btn" onclick="toggleSubQ('${escDl(kq.id)}','${escDl(sq.id)}')">${isOpen ? 'Close ↑' : 'Explore & Answer →'}</button>
+          </div>
+          ${isOpen ? renderSubQBody(kq, sq) : ''}
+        </div>`;
+    }).join('');
 
-        <div class="dl-prompt-box">
-          <div class="dl-prompt-label">10-Mark Evaluative Question</div>
+    /* Bottom navigation flow: Back to capstone unit -> Next topic unit */
+    const subs = (window.APP_DATA && window.APP_DATA.subtopics) || [];
+    const capSub = subs.find(s => s.id === kq.capstoneSubtopic);
+    const capIdx = capSub ? subs.indexOf(capSub) : -1;
+    const nextSub = (capIdx >= 0 && capIdx + 1 < subs.length) ? subs[capIdx + 1] : null;
+
+    appEl.innerHTML = `
+      <div class="kq-hero-head">
+        <div class="kq-hero-kicker">${escDl(kq.codeLabel)} · 10-MARK OVERVIEW &amp; FOCUS POINTS</div>
+        <h1 class="kq-hero-title">${escDl(kq.question)}</h1>
+        ${kq.altWording ? `<div class="kq-alt" style="margin-top:4px;">${escDl(kq.altWording)}</div>` : ''}
+      </div>
+
+      <div class="prose-card dl-shell" id="ttsTarget">
+        <div class="dl-prompt-box" style="margin-top:0;">
+          <div class="dl-prompt-label">Main Key Question (10-Mark Exam Framing)</div>
           <div class="dl-prompt-text">${escDl(lab.examPrompt || kq.question)}</div>
         </div>
 
-        <div class="dl-stage">
+        <div class="dl-stage" style="border-top:none;padding-top:6px;margin-top:12px;">
           <div class="dl-stage-head">
             <div>
               <h3 style="margin:0;">Step 1 · Sort the Evidence (${sortedCount}/${cards.length} sorted${sortedCount ? ` · ${matchedCount} exact ${matchedCount === 1 ? 'match' : 'matches'}` : ''})</h3>
               <div style="font-size:.86em;color:var(--text-muted);margin-top:2px;">Assign each historical fact to the side it supports — or flag facts that cut both ways.</div>
             </div>
-            <button type="button" class="pill-btn" style="font-size:12px;padding:5px 11px;" onclick="resetDebateSort('${escDl(kq.id)}')">Reset Lab</button>
+            <button type="button" class="pill-btn" style="font-size:12px;padding:5px 11px;" onclick="resetDebateSort('${escDl(kq.id)}')">Reset</button>
           </div>
           <div class="dl-bar-track"><div class="dl-bar-fill" style="width:${pct}%"></div></div>
           <div class="dl-cards-grid">${cardsHtml}</div>
@@ -5827,7 +6051,7 @@ function renderVietnamMap() {
 
         <div class="dl-stage">
           <h3 style="margin:0 0 4px;">Step 3 · Write Your Own 10-Mark Conclusion</h3>
-          <p style="margin:0 0 8px;font-size:.88em;color:var(--text-muted);">Tap a Grade 9 stem to start, weigh the strongest evidence from both columns, and state why one factor/side matters most.</p>
+          <p style="margin:0 0 8px;font-size:.88em;color:var(--text-muted);">Tap a Grade 9 stem to start, weigh the strongest evidence from both sides, and explain which argument carries greater weight.</p>
           <div class="dl-stems-wrap">${stemsHtml}</div>
           <textarea id="dlDraftArea" class="dl-textarea" rows="5" placeholder="Draft your balanced judgement here..." oninput="saveDebateDraft('${escDl(kq.id)}', this.value)">${escDl(draftVal)}</textarea>
           <div class="dl-draft-foot">
@@ -5840,6 +6064,20 @@ function renderVietnamMap() {
               <p style="margin:6px 0 0;line-height:1.6;">${escDl(lab.modelConclusion || '')}</p>
             </div>` : ''}
         </div>
+      </div>
+
+      <div class="prose-card" style="margin-top:20px;">
+        <div style="margin-bottom:14px;">
+          <div class="dl-kicker">OFFICIAL CIE 0977 SUBSIDIARY QUESTIONS</div>
+          <h2 style="margin:4px 0 4px;font-size:1.35em;">Subsidiary Focus Point Questions (${subQs.length})</h2>
+          <p style="margin:0;color:var(--text-muted);font-size:.91em;">Explore each focus point beneath the main Key Question at its natural exam mark tariff (4m Describe, 6m Explain, or 10m Evaluate).</p>
+        </div>
+        <div class="sq-list">${subQsHtml}</div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;margin-top:24px;gap:10px;flex-wrap:wrap;">
+        ${capSub ? `<button type="button" class="pill-btn" onclick="openSubtopic('${escDl(capSub.id)}')">← ${escDl(capSub.code)}: ${escDl(capSub.shortTitle)}</button>` : '<span></span>'}
+        ${nextSub ? `<button type="button" class="pill-btn primary" onclick="openSubtopic('${escDl(nextSub.id)}')">Next: ${escDl(nextSub.code)}: ${escDl(nextSub.shortTitle)} →</button>` : `<button type="button" class="pill-btn primary" onclick="openView('dashboard')">Return to Revision Dashboard →</button>`}
       </div>`;
   };
 
@@ -5855,7 +6093,6 @@ function renderVietnamMap() {
     window.filterRecall(input ? input.value : '');
   };
 
-  const _origFilterRecall = window.filterRecall;
   window.filterRecall = function (q) {
     const term = (q || '').trim().toLowerCase();
     const skill = window._igRecallSkill || 'ALL';
@@ -5922,17 +6159,63 @@ function renderVietnamMap() {
     window.filterRecall(searchEl ? searchEl.value : '');
   }
 
+  function injectSidebarKeyQuestions() {
+    const nav = document.getElementById('navBody');
+    const kqs = getKqs();
+    if (!nav || !kqs.length) return;
+    kqs.forEach(kq => {
+      const capId = kq.capstoneSubtopic;
+      if (!capId) return;
+      const capBtn = Array.from(nav.querySelectorAll('.sub-btn')).find(btn => {
+        const oc = btn.getAttribute('onclick') || '';
+        return oc.indexOf("'" + capId + "'") >= 0;
+      });
+      if (!capBtn) return;
+      const btn = document.createElement('button');
+      const active = typeof currentView !== 'undefined' && currentView.type === 'kq' && currentView.id === kq.id;
+      const done = !!dlState.completed[kq.id];
+      btn.className = 'sub-btn kq-nav-btn' + (active ? ' active' : '');
+      btn.setAttribute('onclick', "openKeyQuestions('" + kq.id + "')");
+      btn.innerHTML = `<span>◆ ${escDl(getKqNavLabel(kq))}</span><span class="rag-dot ${done ? 'green' : ''}"></span>`;
+      capBtn.insertAdjacentElement('afterend', btn);
+    });
+  }
+
+  function patchCapstoneFooter(subtopicId) {
+    const kq = getKqs().find(k => k.capstoneSubtopic === subtopicId);
+    if (!kq) return;
+    const footerBtns = document.querySelectorAll('#app > div:last-child > button.pill-btn.primary');
+    footerBtns.forEach(btn => {
+      const oc = btn.getAttribute('onclick') || '';
+      if (oc.indexOf('openSubtopic') >= 0) {
+        btn.setAttribute('onclick', "openKeyQuestions('" + kq.id + "')");
+        btn.textContent = getKqNavLabel(kq) + ' →';
+      }
+    });
+  }
+
   window.attachIgcseDebateHooks = function () {
+    if (typeof window.renderNav === 'function' && !window.renderNav._igKqWrapped) {
+      const prevRenderNav = window.renderNav;
+      const wrappedNav = function () {
+        prevRenderNav.apply(this, arguments);
+        injectSidebarKeyQuestions();
+      };
+      wrappedNav._igKqWrapped = true;
+      window.renderNav = wrappedNav;
+    }
+
     if (typeof window.renderSubtopic === 'function' && !window.renderSubtopic._igDebateWrapped) {
       const prevRenderSubtopic = window.renderSubtopic;
-      const wrapped = function (id) {
+      const wrappedSub = function (id) {
         prevRenderSubtopic.apply(this, arguments);
         if (typeof currentTab !== 'undefined' && currentTab === 'recall') {
           enhanceComprehensionUi(id);
         }
+        patchCapstoneFooter(id);
       };
-      wrapped._igDebateWrapped = true;
-      window.renderSubtopic = wrapped;
+      wrappedSub._igDebateWrapped = true;
+      window.renderSubtopic = wrappedSub;
     }
   };
 })();
@@ -7538,6 +7821,22 @@ function renderIgcsePeriodGallery(filteredSubs) {
         </div>`;
       }).join('');
 
+      const kqsForCh = (window.APP_DATA && Array.isArray(window.APP_DATA.keyQuestions))
+        ? window.APP_DATA.keyQuestions.filter(k => (k.subtopics || []).some(sid => ch.codes.includes(sid)))
+        : [];
+      const kqCardsHtml = kqsForCh.map(k => {
+        const lbl = k.id === 'G3A' ? 'G3(a)' : (k.id === 'G3B' ? 'G3(b)' : k.id);
+        return `<div class="monarch-unit-item" style="border-left-color:#8c6229" onclick="openKeyQuestions('${k.id}')">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge" style="background:rgba(140,98,41,0.16);color:#8c6229">◆ ${lbl} &middot; Key Questions</span>
+            </div>
+            <h4>${k.question}</h4>
+          </div>
+          <div class="topic-meta" style="margin-top:4px;"><span>10m Debate + Focus Points</span><span><strong>Explore →</strong></span></div>
+        </div>`;
+      }).join('');
+
       drawerHtml = `<div class="monarch-drawer" id="osh-monarch-drawer">
         <div class="monarch-drawer-head">
           <div>
@@ -7546,7 +7845,7 @@ function renderIgcsePeriodGallery(filteredSubs) {
           </div>
           <button class="pill-btn" onclick="selectIgcsePeriod(null)">Close Chapter</button>
         </div>
-        <div class="monarch-unit-grid">${unitsHtml}</div>
+        <div class="monarch-unit-grid">${unitsHtml}${kqCardsHtml}</div>
       </div>`;
     }
   }
