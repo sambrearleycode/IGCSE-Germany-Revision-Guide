@@ -1016,6 +1016,7 @@ body {
 }
 @media (max-width:760px) { .sq-ev-chip { flex:1 1 100%; min-width:0; } }
 .sq-ev-chip.selected { border-color:#8c6229; background:rgba(140,98,41,.13); box-shadow:0 0 0 2px rgba(140,98,41,.22); }
+.sq-ev-chip.awaiting { border-color:#8c6229; border-style:dashed; }
 .sq-ev-chip.matched { opacity:.55; cursor:default; border-style:dashed; }
 .sq-ev-tag {
   font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:#8c6229;
@@ -1039,15 +1040,19 @@ body {
   background:var(--surface-2); border:1.5px solid var(--border); border-radius:10px; padding:11px 12px;
   cursor:pointer; display:flex; flex-direction:column; gap:6px;
 }
-@media (max-width:860px) { .sq-pt-card { flex:1 1 100%; min-width:0; } }
+.sq-pt-grid.cols-2 .sq-pt-card { flex:0 1 calc(50% - 5px); }
+@media (max-width:860px) { .sq-pt-card, .sq-pt-grid.cols-2 .sq-pt-card { flex:1 1 100%; min-width:0; } }
 .sq-pt-card.awaiting { border-color:#8c6229; border-style:dashed; }
+.sq-pt-card.selected { border-color:#8c6229; background:rgba(140,98,41,.13); box-shadow:0 0 0 2px rgba(140,98,41,.22); }
 .sq-pt-card.matched { border-color:#1d4d3e; background:rgba(29,77,62,.09); cursor:default; border-left:4px solid #1d4d3e; }
 .sq-pt-top { display:flex; justify-content:space-between; align-items:center; gap:6px; }
 .sq-pt-title { font-family:'Plus Jakarta Sans', var(--font-family); font-weight:800; font-size:.96em; color:var(--text); }
 .sq-pt-status { font-size:10.5px; font-weight:800; text-transform:uppercase; color:var(--text-muted); white-space:nowrap; }
 .sq-pt-card.matched .sq-pt-status { color:#1d4d3e; }
+.sq-pt-card.selected .sq-pt-status { color:#8c6229; }
 .sq-pt-card.awaiting .sq-pt-status { color:#8c6229; }
 [data-theme="dark"] .sq-pt-card.matched .sq-pt-status { color:#8cd1ba; }
+[data-theme="dark"] .sq-pt-card.selected .sq-pt-status { color:#e2c785; }
 .sq-pt-ev { font-size:.86em; line-height:1.42; color:var(--text); }
 .sq-pt-placeholder { font-size:.83em; font-style:italic; color:var(--text-muted); line-height:1.4; }
 
@@ -2675,7 +2680,7 @@ input[type="range"]::-moz-range-thumb {
   </div>
 </div>
 
-<script src="igcse_data.js?v=20261206f"></script>
+<script src="igcse_data.js?v=20261206k"></script>
 <script>
 const APP_DATA = window.APP_DATA;
 
@@ -2736,7 +2741,6 @@ function renderNav() {
     { type:'progress', icon:'', label:'Progress, Timer & Trophies' },
     { type:'timeline', icon:'', label:'Master Timeline (1918–1989)' },
     { type:'maps', icon:'', label:'Interactive Maps' },
-    { type:'historiography', icon:'', label:'Grade 9 Model Answers' },
     ...(Array.isArray(APP_DATA.glossaryItems) && APP_DATA.glossaryItems.length ? [{ type:'glossary', icon:'', label:'Glossary & Who\'s Who' }] : []),
     ...(Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length ? [{ type:'resources', icon:'', label:'Additional Resources & Log' }] : []),
     { type:'exams', icon:'', label:'Exam Skills & Past Questions' },
@@ -3130,7 +3134,7 @@ function openView(type) {
   else if (type === 'cwmap') renderCwMap();
   else if (type === 'koreamap') renderKoreaMap();
   else if (type === 'vietnammap') renderVietnamMap();
-  else if (type === 'historiography') renderHistoriography();
+  else if (type === 'historiography') { igExamTab = 'p4'; igP4SubTab = 'models'; renderExams('ALL'); }
   else if (type === 'glossary') renderGlossary();
   else if (type === 'resources') renderResources();
   else if (type === 'exams') renderExams();
@@ -4864,6 +4868,7 @@ function renderExams(filterYr = 'ALL') {
 /* IGCSE 0977 Tabbed Exam Skills Renderer (Paper 1, Paper 2 Sample Papers, Paper 4, Studio & Bank) */
 let igExamTab = 'p1';
 let igP2SubTab = 'overview';
+let igP4SubTab = 'guide';
 
 function setIgExamTab(tab) {
   igExamTab = tab;
@@ -4871,6 +4876,10 @@ function setIgExamTab(tab) {
 }
 function setIgP2SubTab(sub) {
   igP2SubTab = sub;
+  renderExams('ALL');
+}
+function setIgP4SubTab(sub) {
+  igP4SubTab = sub;
   renderExams('ALL');
 }
 
@@ -5160,6 +5169,33 @@ function renderPaper2Bank(bank) {
     </div>`;
 }
 
+function renderPaper4Section() {
+  const subBar = `
+    <div class="ps-type-bar" style="margin:0 0 14px;">
+      <button class="ps-type-btn ${igP4SubTab==='guide'?'active':''}" onclick="setIgP4SubTab('guide')"> Paper 4 Guide (15 &amp; 25m)</button>
+      <button class="ps-type-btn ${igP4SubTab==='models'?'active':''}" onclick="setIgP4SubTab('models')">★ Grade 9 Model Answers</button>
+    </div>`;
+
+  if (igP4SubTab === 'models') {
+    return subBar + `
+      <div class="prose-card" id="ttsTarget">
+        <span class="badge" style="margin-bottom:6px;">Cambridge IGCSE 0977 · Grade 9 Exemplar Essays</span>
+        <h1 style="margin:0 0 12px;font-size:1.5em;">Grade 9 Model Essays (Paper 4b &amp; Paper 1)</h1>
+        <h3>Paper 4 Part (b) (25 Marks): Multi-Facet Strategy &amp; Full Level 5 Model</h3>
+        ${APP_DATA.historiographyY12 || ''}
+        <hr style="border:none;border-top:1px solid var(--border);margin:26px 0;">
+        <h3>Paper 1 (10 Marks): International Relations Model Essays (Themes 3 &amp; 5)</h3>
+        ${APP_DATA.historiographyY13 || ''}
+      </div>`;
+  }
+
+  return subBar + renderPaperSection(
+    APP_DATA.igcseSkills && APP_DATA.igcseSkills.paper4,
+    'Cambridge IGCSE 0977/04 · 1 Hour · 40 Marks (30%)',
+    'Paper 4: Alternative to Coursework — Germany (15 &amp; 25 Marks)'
+  );
+}
+
 function renderExams(filterYr = 'ALL') {
   document.getElementById('crumb').textContent = 'Cambridge IGCSE 0977 — Exam Skills & Sample Papers';
   const tabsBar = `
@@ -5184,7 +5220,7 @@ function renderExams(filterYr = 'ALL') {
     return;
   }
   if (igExamTab === 'p4') {
-    document.getElementById('app').innerHTML = tabsBar + renderPaperSection(APP_DATA.igcseSkills && APP_DATA.igcseSkills.paper4, 'Cambridge IGCSE 0977/04 · 1 Hour · 40 Marks (30%)', 'Paper 4: Alternative to Coursework — Germany (15 &amp; 25 Marks)');
+    document.getElementById('app').innerHTML = tabsBar + renderPaper4Section();
     return;
   }
 
@@ -5818,7 +5854,7 @@ function renderVietnamMap() {
     sqSorted: {},
     sqShowModel: {}
   };
-  let ephemSelectedEv = {}; // { [kqId:sqId]: pairId }
+  let ephemSelectedPt = {}; // { [kqId:sqId]: pairId }
   let ephemMatchHint = {};  // { [kqId:sqId]: { text, ok } }
 
   try {
@@ -6179,34 +6215,34 @@ function renderVietnamMap() {
     rerenderActiveKq(kqId);
   };
 
-  /* 4m Analytical Point <-> Supporting Evidence Matching handlers */
-  window.selectSqEvidence = function (kqId, sqId, pairId) {
+  /* 4m Analytical Point <-> Supporting Evidence Matching handlers (Point-first flow) */
+  window.selectSqPoint = function (kqId, sqId, pairId) {
     const key = kqId + ':' + sqId;
     const matches = dlState.sqMatches[key] || {};
-    const alreadyMatched = Object.values(matches).includes(pairId);
-    if (alreadyMatched) return;
-    ephemSelectedEv[key] = (ephemSelectedEv[key] === pairId) ? null : pairId;
+    if (matches[pairId]) return;
+    ephemSelectedPt[key] = (ephemSelectedPt[key] === pairId) ? null : pairId;
     delete ephemMatchHint[key];
     rerenderActiveKq(kqId);
   };
 
-  window.matchSqPoint = function (kqId, sqId, targetPairId) {
+  window.matchSqEvidence = function (kqId, sqId, evPairId) {
     const key = kqId + ':' + sqId;
     if (!dlState.sqMatches[key]) dlState.sqMatches[key] = {};
-    if (dlState.sqMatches[key][targetPairId]) return;
-    const selEvId = ephemSelectedEv[key];
-    if (!selEvId) {
-      ephemMatchHint[key] = { ok: false, text: 'First pick a piece of historical evidence above, then click the analytical point it supports.' };
+    const alreadyMatched = Object.values(dlState.sqMatches[key]).includes(evPairId);
+    if (alreadyMatched) return;
+    const selPtId = ephemSelectedPt[key];
+    if (!selPtId) {
+      ephemMatchHint[key] = { ok: false, text: 'First select an analytical point above, then click the supporting evidence below that proves it.' };
       rerenderActiveKq(kqId);
       return;
     }
-    if (selEvId === targetPairId) {
-      dlState.sqMatches[key][targetPairId] = selEvId;
-      ephemSelectedEv[key] = null;
-      ephemMatchHint[key] = { ok: true, text: '✓ Exact match — you linked the analytical point to its supporting historical evidence.' };
+    if (selPtId === evPairId) {
+      dlState.sqMatches[key][selPtId] = evPairId;
+      ephemSelectedPt[key] = null;
+      ephemMatchHint[key] = { ok: true, text: '✓ Exact match — you proved that analytical point with concrete historical evidence.' };
       saveDl();
     } else {
-      ephemMatchHint[key] = { ok: false, text: 'Not quite — check which historical problem or policy that piece of evidence directly proves.' };
+      ephemMatchHint[key] = { ok: false, text: 'Not quite — check whether that piece of historical evidence directly proves the point you selected above.' };
     }
     rerenderActiveKq(kqId);
   };
@@ -6214,7 +6250,7 @@ function renderVietnamMap() {
   window.resetSqMatches = function (kqId, sqId) {
     const key = kqId + ':' + sqId;
     delete dlState.sqMatches[key];
-    delete ephemSelectedEv[key];
+    delete ephemSelectedPt[key];
     delete ephemMatchHint[key];
     saveDl();
     rerenderActiveKq(kqId);
@@ -6305,65 +6341,65 @@ function renderVietnamMap() {
       const pairs = Array.isArray(sq.pairs) ? sq.pairs : [];
       const matches = dlState.sqMatches[key] || {};
       const matchedCount = pairs.filter(p => matches[p.id]).length;
-      const selEv = ephemSelectedEv[key] || null;
+      const selPt = ephemSelectedPt[key] || null;
       const hint = ephemMatchHint[key] || null;
       const evDeck = shuffledPairs(pairs, kq.id + '_' + sq.id);
       const matchedEvIds = new Set(Object.values(matches));
 
       return `
         <div class="sq-body">
-          <p class="sq-tip"><strong>4-Mark Analytical Method:</strong> ${escDl(sq.examTip || 'Pair each sharp analytical point with one concrete piece of supporting evidence (4 matched pairs = 4/4).')}</p>
+          <p class="sq-tip"><strong>4-Mark Exam Rule:</strong> ${escDl(sq.examTip || 'How 4 marks work on Paper 1: give EITHER 2 descriptive points each supported with specific evidence (2 × 2 = 4 marks), OR 4 separate valid points (4 × 1 = 4 marks). You do NOT need to write 4 points each with extra detail.')}</p>
 
           <div class="sq-subhead">
-            <span>Step 1 · Select Supporting Evidence (${matchedCount}/${pairs.length} matched)</span>
+            <span>Step 1 · Select an Analytical Point (${matchedCount}/${pairs.length} matched)</span>
             <div style="display:flex;align-items:center;gap:8px;">
-              <span class="sq-4m-score ${matchedCount >= 4 ? 'full' : ''}">${Math.min(4, matchedCount)} / 4 marks ready${matchedCount >= 4 ? ' ✓' : ''}</span>
+              <span class="sq-4m-score ${matchedCount >= 2 ? 'full' : ''}">${Math.min(4, matchedCount * 2)} / 4 marks ready${matchedCount >= 2 ? ' ✓' : ''}</span>
               <button type="button" class="pill-btn" style="font-size:11.5px;padding:3px 9px;" onclick="resetSqMatches('${escDl(kq.id)}','${escDl(sq.id)}')">Reset</button>
             </div>
           </div>
 
-          <div class="sq-ev-bank">
-            ${evDeck.map(ev => {
-              const isMatched = matchedEvIds.has(ev.id);
-              const isSel = selEv === ev.id;
-              return `<button type="button" class="sq-ev-chip ${isSel ? 'selected' : ''} ${isMatched ? 'matched' : ''}" onclick="selectSqEvidence('${escDl(kq.id)}','${escDl(sq.id)}','${escDl(ev.id)}')" ${isMatched ? 'disabled' : ''}>
-                <span class="sq-ev-tag">${isMatched ? '✓ Matched' : (isSel ? 'Selected — Now Click a Point Below' : 'Evidence')}</span>
-                <span>${escDl(ev.evidence)}</span>
-              </button>`;
+          <div class="sq-pt-grid ${pairs.length === 4 ? 'cols-2' : ''}">
+            ${pairs.map(p => {
+              const matchedId = matches[p.id];
+              const matchedObj = matchedId ? pairs.find(x => x.id === matchedId) : null;
+              const isSel = !matchedObj && selPt === p.id;
+              return `<div class="sq-pt-card ${matchedObj ? 'matched' : (isSel ? 'selected' : '')}" onclick="selectSqPoint('${escDl(kq.id)}','${escDl(sq.id)}','${escDl(p.id)}')">
+                <div class="sq-pt-top">
+                  <span class="sq-pt-title">${escDl(p.point)}</span>
+                  <span class="sq-pt-status">${matchedObj ? '✓ Verified Pair' : (isSel ? 'Selected ↓' : 'Needs Evidence')}</span>
+                </div>
+                ${matchedObj
+                  ? `<div class="sq-pt-ev">${escDl(matchedObj.evidence)}</div>`
+                  : `<div class="sq-pt-placeholder">${isSel ? 'Now click the supporting historical evidence below that proves this point.' : 'Click this point first, then choose the supporting evidence below.'}</div>`}
+              </div>`;
             }).join('')}
           </div>
 
           ${hint ? `<div class="sq-match-hint ${hint.ok ? 'ok' : 'warn'}">${escDl(hint.text)}</div>` : ''}
 
           <div class="sq-subhead" style="margin-top:14px;">
-            <span>Step 2 · Click the Analytical Point Each Evidence Proves</span>
+            <span>Step 2 · Click the Supporting Evidence That Proves Your Selected Point</span>
           </div>
 
-          <div class="sq-pt-grid">
-            ${pairs.map(p => {
-              const matchedId = matches[p.id];
-              const matchedObj = matchedId ? pairs.find(x => x.id === matchedId) : null;
-              return `<div class="sq-pt-card ${matchedObj ? 'matched' : (selEv ? 'awaiting' : '')}" onclick="matchSqPoint('${escDl(kq.id)}','${escDl(sq.id)}','${escDl(p.id)}')">
-                <div class="sq-pt-top">
-                  <span class="sq-pt-title">${escDl(p.point)}</span>
-                  <span class="sq-pt-status">${matchedObj ? '✓ Verified Pair' : (selEv ? 'Match Here →' : 'Needs Evidence')}</span>
-                </div>
-                ${matchedObj
-                  ? `<div class="sq-pt-ev">${escDl(matchedObj.evidence)}</div>`
-                  : `<div class="sq-pt-placeholder">Select an evidence card above and click here to prove this point.</div>`}
-              </div>`;
+          <div class="sq-ev-bank">
+            ${evDeck.map(ev => {
+              const isMatched = matchedEvIds.has(ev.id);
+              return `<button type="button" class="sq-ev-chip ${isMatched ? 'matched' : (selPt ? 'awaiting' : '')}" onclick="matchSqEvidence('${escDl(kq.id)}','${escDl(sq.id)}','${escDl(ev.id)}')" ${isMatched ? 'disabled' : ''}>
+                <span class="sq-ev-tag">${isMatched ? '✓ Matched' : (selPt ? 'Click to Prove Point' : 'Evidence')}</span>
+                <span>${escDl(ev.evidence)}</span>
+              </button>`;
             }).join('')}
           </div>
 
           <div class="sq-subhead" style="margin-top:14px;">
-            <span>Step 3 · Write Your Own 4-Mark Paragraph (4 Points + 4 Evidence)</span>
+            <span>Step 3 · Write Your Own 4-Mark Answer (2 Developed Points = 4 Marks, or 4 Separate Points)</span>
           </div>
-          <textarea id="sqTa_${escDl(sq.id)}" class="dl-textarea" rows="3" placeholder="Combine 4 matched Point + Evidence pairs into a crisp 4-mark answer..." oninput="saveSqDraft('${escDl(kq.id)}','${escDl(sq.id)}', this.value)">${escDl(draftVal)}</textarea>
+          <textarea id="sqTa_${escDl(sq.id)}" class="dl-textarea" rows="3" placeholder="Write EITHER 2 descriptive points each supported with specific evidence (2 × 2 = 4 marks), OR 4 separate valid points (4 × 1 = 4 marks)..." oninput="saveSqDraft('${escDl(kq.id)}','${escDl(sq.id)}', this.value)">${escDl(draftVal)}</textarea>
           <div class="dl-draft-foot">
             <span id="sqWc_${escDl(sq.id)}" style="font-size:12px;color:var(--text-muted);">${draftWords} words · Saved automatically</span>
-            <button type="button" class="pill-btn primary" onclick="toggleSqModel('${escDl(kq.id)}','${escDl(sq.id)}')">${modelOpen ? 'Hide' : 'Show'} 4/4 Analytical Model</button>
+            <button type="button" class="pill-btn primary" onclick="toggleSqModel('${escDl(kq.id)}','${escDl(sq.id)}')">${modelOpen ? 'Hide' : 'Show'} 4/4 Model Answer</button>
           </div>
-          ${modelOpen ? `<div class="dl-model-box"><div class="dl-model-tag">4/4 Analytical Model Answer (Point + Evidence)</div><p style="margin:6px 0 0;line-height:1.6;">${escDl(sq.modelAnswer || '')}</p></div>` : ''}
+          ${modelOpen ? `<div class="dl-model-box"><div class="dl-model-tag">4/4 Model Answer (2 Developed Points or 4 Valid Points)</div><p style="margin:6px 0 0;line-height:1.6;">${escDl(sq.modelAnswer || '')}</p></div>` : ''}
         </div>`;
     }
 
