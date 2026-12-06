@@ -910,25 +910,34 @@ html[data-theme="dark"] .theme-label {
   color: rgba(226, 199, 133, 0.88);
   letter-spacing: 0.09em;
 }
-html[data-theme="light"] .nav-hub,
-html[data-theme="light"] .sub-btn,
-html[data-theme="dark"] .nav-hub,
-html[data-theme="dark"] .sub-btn {
+html[data-theme="light"] .sidebar .nav-hub,
+html[data-theme="light"] .sidebar .sub-btn,
+html[data-theme="dark"] .sidebar .nav-hub,
+html[data-theme="dark"] .sidebar .sub-btn {
   color: rgba(244, 241, 232, 0.88);
 }
-html[data-theme="light"] .nav-hub:hover,
-html[data-theme="light"] .sub-btn:hover,
-html[data-theme="dark"] .nav-hub:hover,
-html[data-theme="dark"] .sub-btn:hover {
+html[data-theme="light"] .sidebar .nav-hub:hover,
+html[data-theme="light"] .sidebar .sub-btn:hover,
+html[data-theme="dark"] .sidebar .nav-hub:hover,
+html[data-theme="dark"] .sidebar .sub-btn:hover {
   background: rgba(197, 164, 92, 0.13);
   color: #fff;
 }
-html[data-theme="light"] .nav-hub.active,
-html[data-theme="light"] .sub-btn.active,
-html[data-theme="dark"] .nav-hub.active,
-html[data-theme="dark"] .sub-btn.active {
+html[data-theme="light"] .sidebar .nav-hub.active,
+html[data-theme="light"] .sidebar .sub-btn.active,
+html[data-theme="dark"] .sidebar .nav-hub.active,
+html[data-theme="dark"] .sidebar .sub-btn.active {
   background: rgba(197, 164, 92, 0.22);
   color: var(--gold-bright);
+}
+.content .sub-btn {
+  color: var(--text) !important;
+  background: transparent;
+  text-align: left;
+}
+.content .sub-btn:hover {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
 }
 
 /* Self-drawing left-to-right brass hairline underline on nav links & tabs */
@@ -2026,6 +2035,94 @@ html:not([data-theme]) .fsh-vocab-modal {
   }
 }
 
+/* Harmonised Silk Progress Bar, Antique-Gold Accents & Mobile Backdrop */
+.gm-bar-track { border: 1px solid var(--gold-line); }
+.gm-bar-fill {
+  background: linear-gradient(90deg, #021a12 0%, #093528 38%, #145c48 74%, #2d876d 100%);
+}
+.gm-rank-pill {
+  background: linear-gradient(135deg, #f3e6c6 0%, var(--gold-bright) 100%);
+  color: #24190a;
+  border: 1px solid var(--gold);
+  box-shadow: inset 0 1px 0 rgba(255, 252, 240, 0.65), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+[data-theme="dark"] .gm-rank-pill {
+  background: linear-gradient(135deg, rgba(197, 164, 92, 0.26) 0%, rgba(226, 199, 133, 0.18) 100%);
+  color: var(--gold-bright);
+  border-color: var(--gold);
+}
+#gmToast { border-left-color: var(--gold); }
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(197, 164, 92, 0.28), rgba(226, 199, 133, 0.58));
+  border: 1px solid var(--gold-line);
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+  border: 1.5px solid #2b2010;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+  border: 1.5px solid #2b2010;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+.fsh-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.42);
+  z-index: 35;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+@media (max-width: 920px) {
+  .fsh-sidebar-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Centred flex-wrap layout for topic cards across all viewports */
+.topic-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.topic-grid > .topic-card {
+  flex: 0 1 calc(33.333% - 10px);
+  min-width: 250px;
+  box-sizing: border-box;
+}
+@media (max-width: 900px) {
+  .topic-grid > .topic-card {
+    flex: 0 1 calc(50% - 7px);
+    min-width: 230px;
+  }
+}
+@media (max-width: 560px) {
+  .topic-grid > .topic-card {
+    flex: 0 1 100%;
+    min-width: 0;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2054,7 +2151,7 @@ html:not([data-theme]) .fsh-vocab-modal {
 <div class="main">
   <header class="topbar">
     <div class="topbar-left">
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu"></button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
       <div class="crumb" id="crumb">Revision Dashboard</div>
     </div>
     <div class="topbar-actions">
@@ -7477,6 +7574,43 @@ if (typeof setRag === 'function') {
     renderSubtopic(id);
   };
 }
+
+/* 10. Tap outside mobile sidebar on main screen to collapse menu */
+(function initMobileSidebarBackdrop() {
+  const sidebar = document.getElementById('sidebar');
+  if (!sidebar) return;
+  let bd = document.getElementById('fsh-sidebar-backdrop');
+  if (!bd) {
+    bd = document.createElement('div');
+    bd.id = 'fsh-sidebar-backdrop';
+    bd.className = 'fsh-sidebar-backdrop';
+    bd.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bd);
+  }
+  const syncBackdrop = () => bd.classList.toggle('open', sidebar.classList.contains('open'));
+  const closeSidebar = (e) => {
+    if (!sidebar.classList.contains('open')) return;
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    sidebar.classList.remove('open');
+    syncBackdrop();
+  };
+  bd.addEventListener('click', closeSidebar);
+  bd.addEventListener('touchend', closeSidebar, { passive: false });
+  const mainEl = document.querySelector('.main');
+  if (mainEl) {
+    mainEl.addEventListener('click', (e) => {
+      if (window.innerWidth <= 920 && sidebar.classList.contains('open') && !e.target.closest('#menuBtn')) closeSidebar(e);
+    }, true);
+    mainEl.addEventListener('touchstart', (e) => {
+      if (window.innerWidth <= 920 && sidebar.classList.contains('open') && !e.target.closest('#menuBtn')) closeSidebar(e);
+    }, { capture: true, passive: false });
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSidebar(); });
+  if (typeof MutationObserver !== 'undefined') {
+    new MutationObserver(syncBackdrop).observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+  }
+  syncBackdrop();
+})();
 
 
 applyPrefs();
