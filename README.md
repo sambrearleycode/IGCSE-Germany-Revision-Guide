@@ -1,15 +1,19 @@
-# Cambridge IGCSE History (0977): International Relations & Germany Depth Study
+# Full Stop History — Cambridge IGCSE (9–1) History 0977: International Relations & Germany
 
-Interactive, accessibility-first revision web app companion for **Fine Arts College** IGCSE History students studying **Cambridge IGCSE 0977** (Core Content Option B: International Relations since 1919 + Depth Study B: Germany, 1918–1945).
+Interactive, accessibility-first revision web app companion created by **Samuel Brearley** (**Full Stop History**) for students studying **Cambridge IGCSE (9–1) 0977** (Core Content Option B: International Relations since 1919 + Depth Study B: Germany, 1918–1945).
 
 ---
 
 ## Features
-- **Complete 2026–27 Specification Coverage:** 22 subtopics covering the **International Relations (1919–1989)** core units and **Germany (1918–1945)** depth study.
-- **Active Recall & Exam Practice:** 440 comprehension recall checks, 352 multiple-choice questions, and 352 interactive flashcards.
-- **Dedicated Paper 1, Paper 2 & Paper 4 Exam Skills Sub-Tabs:** Separate exam guides for **Paper 1** (4-, 6- & 10-mark Grade 9 models), **Paper 2** (complete 40-mark 2024–2028 new-spec **Sample Paper 2** on *Eastern Europe 1948–c.1989* with 6 sources, 3 verified Public Domain photographs, source-by-source analysis, and Grade 9 models for all 5 questions `(a)`–`(e)`), and **Paper 4** (15-mark Account & 25-mark Discuss Grade 9 models).
-- **Interactive 4-Stage WWII & Holocaust Map (1939–1945):** Four period-accurate Oxford-atlas-style maps (*1939–40*, *1941–42*, *1943–44*, *1945*) with **3 toggleable thematic overlays** (**Military Course**, **Home Front & Opposition** [White Rose, July Bomb Plot, Dresden, Edelweiss Pirates], and **Persecution & The Holocaust** [General Government, Ghettos, Einsatzgruppen, Wannsee Conference, Extermination Camps]) featuring 30 clickable event nodes with exam links.
-- **Visual & Archive Support:** 18 verified historical photographs & atlas maps (with tap-to-zoom lightbox) and 5 custom visual diagrams/timelines.
+- **Complete Specification Coverage:** 9 themes and 22 subtopics covering **International Relations (1919–1989)** (*Peace Treaties, League of Nations, Collapse of Peace, Origins of the Cold War, US Containment, Eastern Europe*) and **Germany (1918–1945)** (*Weimar Republic, Hitler's Rise to Power, Life in Nazi Germany*).
+- **Active Recall & Exam Practice:** 484 comprehension recall checks, 352 multiple-choice questions, and 352 interactive flashcards.
+- **Four Interactive Multi-Stage Maps (4 Stages & 3 Overlays Each):**
+  - **WWII & Holocaust (1939–1945):** 30 clickable nodes (*Military*, *Home Front*, *Holocaust*)
+  - **Cold War Europe (1945–1955):** 34 clickable nodes (*Diplomacy*, *Soviet Sphere*, *Economy*)
+  - **The Korean War (1950–1953):** 15 clickable nodes (*US / UN*, *Communist*, *Containment*)
+  - **The Vietnam War (1954–1975):** 20 clickable nodes (*US / South*, *Communist*, *Containment*)
+- **Dedicated Paper 1, Paper 2 & Paper 4 Exam Skills Sub-Tabs (plus Grade 9 Next-Level Writing Vocabulary):** 36 past questions, 10 Key Question structured drills (point-to-evidence 4-mark matching, 6-mark explanation, and PEEL 10-mark models), a 7-paper **Paper 2** source bank plus a complete 40-mark 2024–2028 **Sample Paper 2** on *Eastern Europe 1948–c.1989*, **Paper 4** guides (15-mark Account & 25-mark Discuss) with integrated Grade 9 Model Answers, and a searchable 44-word **Grade 9 Next-Level Writing** vocabulary bank pairing higher-level analytical terms with plain-English equivalents and IGCSE exam examples.
+- **Reference & Archive Support:** 21-item Picture Quiz (with tap-to-zoom lightbox), 64 glossary terms, 80 key people profiles, and revision timelines & exam guidance.
 - **Built-in Accessibility & Dyslexia-Friendly Toolkit:**
   - Switchable fonts (**OpenDyslexic**, **Lexend**, **Atkinson Hyperlegible**, and standard sans-serif)
   - 5 tinted colour overlays (Cream, Blue, Mint, Rose, Dark Mode)
@@ -23,7 +27,7 @@ Interactive, accessibility-first revision web app companion for **Fine Arts Coll
 ```text
 ├── index.html          # Main interactive web app interface
 ├── igcse_data.js       # Full revision notes, quizzes, flashcards & metadata
-├── images/             # Verified Wikimedia Commons / Bundesarchiv photographs
+├── images/             # 136 files: 40 archive photos/maps/textures, 80 portraits (people/), 16 badges (ranks/)
 └── README.md
 ```
 
@@ -38,5 +42,5 @@ Interactive, accessibility-first revision web app companion for **Fine Arts Coll
 ---
 
 ## Credits & Copyright
-- **Revision Content & Web App:** © Sam Brearley. All rights reserved. Provided free for educational use by students; please do not redistribute or republish commercially without permission.
-- **Archive Photographs:** Sourced from the German Federal Archives (*Bundesarchiv*) and Wikimedia Commons under CC BY-SA / Public Domain licences; individual attributions appear beneath each image in the app.
+- **Revision Content & Web App:** © Samuel Brearley (Full Stop History). All rights reserved. Provided free for educational use by students; please do not redistribute or republish commercially without permission.
+- **Archive Photographs:** Sourced from the German Federal Archives (*Bundesarchiv*), Public Domain archives, and Wikimedia Commons under CC BY-SA / Public Domain licences; individual attributions appear beneath each image in the app.
