@@ -6,7 +6,7 @@ Interactive, accessibility-first revision web app companion created by **Samuel 
 
 ## Features
 - **Complete Specification Coverage:** 9 themes and 22 subtopics covering **International Relations (1919–1989)** (*Peace Treaties, League of Nations, Collapse of Peace, Origins of the Cold War, US Containment, Eastern Europe*) and **Germany (1918–1945)** (*Weimar Republic, Hitler's Rise to Power, Life in Nazi Germany*).
-- **Active Recall & Exam Practice:** 484 comprehension recall checks, 352 multiple-choice questions, and 352 interactive flashcards.
+- **Active Recall & Exam Practice:** 660 comprehension recall checks, 352 multiple-choice questions, and 352 interactive flashcards.
 - **Four Interactive Multi-Stage Maps (4 Stages & 3 Overlays Each):**
   - **WWII & Holocaust (1939–1945):** 30 clickable nodes (*Military*, *Home Front*, *Holocaust*)
   - **Cold War Europe (1945–1955):** 34 clickable nodes (*Diplomacy*, *Soviet Sphere*, *Economy*)
