@@ -1,6 +1,6 @@
 # Full Stop History — Cambridge IGCSE (9–1) History 0977: International Relations & Germany
 
-Interactive, accessibility-first revision web app companion created by **Samuel Brearley** (**Full Stop History**) for students studying **Cambridge IGCSE (9–1) 0977** (Core Content Option B: International Relations since 1919 + Depth Study B: Germany, 1918–1945).
+Interactive, accessibility-first revision web app companion created by **Full Stop History** for students studying **Cambridge IGCSE (9–1) 0977** (Core Content Option B: International Relations since 1919 + Depth Study B: Germany, 1918–1945).
 
 ---
 
@@ -42,5 +42,5 @@ Interactive, accessibility-first revision web app companion created by **Samuel 
 ---
 
 ## Credits & Copyright
-- **Revision Content & Web App:** © Samuel Brearley (Full Stop History). All rights reserved. Provided free for educational use by students; please do not redistribute or republish commercially without permission.
+- **Revision Content & Web App:** © 2026 Full Stop History. All rights reserved. Provided free for educational use by students; please do not redistribute or republish commercially without permission.
 - **Archive Photographs:** Sourced from the German Federal Archives (*Bundesarchiv*), Public Domain archives, and Wikimedia Commons under CC BY-SA / Public Domain licences; individual attributions appear beneath each image in the app.
